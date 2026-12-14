@@ -95,7 +95,7 @@
     "industry": "Finance & Insurance",
     "framework": "LangGraph",
     "open_source_model": "llama3.1:8b (Ollama)",
-    "status": "planned",
+    "status": "built-locally",
     "folder": "agents/011-invoice-to-payment-reconciliation-agent"
   },
   {
@@ -266,7 +266,7 @@
     "industry": "Retail & E-commerce",
     "framework": "MCP + LangChain",
     "open_source_model": "llama3.2:3b (Ollama)",
-    "status": "built-locally",
+    "status": "shipped",
     "folder": "agents/030-e-commerce-support-agent-with-order-tools"
   },
   {

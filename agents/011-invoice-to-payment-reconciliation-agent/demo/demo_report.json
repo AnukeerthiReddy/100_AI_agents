@@ -1,0 +1,1733 @@
+{
+  "summary": {
+    "invoices": 15,
+    "pay": 2,
+    "hold": 8,
+    "escalate": 5,
+    "total_invoiced": "21722.77",
+    "recommended_to_pay": "4330.00",
+    "held_amount": "6529.52",
+    "escalated_amount": "10863.25",
+    "exceptions_by_rule": {
+      "REC001": 1,
+      "REC002": 1,
+      "REC003": 1,
+      "REC004": 1,
+      "REC005": 1,
+      "REC006": 2,
+      "REC007": 1,
+      "REC008": 1,
+      "REC009": 1,
+      "REC010": 1,
+      "REC011": 1,
+      "REC012": 1,
+      "REC013": 1,
+      "REC014": 1
+    },
+    "nodes_run": [
+      "extract_normalize",
+      "match",
+      "variance",
+      "decision",
+      "coordinator"
+    ],
+    "llm_status": "not requested (mock mode)"
+  },
+  "llm_status": "not requested (mock mode)",
+  "llm_explanation": "",
+  "invoices": [
+    {
+      "invoice_id": "INV-001",
+      "vendor_id": "V-ACME",
+      "invoice_number": "INV-A-9001",
+      "po_id": "PO-1001",
+      "currency": "USD",
+      "invoice_total": "2165.00",
+      "expected_total": "2165.00",
+      "decision": "PAY",
+      "recommended_amount": "2165.00",
+      "findings": [],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1001."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "2000.00 + 165.00 = 2165.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line WIDGET-A on PO",
+          "result": "pass",
+          "detail": "WIDGET-A is on PO-1001."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (WIDGET-A)",
+          "result": "pass",
+          "detail": "Billed 100 <= received 100."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (WIDGET-A)",
+          "result": "pass",
+          "detail": "Billed 100 <= ordered 100."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (WIDGET-A)",
+          "result": "pass",
+          "detail": "10.00 within tolerance of 10.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line WIDGET-B on PO",
+          "result": "pass",
+          "detail": "WIDGET-B is on PO-1001."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (WIDGET-B)",
+          "result": "pass",
+          "detail": "Billed 50 <= received 50."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (WIDGET-B)",
+          "result": "pass",
+          "detail": "Billed 50 <= ordered 50."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (WIDGET-B)",
+          "result": "pass",
+          "detail": "20.00 within tolerance of 20.00."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 165.00 matches 8.25% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "pass",
+          "detail": "PAY \u2014 all checks passed; recommend approve for payment."
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-002",
+      "vendor_id": "V-ACME",
+      "invoice_number": "INV A 9001",
+      "po_id": "PO-1001",
+      "currency": "USD",
+      "invoice_total": "2165.00",
+      "expected_total": "2165.00",
+      "decision": "ESCALATE",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC001",
+          "severity": "critical",
+          "title": "Duplicate invoice",
+          "detail": "Same vendor + invoice number as INV-001 already in this batch; paying both would be a duplicate payment.",
+          "expected": "one invoice per vendor + invoice number",
+          "actual": "V-ACME / INV A 9001 (again)"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "fail",
+          "detail": "Same vendor + invoice number as INV-001 already in this batch; paying both would be a duplicate payment."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1001."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "2000.00 + 165.00 = 2165.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line WIDGET-A on PO",
+          "result": "pass",
+          "detail": "WIDGET-A is on PO-1001."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (WIDGET-A)",
+          "result": "pass",
+          "detail": "Billed 100 <= received 100."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (WIDGET-A)",
+          "result": "pass",
+          "detail": "Billed 100 <= ordered 100."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (WIDGET-A)",
+          "result": "pass",
+          "detail": "10.00 within tolerance of 10.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line WIDGET-B on PO",
+          "result": "pass",
+          "detail": "WIDGET-B is on PO-1001."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (WIDGET-B)",
+          "result": "pass",
+          "detail": "Billed 50 <= received 50."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (WIDGET-B)",
+          "result": "pass",
+          "detail": "Billed 50 <= ordered 50."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (WIDGET-B)",
+          "result": "pass",
+          "detail": "20.00 within tolerance of 20.00."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 165.00 matches 8.25% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "ESCALATE \u2014 1 exception(s): REC001"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-003",
+      "vendor_id": "V-NORTH",
+      "invoice_number": "INV-N-501",
+      "po_id": "PO-1002",
+      "currency": "USD",
+      "invoice_total": "1590.00",
+      "expected_total": "1590.00",
+      "decision": "ESCALATE",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC002",
+          "severity": "critical",
+          "title": "Already paid",
+          "detail": "Payment PAY-77 of 1590.00 already settled this invoice; a second payment would duplicate it.",
+          "expected": "no prior payment",
+          "actual": "paid 1590.00"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "fail",
+          "detail": "Payment PAY-77 of 1590.00 already settled this invoice; a second payment would duplicate it."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1002."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "1500.00 + 90.00 = 1590.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line PAPER on PO",
+          "result": "pass",
+          "detail": "PAPER is on PO-1002."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (PAPER)",
+          "result": "pass",
+          "detail": "Billed 200 <= received 200."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (PAPER)",
+          "result": "pass",
+          "detail": "Billed 200 <= ordered 200."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (PAPER)",
+          "result": "pass",
+          "detail": "5.00 within tolerance of 5.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line INK on PO",
+          "result": "pass",
+          "detail": "INK is on PO-1002."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (INK)",
+          "result": "pass",
+          "detail": "Billed 20 <= received 20."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (INK)",
+          "result": "pass",
+          "detail": "Billed 20 <= ordered 20."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (INK)",
+          "result": "pass",
+          "detail": "25.00 within tolerance of 25.00."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 90.00 matches 6% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "ESCALATE \u2014 1 exception(s): REC002"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-004",
+      "vendor_id": "V-DELTA",
+      "invoice_number": "INV-D-77",
+      "po_id": "PO-1003",
+      "currency": "USD",
+      "invoice_total": "5000.00",
+      "expected_total": "5000.00",
+      "decision": "ESCALATE",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC003",
+          "severity": "critical",
+          "title": "Bank details differ from vendor master",
+          "detail": "Remittance bank account on the invoice does not match the account on file \u2014 classic invoice-redirection fraud signal. Verify out-of-band before any payment.",
+          "expected": "account ending 7780",
+          "actual": "account ending 9999"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1003."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "fail",
+          "detail": "Remittance bank account on the invoice does not match the account on file \u2014 classic invoice-redirection fraud signal. Verify out-of-band before any payment."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "5000.00 + 0.00 = 5000.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line CLOUD-HRS on PO",
+          "result": "pass",
+          "detail": "CLOUD-HRS is on PO-1003."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (CLOUD-HRS)",
+          "result": "pass",
+          "detail": "Billed 100 <= received 100."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (CLOUD-HRS)",
+          "result": "pass",
+          "detail": "Billed 100 <= ordered 100."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (CLOUD-HRS)",
+          "result": "pass",
+          "detail": "50.00 within tolerance of 50.00."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 0.00 matches 0% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "ESCALATE \u2014 1 exception(s): REC003"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-005",
+      "vendor_id": "V-ORBIT",
+      "invoice_number": "INV-O-310",
+      "po_id": null,
+      "currency": "USD",
+      "invoice_total": "433.00",
+      "expected_total": null,
+      "decision": "HOLD",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC004",
+          "severity": "high",
+          "title": "Missing purchase order",
+          "detail": "Invoice references no PO in the system; 3-way match cannot be performed.",
+          "expected": "valid po_id",
+          "actual": "(none)"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "fail",
+          "detail": "Invoice references no PO in the system; 3-way match cannot be performed."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "400.00 + 33.00 = 433.00."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "HOLD \u2014 1 exception(s): REC004"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-006",
+      "vendor_id": "V-ACME",
+      "invoice_number": "INV-A-9002",
+      "po_id": "PO-1001",
+      "currency": "USD",
+      "invoice_total": "1299.00",
+      "expected_total": "1082.50",
+      "decision": "HOLD",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC006",
+          "severity": "high",
+          "title": "Billed more than received",
+          "detail": "WIDGET-A: billed qty 120 but only 100 received per goods receipts.",
+          "expected": "<= 100",
+          "actual": "120"
+        },
+        {
+          "rule_id": "REC007",
+          "severity": "high",
+          "title": "Billed more than ordered",
+          "detail": "WIDGET-A: billed qty 120 exceeds PO qty 100.",
+          "expected": "<= 100",
+          "actual": "120"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1001."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "1200.00 + 99.00 = 1299.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line WIDGET-A on PO",
+          "result": "pass",
+          "detail": "WIDGET-A is on PO-1001."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Billed more than received",
+          "result": "fail",
+          "detail": "WIDGET-A: billed qty 120 but only 100 received per goods receipts."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Billed more than ordered",
+          "result": "fail",
+          "detail": "WIDGET-A: billed qty 120 exceeds PO qty 100."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (WIDGET-A)",
+          "result": "pass",
+          "detail": "10.00 within tolerance of 10.00."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 99.00 matches 8.25% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "HOLD \u2014 2 exception(s): REC006, REC007"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-007",
+      "vendor_id": "V-NORTH",
+      "invoice_number": "INV-N-502",
+      "po_id": "PO-1002",
+      "currency": "USD",
+      "invoice_total": "593.60",
+      "expected_total": "530.00",
+      "decision": "HOLD",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC008",
+          "severity": "high",
+          "title": "Unit-price variance",
+          "detail": "PAPER: billed 5.60 vs PO price 5.00 (12.0% variance, tolerance 1.00%).",
+          "expected": "5.00",
+          "actual": "5.60"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1002."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "560.00 + 33.60 = 593.60."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line PAPER on PO",
+          "result": "pass",
+          "detail": "PAPER is on PO-1002."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (PAPER)",
+          "result": "pass",
+          "detail": "Billed 100 <= received 200."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (PAPER)",
+          "result": "pass",
+          "detail": "Billed 100 <= ordered 200."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit-price variance",
+          "result": "fail",
+          "detail": "PAPER: billed 5.60 vs PO price 5.00 (12.0% variance, tolerance 1.00%)."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 33.60 matches 6% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "HOLD \u2014 1 exception(s): REC008"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-008",
+      "vendor_id": "V-ACME",
+      "invoice_number": "INV-A-9003",
+      "po_id": "PO-1001",
+      "currency": "USD",
+      "invoice_total": "240.00",
+      "expected_total": "216.50",
+      "decision": "HOLD",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC009",
+          "severity": "high",
+          "title": "Tax variance",
+          "detail": "Tax billed 40.00; expected 16.50 (8.25% of subtotal 200.00).",
+          "expected": "16.50",
+          "actual": "40.00"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1001."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "200.00 + 40.00 = 240.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line WIDGET-B on PO",
+          "result": "pass",
+          "detail": "WIDGET-B is on PO-1001."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (WIDGET-B)",
+          "result": "pass",
+          "detail": "Billed 10 <= received 50."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (WIDGET-B)",
+          "result": "pass",
+          "detail": "Billed 10 <= ordered 50."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (WIDGET-B)",
+          "result": "pass",
+          "detail": "20.00 within tolerance of 20.00."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "fail",
+          "detail": "Tax billed 40.00; expected 16.50 (8.25% of subtotal 200.00)."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "HOLD \u2014 1 exception(s): REC009"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-009",
+      "vendor_id": "V-NORTH",
+      "invoice_number": "INV-N-503",
+      "po_id": "PO-1002",
+      "currency": "USD",
+      "invoice_total": "300.00",
+      "expected_total": "265.00",
+      "decision": "HOLD",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC010",
+          "severity": "high",
+          "title": "Invoice arithmetic mismatch",
+          "detail": "Lines sum to 250.00 + tax 15.00 = 265.00, but the invoice total says 300.00.",
+          "expected": "265.00",
+          "actual": "300.00"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1002."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "fail",
+          "detail": "Lines sum to 250.00 + tax 15.00 = 265.00, but the invoice total says 300.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line INK on PO",
+          "result": "pass",
+          "detail": "INK is on PO-1002."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (INK)",
+          "result": "pass",
+          "detail": "Billed 10 <= received 20."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (INK)",
+          "result": "pass",
+          "detail": "Billed 10 <= ordered 20."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (INK)",
+          "result": "pass",
+          "detail": "25.00 within tolerance of 25.00."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 15.00 matches 6% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "HOLD \u2014 1 exception(s): REC010"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-010",
+      "vendor_id": "V-ORBIT",
+      "invoice_number": "INV-O-311",
+      "po_id": "PO-1001",
+      "currency": "USD",
+      "invoice_total": "108.25",
+      "expected_total": "108.25",
+      "decision": "ESCALATE",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC005",
+          "severity": "critical",
+          "title": "Vendor mismatch",
+          "detail": "Invoice is from V-ORBIT but PO-1001 was issued to V-ACME.",
+          "expected": "V-ACME",
+          "actual": "V-ORBIT"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1001."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "fail",
+          "detail": "Invoice is from V-ORBIT but PO-1001 was issued to V-ACME."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "100.00 + 8.25 = 108.25."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line WIDGET-A on PO",
+          "result": "pass",
+          "detail": "WIDGET-A is on PO-1001."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (WIDGET-A)",
+          "result": "pass",
+          "detail": "Billed 10 <= received 100."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (WIDGET-A)",
+          "result": "pass",
+          "detail": "Billed 10 <= ordered 100."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (WIDGET-A)",
+          "result": "pass",
+          "detail": "10.00 within tolerance of 10.00."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 8.25 matches 8.25% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "ESCALATE \u2014 1 exception(s): REC005"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-011",
+      "vendor_id": "V-ACME",
+      "invoice_number": "INV-A-9004",
+      "po_id": "PO-1005",
+      "currency": "USD",
+      "invoice_total": "1082.50",
+      "expected_total": "0.00",
+      "decision": "HOLD",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC011",
+          "severity": "high",
+          "title": "No goods receipt",
+          "detail": "No receipt recorded against PO-1005; cannot confirm the goods/services were delivered.",
+          "expected": ">= 1 receipt",
+          "actual": "0 receipts"
+        },
+        {
+          "rule_id": "REC006",
+          "severity": "high",
+          "title": "Billed more than received",
+          "detail": "GADGET: billed qty 10 but only 0 received per goods receipts.",
+          "expected": "<= 0",
+          "actual": "10"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1005."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "fail",
+          "detail": "No receipt recorded against PO-1005; cannot confirm the goods/services were delivered."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "1000.00 + 82.50 = 1082.50."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line GADGET on PO",
+          "result": "pass",
+          "detail": "GADGET is on PO-1005."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Billed more than received",
+          "result": "fail",
+          "detail": "GADGET: billed qty 10 but only 0 received per goods receipts."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (GADGET)",
+          "result": "pass",
+          "detail": "Billed 10 <= ordered 10."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (GADGET)",
+          "result": "pass",
+          "detail": "100.00 within tolerance of 100.00."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 82.50 matches 8.25% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "HOLD \u2014 2 exception(s): REC011, REC006"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-012",
+      "vendor_id": "V-DELTA",
+      "invoice_number": "INV-D-78",
+      "po_id": "PO-1003",
+      "currency": "USD",
+      "invoice_total": "2000.00",
+      "expected_total": "2000.00",
+      "decision": "ESCALATE",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC014",
+          "severity": "critical",
+          "title": "Vendor bank details changed recently",
+          "detail": "Vendor master bank account changed on 2026-11-20, 15 day(s) before this invoice. Confirm the change with a known contact, not the invoice.",
+          "expected": "no change within 30 days",
+          "actual": "changed 2026-11-20"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1003."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "fail",
+          "detail": "Vendor master bank account changed on 2026-11-20, 15 day(s) before this invoice. Confirm the change with a known contact, not the invoice."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "2000.00 + 0.00 = 2000.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line CLOUD-HRS on PO",
+          "result": "pass",
+          "detail": "CLOUD-HRS is on PO-1003."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (CLOUD-HRS)",
+          "result": "pass",
+          "detail": "Billed 40 <= received 100."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (CLOUD-HRS)",
+          "result": "pass",
+          "detail": "Billed 40 <= ordered 100."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (CLOUD-HRS)",
+          "result": "pass",
+          "detail": "50.00 within tolerance of 50.00."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 0.00 matches 0% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "ESCALATE \u2014 1 exception(s): REC014"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-013",
+      "vendor_id": "V-ORBIT",
+      "invoice_number": "INV-O-312",
+      "po_id": "PO-1004",
+      "currency": "USD",
+      "invoice_total": "2165.00",
+      "expected_total": "2165.00",
+      "decision": "PAY",
+      "recommended_amount": "2165.00",
+      "findings": [],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1004."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "2000.00 + 165.00 = 2165.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line FREIGHT on PO",
+          "result": "pass",
+          "detail": "FREIGHT is on PO-1004."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (FREIGHT)",
+          "result": "pass",
+          "detail": "Billed 10 <= received 10."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (FREIGHT)",
+          "result": "pass",
+          "detail": "Billed 10 <= ordered 10."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (FREIGHT)",
+          "result": "pass",
+          "detail": "200.00 within tolerance of 200.00."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 165.00 matches 8.25% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "pass",
+          "detail": "PAY \u2014 all checks passed; recommend approve for payment."
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-014",
+      "vendor_id": "V-NORTH",
+      "invoice_number": "INV-N-504",
+      "po_id": "PO-1006",
+      "currency": "USD",
+      "invoice_total": "1500.00",
+      "expected_total": "1500.00",
+      "decision": "HOLD",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC013",
+          "severity": "high",
+          "title": "Currency mismatch",
+          "detail": "Invoice is in USD, PO is in EUR; amounts are not comparable without an FX rate.",
+          "expected": "EUR",
+          "actual": "USD"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1006."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "fail",
+          "detail": "Invoice is in USD, PO is in EUR; amounts are not comparable without an FX rate."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "1500.00 + 0.00 = 1500.00."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line DESK on PO",
+          "result": "pass",
+          "detail": "DESK is on PO-1006."
+        },
+        {
+          "rule_id": "REC006",
+          "check": "Qty received (DESK)",
+          "result": "pass",
+          "detail": "Billed 5 <= received 5."
+        },
+        {
+          "rule_id": "REC007",
+          "check": "Qty ordered (DESK)",
+          "result": "pass",
+          "detail": "Billed 5 <= ordered 5."
+        },
+        {
+          "rule_id": "REC008",
+          "check": "Unit price (DESK)",
+          "result": "pass",
+          "detail": "300.00 within tolerance of 300.00."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 0.00 matches 0% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "HOLD \u2014 1 exception(s): REC013"
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-015",
+      "vendor_id": "V-ACME",
+      "invoice_number": "INV-A-9005",
+      "po_id": "PO-1001",
+      "currency": "USD",
+      "invoice_total": "1081.42",
+      "expected_total": "0.00",
+      "decision": "HOLD",
+      "recommended_amount": "0.00",
+      "findings": [
+        {
+          "rule_id": "REC012",
+          "severity": "high",
+          "title": "Line not on purchase order",
+          "detail": "SKU MYSTERY-ITEM was billed but never ordered on PO-1001.",
+          "expected": "SKU on PO",
+          "actual": "MYSTERY-ITEM"
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "REC001",
+          "check": "Duplicate invoice",
+          "result": "pass",
+          "detail": "First occurrence of this vendor + invoice number."
+        },
+        {
+          "rule_id": "REC002",
+          "check": "Already paid",
+          "result": "pass",
+          "detail": "No prior payment found."
+        },
+        {
+          "rule_id": "REC004",
+          "check": "Missing purchase order",
+          "result": "pass",
+          "detail": "Matched to PO-1001."
+        },
+        {
+          "rule_id": "REC005",
+          "check": "Vendor mismatch",
+          "result": "pass",
+          "detail": "Invoice vendor matches PO vendor."
+        },
+        {
+          "rule_id": "REC013",
+          "check": "Currency mismatch",
+          "result": "pass",
+          "detail": "Both in USD."
+        },
+        {
+          "rule_id": "REC011",
+          "check": "No goods receipt",
+          "result": "pass",
+          "detail": "1 receipt(s) on file."
+        },
+        {
+          "rule_id": "REC003",
+          "check": "Bank details differ from vendor master",
+          "result": "pass",
+          "detail": "Remittance details match vendor master (or none printed)."
+        },
+        {
+          "rule_id": "REC014",
+          "check": "Vendor bank details changed recently",
+          "result": "pass",
+          "detail": "No recent bank-detail change."
+        },
+        {
+          "rule_id": "REC010",
+          "check": "Invoice arithmetic mismatch",
+          "result": "pass",
+          "detail": "999.00 + 82.42 = 1081.42."
+        },
+        {
+          "rule_id": "REC012",
+          "check": "Line not on purchase order",
+          "result": "fail",
+          "detail": "SKU MYSTERY-ITEM was billed but never ordered on PO-1001."
+        },
+        {
+          "rule_id": "REC009",
+          "check": "Tax variance",
+          "result": "pass",
+          "detail": "Tax 82.42 matches 8.25% rate."
+        },
+        {
+          "rule_id": "DECISION",
+          "check": "Decision",
+          "result": "fail",
+          "detail": "HOLD \u2014 1 exception(s): REC012"
+        }
+      ]
+    }
+  ]
+}

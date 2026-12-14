@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invoice-reconciliation-agent"
+version = "0.1.0"
+description = "Agent #11: invoice-to-payment reconciliation — LangGraph architecture, deterministic 3-way match, optional local Ollama model"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+langgraph = ["langgraph>=0.2"]
+
+[project.scripts]
+invoice-recon = "invoice_recon.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

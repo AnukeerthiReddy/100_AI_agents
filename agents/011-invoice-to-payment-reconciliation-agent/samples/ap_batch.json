@@ -1,0 +1,479 @@
+{
+    "_comment": "Fully synthetic accounts-payable batch. Fictional vendors, fake bank last-4s, seeded exceptions: INV-001/013 clean PAY; INV-002 duplicate; INV-003 already paid; INV-004 bank mismatch; INV-005 missing PO; INV-006 over-billed qty; INV-007 price variance; INV-008 tax variance; INV-009 arithmetic mismatch; INV-010 vendor mismatch; INV-011 no receipt; INV-012 recent bank change; INV-014 currency mismatch; INV-015 unknown SKU.",
+    "invoices": [
+        {
+            "bank_last4": "4417",
+            "currency": "USD",
+            "invoice_date": "2026-12-01",
+            "invoice_id": "INV-001",
+            "invoice_number": "INV-A-9001",
+            "lines": [
+                {
+                    "qty": 100,
+                    "sku": "WIDGET-A",
+                    "unit_price": "10.00"
+                },
+                {
+                    "qty": 50,
+                    "sku": "WIDGET-B",
+                    "unit_price": "20.00"
+                }
+            ],
+            "po_id": "PO-1001",
+            "tax_amount": "165.00",
+            "total": "2165.00",
+            "vendor_id": "V-ACME"
+        },
+        {
+            "bank_last4": "4417",
+            "currency": "USD",
+            "invoice_date": "2026-12-03",
+            "invoice_id": "INV-002",
+            "invoice_number": "INV A 9001",
+            "lines": [
+                {
+                    "qty": 100,
+                    "sku": "WIDGET-A",
+                    "unit_price": "10.00"
+                },
+                {
+                    "qty": 50,
+                    "sku": "WIDGET-B",
+                    "unit_price": "20.00"
+                }
+            ],
+            "po_id": "PO-1001",
+            "tax_amount": "165.00",
+            "total": "2165.00",
+            "vendor_id": "V-ACME"
+        },
+        {
+            "bank_last4": "9021",
+            "currency": "USD",
+            "invoice_date": "2026-12-01",
+            "invoice_id": "INV-003",
+            "invoice_number": "INV-N-501",
+            "lines": [
+                {
+                    "qty": 200,
+                    "sku": "PAPER",
+                    "unit_price": "5.00"
+                },
+                {
+                    "qty": 20,
+                    "sku": "INK",
+                    "unit_price": "25.00"
+                }
+            ],
+            "po_id": "PO-1002",
+            "tax_amount": "90.00",
+            "total": "1590.00",
+            "vendor_id": "V-NORTH"
+        },
+        {
+            "bank_last4": "9999",
+            "currency": "USD",
+            "invoice_date": "2026-12-02",
+            "invoice_id": "INV-004",
+            "invoice_number": "INV-D-77",
+            "lines": [
+                {
+                    "qty": 100,
+                    "sku": "CLOUD-HRS",
+                    "unit_price": "50.00"
+                }
+            ],
+            "po_id": "PO-1003",
+            "tax_amount": "0.00",
+            "total": "5000.00",
+            "vendor_id": "V-DELTA"
+        },
+        {
+            "bank_last4": "3355",
+            "currency": "USD",
+            "invoice_date": "2026-12-02",
+            "invoice_id": "INV-005",
+            "invoice_number": "INV-O-310",
+            "lines": [
+                {
+                    "qty": 2,
+                    "sku": "FREIGHT",
+                    "unit_price": "200.00"
+                }
+            ],
+            "po_id": null,
+            "tax_amount": "33.00",
+            "total": "433.00",
+            "vendor_id": "V-ORBIT"
+        },
+        {
+            "bank_last4": "4417",
+            "currency": "USD",
+            "invoice_date": "2026-12-04",
+            "invoice_id": "INV-006",
+            "invoice_number": "INV-A-9002",
+            "lines": [
+                {
+                    "qty": 120,
+                    "sku": "WIDGET-A",
+                    "unit_price": "10.00"
+                }
+            ],
+            "po_id": "PO-1001",
+            "tax_amount": "99.00",
+            "total": "1299.00",
+            "vendor_id": "V-ACME"
+        },
+        {
+            "bank_last4": "9021",
+            "currency": "USD",
+            "invoice_date": "2026-12-04",
+            "invoice_id": "INV-007",
+            "invoice_number": "INV-N-502",
+            "lines": [
+                {
+                    "qty": 100,
+                    "sku": "PAPER",
+                    "unit_price": "5.60"
+                }
+            ],
+            "po_id": "PO-1002",
+            "tax_amount": "33.60",
+            "total": "593.60",
+            "vendor_id": "V-NORTH"
+        },
+        {
+            "bank_last4": "4417",
+            "currency": "USD",
+            "invoice_date": "2026-12-05",
+            "invoice_id": "INV-008",
+            "invoice_number": "INV-A-9003",
+            "lines": [
+                {
+                    "qty": 10,
+                    "sku": "WIDGET-B",
+                    "unit_price": "20.00"
+                }
+            ],
+            "po_id": "PO-1001",
+            "tax_amount": "40.00",
+            "total": "240.00",
+            "vendor_id": "V-ACME"
+        },
+        {
+            "bank_last4": "9021",
+            "currency": "USD",
+            "invoice_date": "2026-12-05",
+            "invoice_id": "INV-009",
+            "invoice_number": "INV-N-503",
+            "lines": [
+                {
+                    "qty": 10,
+                    "sku": "INK",
+                    "unit_price": "25.00"
+                }
+            ],
+            "po_id": "PO-1002",
+            "tax_amount": "15.00",
+            "total": "300.00",
+            "vendor_id": "V-NORTH"
+        },
+        {
+            "bank_last4": "3355",
+            "currency": "USD",
+            "invoice_date": "2026-12-06",
+            "invoice_id": "INV-010",
+            "invoice_number": "INV-O-311",
+            "lines": [
+                {
+                    "qty": 10,
+                    "sku": "WIDGET-A",
+                    "unit_price": "10.00"
+                }
+            ],
+            "po_id": "PO-1001",
+            "tax_amount": "8.25",
+            "total": "108.25",
+            "vendor_id": "V-ORBIT"
+        },
+        {
+            "bank_last4": "4417",
+            "currency": "USD",
+            "invoice_date": "2026-12-06",
+            "invoice_id": "INV-011",
+            "invoice_number": "INV-A-9004",
+            "lines": [
+                {
+                    "qty": 10,
+                    "sku": "GADGET",
+                    "unit_price": "100.00"
+                }
+            ],
+            "po_id": "PO-1005",
+            "tax_amount": "82.50",
+            "total": "1082.50",
+            "vendor_id": "V-ACME"
+        },
+        {
+            "bank_last4": "7780",
+            "currency": "USD",
+            "invoice_date": "2026-12-05",
+            "invoice_id": "INV-012",
+            "invoice_number": "INV-D-78",
+            "lines": [
+                {
+                    "qty": 40,
+                    "sku": "CLOUD-HRS",
+                    "unit_price": "50.00"
+                }
+            ],
+            "po_id": "PO-1003",
+            "tax_amount": "0.00",
+            "total": "2000.00",
+            "vendor_id": "V-DELTA"
+        },
+        {
+            "bank_last4": "3355",
+            "currency": "USD",
+            "invoice_date": "2026-12-07",
+            "invoice_id": "INV-013",
+            "invoice_number": "INV-O-312",
+            "lines": [
+                {
+                    "qty": 10,
+                    "sku": "FREIGHT",
+                    "unit_price": "200.00"
+                }
+            ],
+            "po_id": "PO-1004",
+            "tax_amount": "165.00",
+            "total": "2165.00",
+            "vendor_id": "V-ORBIT"
+        },
+        {
+            "bank_last4": "9021",
+            "currency": "USD",
+            "invoice_date": "2026-12-07",
+            "invoice_id": "INV-014",
+            "invoice_number": "INV-N-504",
+            "lines": [
+                {
+                    "qty": 5,
+                    "sku": "DESK",
+                    "unit_price": "300.00"
+                }
+            ],
+            "po_id": "PO-1006",
+            "tax_amount": "0.00",
+            "total": "1500.00",
+            "vendor_id": "V-NORTH"
+        },
+        {
+            "bank_last4": "4417",
+            "currency": "USD",
+            "invoice_date": "2026-12-08",
+            "invoice_id": "INV-015",
+            "invoice_number": "INV-A-9005",
+            "lines": [
+                {
+                    "qty": 1,
+                    "sku": "MYSTERY-ITEM",
+                    "unit_price": "999.00"
+                }
+            ],
+            "po_id": "PO-1001",
+            "tax_amount": "82.42",
+            "total": "1081.42",
+            "vendor_id": "V-ACME"
+        }
+    ],
+    "payments": [
+        {
+            "amount": "1590.00",
+            "invoice_number": "INV-N-501",
+            "payment_id": "PAY-77",
+            "status": "paid",
+            "vendor_id": "V-NORTH"
+        },
+        {
+            "amount": "2165.00",
+            "invoice_number": "INV-A-9001",
+            "payment_id": "PAY-78",
+            "status": "void",
+            "vendor_id": "V-ACME"
+        }
+    ],
+    "purchase_orders": [
+        {
+            "currency": "USD",
+            "lines": [
+                {
+                    "qty": 100,
+                    "sku": "WIDGET-A",
+                    "unit_price": "10.00"
+                },
+                {
+                    "qty": 50,
+                    "sku": "WIDGET-B",
+                    "unit_price": "20.00"
+                }
+            ],
+            "po_id": "PO-1001",
+            "tax_rate": "0.0825",
+            "vendor_id": "V-ACME"
+        },
+        {
+            "currency": "USD",
+            "lines": [
+                {
+                    "qty": 200,
+                    "sku": "PAPER",
+                    "unit_price": "5.00"
+                },
+                {
+                    "qty": 20,
+                    "sku": "INK",
+                    "unit_price": "25.00"
+                }
+            ],
+            "po_id": "PO-1002",
+            "tax_rate": "0.06",
+            "vendor_id": "V-NORTH"
+        },
+        {
+            "currency": "USD",
+            "lines": [
+                {
+                    "qty": 100,
+                    "sku": "CLOUD-HRS",
+                    "unit_price": "50.00"
+                }
+            ],
+            "po_id": "PO-1003",
+            "tax_rate": "0",
+            "vendor_id": "V-DELTA"
+        },
+        {
+            "currency": "USD",
+            "lines": [
+                {
+                    "qty": 10,
+                    "sku": "FREIGHT",
+                    "unit_price": "200.00"
+                }
+            ],
+            "po_id": "PO-1004",
+            "tax_rate": "0.0825",
+            "vendor_id": "V-ORBIT"
+        },
+        {
+            "currency": "USD",
+            "lines": [
+                {
+                    "qty": 10,
+                    "sku": "GADGET",
+                    "unit_price": "100.00"
+                }
+            ],
+            "po_id": "PO-1005",
+            "tax_rate": "0.0825",
+            "vendor_id": "V-ACME"
+        },
+        {
+            "currency": "EUR",
+            "lines": [
+                {
+                    "qty": 5,
+                    "sku": "DESK",
+                    "unit_price": "300.00"
+                }
+            ],
+            "po_id": "PO-1006",
+            "tax_rate": "0",
+            "vendor_id": "V-NORTH"
+        }
+    ],
+    "receipts": [
+        {
+            "lines": [
+                {
+                    "qty": 100,
+                    "sku": "WIDGET-A"
+                },
+                {
+                    "qty": 50,
+                    "sku": "WIDGET-B"
+                }
+            ],
+            "po_id": "PO-1001",
+            "receipt_id": "GR-1"
+        },
+        {
+            "lines": [
+                {
+                    "qty": 200,
+                    "sku": "PAPER"
+                },
+                {
+                    "qty": 20,
+                    "sku": "INK"
+                }
+            ],
+            "po_id": "PO-1002",
+            "receipt_id": "GR-2"
+        },
+        {
+            "lines": [
+                {
+                    "qty": 100,
+                    "sku": "CLOUD-HRS"
+                }
+            ],
+            "po_id": "PO-1003",
+            "receipt_id": "GR-3"
+        },
+        {
+            "lines": [
+                {
+                    "qty": 10,
+                    "sku": "FREIGHT"
+                }
+            ],
+            "po_id": "PO-1004",
+            "receipt_id": "GR-4"
+        },
+        {
+            "lines": [
+                {
+                    "qty": 5,
+                    "sku": "DESK"
+                }
+            ],
+            "po_id": "PO-1006",
+            "receipt_id": "GR-6"
+        }
+    ],
+    "vendors": [
+        {
+            "bank_last4": "4417",
+            "name": "Acme Industrial Supply (fictional)",
+            "vendor_id": "V-ACME"
+        },
+        {
+            "bank_last4": "9021",
+            "name": "Northwind Office Co (fictional)",
+            "vendor_id": "V-NORTH"
+        },
+        {
+            "bank_changed_date": "2026-11-20",
+            "bank_last4": "7780",
+            "name": "Delta Cloud Services (fictional)",
+            "vendor_id": "V-DELTA"
+        },
+        {
+            "bank_last4": "3355",
+            "name": "Orbit Logistics (fictional)",
+            "vendor_id": "V-ORBIT"
+        }
+    ]
+}

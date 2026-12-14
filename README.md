@@ -14,7 +14,7 @@ Building 100 production-style AI agents across industries — open-source models
 | 8 | Pharmacy refill & interaction flagger | Healthcare | DSPy | `llava:7b (Ollama, vision)` | planned |
 | 9 | Remote-monitoring alert triager | Healthcare | Semantic Kernel | `qwen3:8b (Ollama)` | planned |
 | 10 | Provider credentialing verifier | Healthcare | MCP + LangChain | `llama3.2:3b (Ollama)` | planned |
-| 11 | Invoice-to-payment reconciliation agent | Finance & Insurance | LangGraph | `llama3.1:8b (Ollama)` | planned |
+| 11 | Invoice-to-payment reconciliation agent | Finance & Insurance | LangGraph | `llama3.1:8b (Ollama)` | built-locally |
 | 12 | Loan document underwriting assistant | Finance & Insurance | CrewAI | `qwen2.5:7b (Ollama)` | planned |
 | 13 | Fraud transaction investigator | Finance & Insurance | AG2 (AutoGen) | `mistral:7b (Ollama)` | planned |
 | 14 | Insurance claims FNOL intake agent | Finance & Insurance | LlamaIndex Workflows | `qwen2.5-coder:7b (Ollama)` | planned |
@@ -33,7 +33,7 @@ Building 100 production-style AI agents across industries — open-source models
 | 27 | Cart abandonment recovery drafter | Retail & E-commerce | Pydantic AI | `phi4-mini (Ollama)` | planned |
 | 28 | Supplier negotiation prep agent | Retail & E-commerce | DSPy | `llava:7b (Ollama, vision)` | planned |
 | 29 | Store planogram auditor | Retail & E-commerce | Semantic Kernel | `qwen3:8b (Ollama)` | planned |
-| 30 | E-commerce support agent with order tools | Retail & E-commerce | MCP + LangChain | `llama3.2:3b (Ollama)` | built-locally |
+| 30 | E-commerce support agent with order tools | Retail & E-commerce | MCP + LangChain | `llama3.2:3b (Ollama)` | shipped |
 | 31 | Lease abstraction agent | Real Estate & Construction | LangGraph | `llama3.1:8b (Ollama)` | planned |
 | 32 | Property listing writer + comp researcher | Real Estate & Construction | CrewAI | `qwen2.5:7b (Ollama)` | planned |
 | 33 | Tenant maintenance triage agent | Real Estate & Construction | AG2 (AutoGen) | `mistral:7b (Ollama)` | planned |

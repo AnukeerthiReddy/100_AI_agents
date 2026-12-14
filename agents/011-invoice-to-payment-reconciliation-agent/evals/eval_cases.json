@@ -1,0 +1,1414 @@
+{
+  "agent": 11,
+  "cases": [
+    {
+      "name": "clean-3way-match",
+      "description": "Invoice = PO = receipt, tax correct",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "PAY",
+          "rules_contains": []
+        }
+      }
+    },
+    {
+      "name": "duplicate-invoice",
+      "description": "Same vendor+number, different formatting",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "1111"
+          },
+          {
+            "invoice_id": "I2",
+            "vendor_id": "V1",
+            "invoice_number": "N-1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "PAY",
+          "rules_contains": []
+        },
+        "I2": {
+          "decision": "ESCALATE",
+          "rules_contains": [
+            "REC001"
+          ]
+        }
+      }
+    },
+    {
+      "name": "already-paid",
+      "description": "Prior payment settled the invoice in full",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [
+          {
+            "payment_id": "P1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "amount": "1100.00",
+            "status": "paid"
+          }
+        ],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "ESCALATE",
+          "rules_contains": [
+            "REC002"
+          ]
+        }
+      }
+    },
+    {
+      "name": "partially-paid",
+      "description": "Prior payment covered part of the total",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [
+          {
+            "payment_id": "P1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "amount": "500.00",
+            "status": "paid"
+          }
+        ],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "HOLD",
+          "rules_contains": [
+            "REC002"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bank-mismatch",
+      "description": "Remittance bank != vendor master (redirection fraud)",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "9999"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "ESCALATE",
+          "rules_contains": [
+            "REC003"
+          ]
+        }
+      }
+    },
+    {
+      "name": "recent-bank-change",
+      "description": "Vendor bank changed 11 days before invoice",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111",
+            "bank_changed_date": "2026-11-20"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "ESCALATE",
+          "rules_contains": [
+            "REC014"
+          ]
+        }
+      }
+    },
+    {
+      "name": "missing-po",
+      "description": "Invoice has no PO reference",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": null,
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "HOLD",
+          "rules_contains": [
+            "REC004"
+          ]
+        }
+      }
+    },
+    {
+      "name": "vendor-mismatch",
+      "description": "Invoice vendor is not the PO vendor",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          },
+          {
+            "vendor_id": "V2",
+            "name": "Vendor Two (fictional)",
+            "bank_last4": "2222"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V2",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "2222"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "ESCALATE",
+          "rules_contains": [
+            "REC005"
+          ]
+        }
+      }
+    },
+    {
+      "name": "billed-more-than-received",
+      "description": "Billed 10, received 8",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 8
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "HOLD",
+          "rules_contains": [
+            "REC006"
+          ]
+        }
+      }
+    },
+    {
+      "name": "billed-more-than-ordered",
+      "description": "Billed/received 12, ordered 10",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 12
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 12,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "120.00",
+            "total": "1320.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "HOLD",
+          "rules_contains": [
+            "REC007"
+          ]
+        }
+      }
+    },
+    {
+      "name": "price-variance",
+      "description": "Unit price 10% above PO",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "110.00"
+              }
+            ],
+            "tax_amount": "110.00",
+            "total": "1210.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "HOLD",
+          "rules_contains": [
+            "REC008"
+          ]
+        }
+      }
+    },
+    {
+      "name": "price-within-tolerance",
+      "description": "Unit price 0.5% above PO (tolerance 1%)",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.50"
+              }
+            ],
+            "tax_amount": "100.50",
+            "total": "1105.50",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "PAY",
+          "rules_contains": []
+        }
+      }
+    },
+    {
+      "name": "tax-variance",
+      "description": "Tax billed 150 vs expected 100",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "150.00",
+            "total": "1150.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "HOLD",
+          "rules_contains": [
+            "REC009"
+          ]
+        }
+      }
+    },
+    {
+      "name": "arithmetic-mismatch",
+      "description": "Subtotal+tax != invoice total",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1200.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "HOLD",
+          "rules_contains": [
+            "REC010"
+          ]
+        }
+      }
+    },
+    {
+      "name": "no-receipt",
+      "description": "PO exists, nothing received",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "HOLD",
+          "rules_contains": [
+            "REC011",
+            "REC006"
+          ]
+        }
+      }
+    },
+    {
+      "name": "unknown-sku",
+      "description": "Billed SKU never ordered",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "NOPE",
+                "qty": 1,
+                "unit_price": "1000.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "HOLD",
+          "rules_contains": [
+            "REC012"
+          ]
+        }
+      }
+    },
+    {
+      "name": "currency-mismatch",
+      "description": "Invoice EUR vs PO USD",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "EUR",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "HOLD",
+          "rules_contains": [
+            "REC013"
+          ]
+        }
+      }
+    },
+    {
+      "name": "unknown-vendor",
+      "description": "Vendor not in master data",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "VX",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.00",
+            "total": "1100.00",
+            "bank_last4": "5555"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "ESCALATE",
+          "rules_contains": [
+            "REC003"
+          ]
+        }
+      }
+    },
+    {
+      "name": "tax-rounding-tolerance",
+      "description": "Tax off by 2 cents (within tolerance)",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ],
+            "tax_amount": "100.02",
+            "total": "1100.02",
+            "bank_last4": "1111"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "PAY",
+          "rules_contains": []
+        }
+      }
+    },
+    {
+      "name": "escalate-beats-hold",
+      "description": "Fraud signal + price variance -> ESCALATE",
+      "dataset": {
+        "vendors": [
+          {
+            "vendor_id": "V1",
+            "name": "Vendor One (fictional)",
+            "bank_last4": "1111"
+          }
+        ],
+        "purchase_orders": [
+          {
+            "po_id": "PO-1",
+            "vendor_id": "V1",
+            "currency": "USD",
+            "tax_rate": "0.10",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "100.00"
+              }
+            ]
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "GR-1",
+            "po_id": "PO-1",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10
+              }
+            ]
+          }
+        ],
+        "payments": [],
+        "invoices": [
+          {
+            "invoice_id": "I1",
+            "vendor_id": "V1",
+            "invoice_number": "N1",
+            "invoice_date": "2026-12-01",
+            "po_id": "PO-1",
+            "currency": "USD",
+            "lines": [
+              {
+                "sku": "SKU1",
+                "qty": 10,
+                "unit_price": "110.00"
+              }
+            ],
+            "tax_amount": "110.00",
+            "total": "1210.00",
+            "bank_last4": "9999"
+          }
+        ]
+      },
+      "expected": {
+        "I1": {
+          "decision": "ESCALATE",
+          "rules_contains": [
+            "REC003",
+            "REC008"
+          ]
+        }
+      }
+    }
+  ]
+}
