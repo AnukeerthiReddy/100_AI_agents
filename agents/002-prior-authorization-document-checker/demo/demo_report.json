@@ -1,0 +1,1364 @@
+{
+  "summary": {
+    "as_of": "2026-12-14",
+    "packets": 11,
+    "ready": 3,
+    "needs_fixes": 5,
+    "escalate_to_human": 3,
+    "findings_by_rule": {
+      "PA001": 1,
+      "PA002": 1,
+      "PA003": 1,
+      "PA004": 1,
+      "PA005": 1,
+      "PA006": 1,
+      "PA007": 1,
+      "PA008": 1,
+      "PA009": 1,
+      "PA010": 1,
+      "PA011": 1,
+      "PA012": 1,
+      "PA013": 1,
+      "PA014": 1,
+      "PA015": 1,
+      "PA016": 1
+    },
+    "roles_run": [
+      "Intake & Completeness Checker",
+      "Code & Documentation Matcher",
+      "Payer-Requirements Auditor",
+      "Packet Coordinator"
+    ]
+  },
+  "llm_status": "not requested",
+  "llm_explanation": "",
+  "packets": [
+    {
+      "packet_id": "PA-001",
+      "patient_id": "PT-SYN-001",
+      "payer_id": "PAYER-NORTHSTAR",
+      "procedure_code": "72148",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "provider_name": "Dr. Example (fictional)",
+      "submission_deadline": "2026-12-28",
+      "documents_submitted": 4,
+      "decision": "READY",
+      "findings": [],
+      "fix_checklist": [],
+      "audit": [
+        {
+          "rule_id": "PA001",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA009",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA015",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA004",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA005",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA007",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA012",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA002",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA003",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA006",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA008",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA013",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA016",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA010",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA011",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA014",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "DECISION",
+          "role": "Packet Coordinator",
+          "result": "pass",
+          "decision": "READY"
+        }
+      ]
+    },
+    {
+      "packet_id": "PA-002",
+      "patient_id": "PT-SYN-002",
+      "payer_id": "PAYER-NORTHSTAR",
+      "procedure_code": "72148",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "provider_name": "Dr. Example (fictional)",
+      "submission_deadline": "2026-12-28",
+      "documents_submitted": 3,
+      "decision": "NEEDS_FIXES",
+      "findings": [
+        {
+          "rule_id": "PA001",
+          "severity": "major",
+          "title": "Required document missing",
+          "detail": "The payer checklist requires documents that are not in the packet; submitting now invites an administrative denial.",
+          "evidence": "missing: imaging_report",
+          "expected": "all required document types present",
+          "fix": "Obtain and attach: imaging_report.",
+          "role": "Intake & Completeness Checker"
+        }
+      ],
+      "fix_checklist": [
+        "Obtain and attach: imaging_report."
+      ],
+      "audit": [
+        {
+          "rule_id": "PA001",
+          "role": "Intake & Completeness Checker",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA009",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA015",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA004",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA005",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA007",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA012",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA002",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA003",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA006",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA008",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA013",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA016",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA010",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA011",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA014",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "DECISION",
+          "role": "Packet Coordinator",
+          "result": "pass",
+          "decision": "NEEDS_FIXES"
+        }
+      ]
+    },
+    {
+      "packet_id": "PA-003",
+      "patient_id": "PT-SYN-003",
+      "payer_id": "PAYER-NORTHSTAR",
+      "procedure_code": "72148",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "provider_name": "Dr. Example (fictional)",
+      "submission_deadline": "2026-12-28",
+      "documents_submitted": 4,
+      "decision": "NEEDS_FIXES",
+      "findings": [
+        {
+          "rule_id": "PA002",
+          "severity": "major",
+          "title": "Required document is stale",
+          "detail": "The most recent copy of a required document is older than the payer's freshness window.",
+          "evidence": "clinical_notes: newest 2026-08-01 (135d old, max 90d)",
+          "expected": "required documents within payer max-age window",
+          "fix": "Obtain a current version of the stale document(s).",
+          "role": "Payer-Requirements Auditor"
+        },
+        {
+          "rule_id": "PA006",
+          "severity": "major",
+          "title": "Required signature missing",
+          "detail": "A document type the payer requires to be signed has no signed copy in the packet.",
+          "evidence": "unsigned: pa_request_form",
+          "expected": "signed copy of each signature-required document",
+          "fix": "Route for signature: pa_request_form.",
+          "role": "Payer-Requirements Auditor"
+        }
+      ],
+      "fix_checklist": [
+        "Obtain a current version of the stale document(s).",
+        "Route for signature: pa_request_form."
+      ],
+      "audit": [
+        {
+          "rule_id": "PA001",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA009",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA015",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA004",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA005",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA007",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA012",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA002",
+          "role": "Payer-Requirements Auditor",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA003",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA006",
+          "role": "Payer-Requirements Auditor",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA008",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA013",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA016",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA010",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA011",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA014",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "DECISION",
+          "role": "Packet Coordinator",
+          "result": "pass",
+          "decision": "NEEDS_FIXES"
+        }
+      ]
+    },
+    {
+      "packet_id": "PA-004",
+      "patient_id": "PT-SYN-004",
+      "payer_id": "PAYER-NORTHSTAR",
+      "procedure_code": "72148",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "provider_name": "Dr. Example (fictional)",
+      "submission_deadline": "2026-12-28",
+      "documents_submitted": 4,
+      "decision": "ESCALATE_TO_HUMAN",
+      "findings": [
+        {
+          "rule_id": "PA007",
+          "severity": "critical",
+          "title": "Patient ID mismatch across documents",
+          "detail": "A document in the packet belongs to a different patient ID than the packet \u2014 wrong-patient submission and privacy risk. Stop and verify by hand.",
+          "evidence": "PA-004-DOC-3 (imaging_report) patient PT-SYN-999 != packet PT-SYN-004",
+          "expected": "every document patient_id = PT-SYN-004",
+          "fix": "Quarantine the packet; a human must verify each document belongs to this patient before anything is submitted.",
+          "role": "Code & Documentation Matcher"
+        }
+      ],
+      "fix_checklist": [
+        "Quarantine the packet; a human must verify each document belongs to this patient before anything is submitted."
+      ],
+      "audit": [
+        {
+          "rule_id": "PA001",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA009",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA015",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA004",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA005",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA007",
+          "role": "Code & Documentation Matcher",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA012",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA002",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA003",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA006",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA008",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA013",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA016",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA010",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA011",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA014",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "DECISION",
+          "role": "Packet Coordinator",
+          "result": "pass",
+          "decision": "ESCALATE_TO_HUMAN"
+        }
+      ]
+    },
+    {
+      "packet_id": "PA-005",
+      "patient_id": "PT-SYN-005",
+      "payer_id": "PAYER-NORTHSTAR",
+      "procedure_code": "72148",
+      "diagnosis_codes": [
+        "M5450"
+      ],
+      "provider_name": "Dr. Example (fictional)",
+      "submission_deadline": "2026-12-28",
+      "documents_submitted": 4,
+      "decision": "NEEDS_FIXES",
+      "findings": [
+        {
+          "rule_id": "PA005",
+          "severity": "major",
+          "title": "Diagnosis code missing or malformed",
+          "detail": "Diagnosis codes are absent or not ICD-10-shaped; most payers reject the packet outright. (Format check only \u2014 this agent never judges whether a diagnosis is correct.)",
+          "evidence": "malformed: M5450",
+          "expected": "at least one ICD-10-shaped code, e.g. M54.50",
+          "fix": "Have coding confirm and enter valid ICD-10 diagnosis code(s).",
+          "role": "Code & Documentation Matcher"
+        },
+        {
+          "rule_id": "PA008",
+          "severity": "major",
+          "title": "Clinical-justification element missing",
+          "detail": "The payer checklist requires justification elements that are not documented in the packet. (Presence check only \u2014 whether the justification is clinically sufficient is for the treating provider and payer reviewer, not this agent.)",
+          "evidence": "missing elements: failed_conservative_therapy, functional_limitation",
+          "expected": "all checklist justification elements documented",
+          "fix": "Ask the provider to document: failed_conservative_therapy, functional_limitation.",
+          "role": "Payer-Requirements Auditor"
+        }
+      ],
+      "fix_checklist": [
+        "Have coding confirm and enter valid ICD-10 diagnosis code(s).",
+        "Ask the provider to document: failed_conservative_therapy, functional_limitation."
+      ],
+      "audit": [
+        {
+          "rule_id": "PA001",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA009",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA015",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA004",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA005",
+          "role": "Code & Documentation Matcher",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA007",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA012",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA002",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA003",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA006",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA008",
+          "role": "Payer-Requirements Auditor",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA013",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA016",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA010",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA011",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA014",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "DECISION",
+          "role": "Packet Coordinator",
+          "result": "pass",
+          "decision": "NEEDS_FIXES"
+        }
+      ]
+    },
+    {
+      "packet_id": "PA-006",
+      "patient_id": "PT-SYN-006",
+      "payer_id": "PAYER-NORTHSTAR",
+      "procedure_code": "72148",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "provider_name": "Dr. Example (fictional)",
+      "submission_deadline": "2026-12-10",
+      "documents_submitted": 4,
+      "decision": "ESCALATE_TO_HUMAN",
+      "findings": [
+        {
+          "rule_id": "PA003",
+          "severity": "major",
+          "title": "Expired document in packet",
+          "detail": "A document's expiry date has passed (e.g. consent or eligibility verification).",
+          "evidence": "PA-006-DOC-4 (eligibility_verification) expired 2026-12-01",
+          "expected": "expiry on or after 2026-12-14",
+          "fix": "Renew/replace the expired document(s).",
+          "role": "Payer-Requirements Auditor"
+        },
+        {
+          "rule_id": "PA010",
+          "severity": "critical",
+          "title": "Submission deadline passed",
+          "detail": "The payer submission deadline has passed; a human must decide on late-submission / appeal options \u2014 do not just submit and hope.",
+          "evidence": "deadline 2026-12-10 < as_of 2026-12-14",
+          "expected": "submission on or before 2026-12-10",
+          "fix": "Escalate to the PA team lead for late-submission options.",
+          "role": "Packet Coordinator"
+        }
+      ],
+      "fix_checklist": [
+        "Renew/replace the expired document(s).",
+        "Escalate to the PA team lead for late-submission options."
+      ],
+      "audit": [
+        {
+          "rule_id": "PA001",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA009",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA015",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA004",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA005",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA007",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA012",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA002",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA003",
+          "role": "Payer-Requirements Auditor",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA006",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA008",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA013",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA016",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA010",
+          "role": "Packet Coordinator",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA011",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA014",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "DECISION",
+          "role": "Packet Coordinator",
+          "result": "pass",
+          "decision": "ESCALATE_TO_HUMAN"
+        }
+      ]
+    },
+    {
+      "packet_id": "PA-007",
+      "patient_id": "PT-SYN-007",
+      "payer_id": "PAYER-HARBOR",
+      "procedure_code": "97110",
+      "diagnosis_codes": [
+        "M25.511"
+      ],
+      "provider_name": "Dr. Example (fictional)",
+      "submission_deadline": "2026-12-28",
+      "documents_submitted": 3,
+      "decision": "READY",
+      "findings": [],
+      "fix_checklist": [],
+      "audit": [
+        {
+          "rule_id": "PA001",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA009",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA015",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA004",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA005",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA007",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA012",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA002",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA003",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA006",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA008",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA013",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA016",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA010",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA011",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA014",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "DECISION",
+          "role": "Packet Coordinator",
+          "result": "pass",
+          "decision": "READY"
+        }
+      ]
+    },
+    {
+      "packet_id": "PA-008",
+      "patient_id": "PT-SYN-008",
+      "payer_id": "PAYER-NORTHSTAR",
+      "procedure_code": "72148",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "provider_name": "Dr. Example (fictional)",
+      "submission_deadline": "2026-12-16",
+      "documents_submitted": 5,
+      "decision": "READY",
+      "findings": [
+        {
+          "rule_id": "PA009",
+          "severity": "warning",
+          "title": "Duplicate document in packet",
+          "detail": "The same document appears more than once; duplicates slow payer review and can mask a missing distinct document.",
+          "evidence": "PA-008-DOC-5 duplicates PA-008-DOC-2 (clinical_notes)",
+          "expected": "each document included once",
+          "fix": "Remove the duplicate copy/copies before submission.",
+          "role": "Intake & Completeness Checker"
+        },
+        {
+          "rule_id": "PA011",
+          "severity": "warning",
+          "title": "Submission deadline urgent",
+          "detail": "Deadline is within 3 days; prioritize this packet so fixes don't push it past the deadline.",
+          "evidence": "deadline 2026-12-16, as_of 2026-12-14",
+          "expected": "submission comfortably before the deadline",
+          "fix": "Expedite: complete fixes and human review today.",
+          "role": "Packet Coordinator"
+        }
+      ],
+      "fix_checklist": [
+        "Remove the duplicate copy/copies before submission.",
+        "Expedite: complete fixes and human review today."
+      ],
+      "audit": [
+        {
+          "rule_id": "PA001",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA009",
+          "role": "Intake & Completeness Checker",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA015",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA004",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA005",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA007",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA012",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA002",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA003",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA006",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA008",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA013",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA016",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA010",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA011",
+          "role": "Packet Coordinator",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA014",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "DECISION",
+          "role": "Packet Coordinator",
+          "result": "pass",
+          "decision": "READY"
+        }
+      ]
+    },
+    {
+      "packet_id": "PA-009",
+      "patient_id": "PT-SYN-009",
+      "payer_id": "PAYER-NORTHSTAR",
+      "procedure_code": "70553",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "provider_name": "Dr. Example (fictional)",
+      "submission_deadline": "2026-12-28",
+      "documents_submitted": 4,
+      "decision": "ESCALATE_TO_HUMAN",
+      "findings": [
+        {
+          "rule_id": "PA012",
+          "severity": "critical",
+          "title": "Procedure not on payer checklist covered codes",
+          "detail": "The procedure code is not in the checklist's covered-code list. This is not a coverage determination \u2014 the checklist may be stale or the code may need a different pathway \u2014 so a human must verify before submission.",
+          "evidence": "procedure 70553 not in ['72148', '73721', '97110', 'J7321']",
+          "expected": "procedure code present in payer checklist, or a documented exception pathway",
+          "fix": "Verify current payer policy / correct code with coding and the payer; do not submit until resolved.",
+          "role": "Code & Documentation Matcher"
+        },
+        {
+          "rule_id": "PA014",
+          "severity": "critical",
+          "title": "Direct identifier in note excerpt",
+          "detail": "The note excerpt contains a direct-identifier pattern (redacted here). This system works on pseudonyms only \u2014 remove identifiers before the packet moves anywhere.",
+          "evidence": "found: SSN-like number (values redacted)",
+          "expected": "pseudonymized notes, no direct identifiers",
+          "fix": "Redact the identifier(s), re-extract the excerpt, and follow your PHI-incident procedure if this left the secure environment.",
+          "role": "Packet Coordinator"
+        }
+      ],
+      "fix_checklist": [
+        "Verify current payer policy / correct code with coding and the payer; do not submit until resolved.",
+        "Redact the identifier(s), re-extract the excerpt, and follow your PHI-incident procedure if this left the secure environment."
+      ],
+      "audit": [
+        {
+          "rule_id": "PA001",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA009",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA015",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA004",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA005",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA007",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA012",
+          "role": "Code & Documentation Matcher",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA002",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA003",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA006",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA008",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA013",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA016",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA010",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA011",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA014",
+          "role": "Packet Coordinator",
+          "result": "fail"
+        },
+        {
+          "rule_id": "DECISION",
+          "role": "Packet Coordinator",
+          "result": "pass",
+          "decision": "ESCALATE_TO_HUMAN"
+        }
+      ]
+    },
+    {
+      "packet_id": "PA-010",
+      "patient_id": "PT-SYN-010",
+      "payer_id": "PAYER-NORTHSTAR",
+      "procedure_code": "MRI-LUMBAR",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "provider_name": "Dr. Example (fictional)",
+      "submission_deadline": "2026-12-28",
+      "documents_submitted": 4,
+      "decision": "NEEDS_FIXES",
+      "findings": [
+        {
+          "rule_id": "PA004",
+          "severity": "major",
+          "title": "Procedure code missing or malformed",
+          "detail": "No valid CPT/HCPCS-shaped procedure code on the packet; the payer cannot process a request without one. (Format check only \u2014 code selection is a human/coder decision.)",
+          "evidence": "procedure_code: MRI-LUMBAR",
+          "expected": "CPT (5 digits / 4 digits+T) or HCPCS (letter+4 digits)",
+          "fix": "Have coding confirm and enter the procedure code.",
+          "role": "Code & Documentation Matcher"
+        },
+        {
+          "rule_id": "PA013",
+          "severity": "major",
+          "title": "Provider NPI missing or malformed",
+          "detail": "The ordering/rendering provider NPI is absent or not 10 digits; payers reject packets without a valid NPI.",
+          "evidence": "npi: 12345",
+          "expected": "10-digit NPI",
+          "fix": "Confirm the provider's NPI from credentialing records and enter it.",
+          "role": "Payer-Requirements Auditor"
+        }
+      ],
+      "fix_checklist": [
+        "Have coding confirm and enter the procedure code.",
+        "Confirm the provider's NPI from credentialing records and enter it."
+      ],
+      "audit": [
+        {
+          "rule_id": "PA001",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA009",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA015",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA004",
+          "role": "Code & Documentation Matcher",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA005",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA007",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA012",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA002",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA003",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA006",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA008",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA013",
+          "role": "Payer-Requirements Auditor",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA016",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA010",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA011",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA014",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "DECISION",
+          "role": "Packet Coordinator",
+          "result": "pass",
+          "decision": "NEEDS_FIXES"
+        }
+      ]
+    },
+    {
+      "packet_id": "PA-011",
+      "patient_id": "PT-SYN-011",
+      "payer_id": "PAYER-NORTHSTAR",
+      "procedure_code": "72148",
+      "diagnosis_codes": [
+        "M54.50"
+      ],
+      "provider_name": "Dr. Example (fictional)",
+      "submission_deadline": "2026-12-28",
+      "documents_submitted": 4,
+      "decision": "NEEDS_FIXES",
+      "findings": [
+        {
+          "rule_id": "PA015",
+          "severity": "major",
+          "title": "Future-dated document",
+          "detail": "A document is dated after the check date \u2014 a data-entry error or a document that does not exist yet.",
+          "evidence": "PA-011-DOC-1 (pa_request_form) dated 2026-12-20",
+          "expected": "document dates on or before 2026-12-14",
+          "fix": "Correct the document date or replace with the actual signed document.",
+          "role": "Intake & Completeness Checker"
+        },
+        {
+          "rule_id": "PA016",
+          "severity": "major",
+          "title": "Member ID missing",
+          "detail": "No member/subscriber ID on the packet; the payer cannot match the request to a member.",
+          "evidence": "member_id: (empty)",
+          "expected": "member ID present (pseudonymized in this system)",
+          "fix": "Add the member ID from the eligibility record.",
+          "role": "Payer-Requirements Auditor"
+        }
+      ],
+      "fix_checklist": [
+        "Correct the document date or replace with the actual signed document.",
+        "Add the member ID from the eligibility record."
+      ],
+      "audit": [
+        {
+          "rule_id": "PA001",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA009",
+          "role": "Intake & Completeness Checker",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA015",
+          "role": "Intake & Completeness Checker",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA004",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA005",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA007",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA012",
+          "role": "Code & Documentation Matcher",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA002",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA003",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA006",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA008",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA013",
+          "role": "Payer-Requirements Auditor",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA016",
+          "role": "Payer-Requirements Auditor",
+          "result": "fail"
+        },
+        {
+          "rule_id": "PA010",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA011",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "PA014",
+          "role": "Packet Coordinator",
+          "result": "pass"
+        },
+        {
+          "rule_id": "DECISION",
+          "role": "Packet Coordinator",
+          "result": "pass",
+          "decision": "NEEDS_FIXES"
+        }
+      ]
+    }
+  ]
+}

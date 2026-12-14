@@ -5,7 +5,7 @@ Building 100 production-style AI agents across industries — open-source models
 | # | Agent | Industry | Framework | Open-source model | Status |
 |---|---|---|---|---|---|
 | 1 | Patient intake triage router | Healthcare | LangGraph | `llama3.1:8b (Ollama)` | planned |
-| 2 | Prior-authorization document checker | Healthcare | CrewAI | `qwen2.5:7b (Ollama)` | planned |
+| 2 | Prior-authorization document checker | Healthcare | CrewAI | `qwen2.5:7b (Ollama)` | built-locally |
 | 3 | Clinical note summarizer with citations | Healthcare | AG2 (AutoGen) | `mistral:7b (Ollama)` | planned |
 | 4 | Appointment no-show predictor + outreach drafter | Healthcare | LlamaIndex Workflows | `qwen2.5-coder:7b (Ollama)` | planned |
 | 5 | Medical billing denial appeal drafter | Healthcare | Haystack | `deepseek-r1:8b (Ollama)` | planned |
@@ -14,7 +14,7 @@ Building 100 production-style AI agents across industries — open-source models
 | 8 | Pharmacy refill & interaction flagger | Healthcare | DSPy | `llava:7b (Ollama, vision)` | planned |
 | 9 | Remote-monitoring alert triager | Healthcare | Semantic Kernel | `qwen3:8b (Ollama)` | planned |
 | 10 | Provider credentialing verifier | Healthcare | MCP + LangChain | `llama3.2:3b (Ollama)` | planned |
-| 11 | Invoice-to-payment reconciliation agent | Finance & Insurance | LangGraph | `llama3.1:8b (Ollama)` | built-locally |
+| 11 | Invoice-to-payment reconciliation agent | Finance & Insurance | LangGraph | `llama3.1:8b (Ollama)` | shipped |
 | 12 | Loan document underwriting assistant | Finance & Insurance | CrewAI | `qwen2.5:7b (Ollama)` | planned |
 | 13 | Fraud transaction investigator | Finance & Insurance | AG2 (AutoGen) | `mistral:7b (Ollama)` | planned |
 | 14 | Insurance claims FNOL intake agent | Finance & Insurance | LlamaIndex Workflows | `qwen2.5-coder:7b (Ollama)` | planned |

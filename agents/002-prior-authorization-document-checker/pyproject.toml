@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prior-authorization-document-checker"
+version = "0.1.0"
+description = "Agent #2: prior-authorization document checker — CrewAI crew, deterministic rules, optional local Ollama model"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+crewai = ["crewai>=0.80"]
+
+[project.scripts]
+pa-doc-checker = "pa_doc_checker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

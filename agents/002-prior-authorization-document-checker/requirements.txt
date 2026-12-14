@@ -1,0 +1,3 @@
+# Core agent + tests: NO dependencies (Python 3.10+ stdlib only).
+# Optional: real CrewAI crew narration (--crewai flag; needs local Ollama)
+crewai>=0.80

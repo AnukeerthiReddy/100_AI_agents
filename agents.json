@@ -14,7 +14,7 @@
     "industry": "Healthcare",
     "framework": "CrewAI",
     "open_source_model": "qwen2.5:7b (Ollama)",
-    "status": "planned",
+    "status": "built-locally",
     "folder": "agents/002-prior-authorization-document-checker"
   },
   {
@@ -95,7 +95,7 @@
     "industry": "Finance & Insurance",
     "framework": "LangGraph",
     "open_source_model": "llama3.1:8b (Ollama)",
-    "status": "built-locally",
+    "status": "shipped",
     "folder": "agents/011-invoice-to-payment-reconciliation-agent"
   },
   {

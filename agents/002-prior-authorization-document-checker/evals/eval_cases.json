@@ -1,0 +1,2824 @@
+{
+  "agent": 2,
+  "cases": [
+    {
+      "name": "clean-packet",
+      "description": "Complete packet, all checks pass",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-001",
+            "patient_id": "PT-SYN-E01",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-001",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-001-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E01",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-001-1"
+              },
+              {
+                "doc_id": "EV-001-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E01",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-001-2"
+              },
+              {
+                "doc_id": "EV-001-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E01",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-001-3"
+              },
+              {
+                "doc_id": "EV-001-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E01",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-001-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-001": {
+          "decision": "READY",
+          "rules_contains": [],
+          "rules_absent": [
+            "PA001",
+            "PA007",
+            "PA014"
+          ]
+        }
+      }
+    },
+    {
+      "name": "missing-required-document",
+      "description": "clinical_notes absent",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-002",
+            "patient_id": "PT-SYN-E02",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-002",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-002-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E02",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-002-1"
+              },
+              {
+                "doc_id": "EV-002-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E02",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-002-3"
+              },
+              {
+                "doc_id": "EV-002-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E02",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-002-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-002": {
+          "decision": "NEEDS_FIXES",
+          "rules_contains": [
+            "PA001"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "stale-document",
+      "description": "Imaging report older than payer window",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-003",
+            "patient_id": "PT-SYN-E03",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-003",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-003-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E03",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-003-1"
+              },
+              {
+                "doc_id": "EV-003-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E03",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-003-2"
+              },
+              {
+                "doc_id": "EV-003-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-05-01",
+                "patient_id": "PT-SYN-E03",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-003-3"
+              },
+              {
+                "doc_id": "EV-003-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E03",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-003-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-003": {
+          "decision": "NEEDS_FIXES",
+          "rules_contains": [
+            "PA002"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "expired-document",
+      "description": "Eligibility verification expired yesterday",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-004",
+            "patient_id": "PT-SYN-E04",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-004",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-004-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E04",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-004-1"
+              },
+              {
+                "doc_id": "EV-004-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E04",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-004-2"
+              },
+              {
+                "doc_id": "EV-004-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E04",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-004-3"
+              },
+              {
+                "doc_id": "EV-004-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E04",
+                "signed": false,
+                "expires_on": "2026-12-13",
+                "content_hash": "syn-ev-004-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-004": {
+          "decision": "NEEDS_FIXES",
+          "rules_contains": [
+            "PA003"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "invalid-procedure-code",
+      "description": "Free-text procedure code",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-005",
+            "patient_id": "PT-SYN-E05",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-005",
+            "procedure_code": "MRI",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-005-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E05",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-005-1"
+              },
+              {
+                "doc_id": "EV-005-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E05",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-005-2"
+              },
+              {
+                "doc_id": "EV-005-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E05",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-005-3"
+              },
+              {
+                "doc_id": "EV-005-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E05",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-005-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-005": {
+          "decision": "NEEDS_FIXES",
+          "rules_contains": [
+            "PA004"
+          ],
+          "rules_absent": [
+            "PA012"
+          ]
+        }
+      }
+    },
+    {
+      "name": "hcpcs-procedure-code",
+      "description": "HCPCS J-code on checklist is valid",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-006",
+            "patient_id": "PT-SYN-E06",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-006",
+            "procedure_code": "J7321",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-006-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E06",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-006-1"
+              },
+              {
+                "doc_id": "EV-006-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E06",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-006-2"
+              },
+              {
+                "doc_id": "EV-006-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E06",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-006-3"
+              },
+              {
+                "doc_id": "EV-006-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E06",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-006-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-006": {
+          "decision": "READY",
+          "rules_contains": [],
+          "rules_absent": [
+            "PA004",
+            "PA012"
+          ]
+        }
+      }
+    },
+    {
+      "name": "missing-diagnosis",
+      "description": "No diagnosis codes at all",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-007",
+            "patient_id": "PT-SYN-E07",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-007",
+            "procedure_code": "72148",
+            "diagnosis_codes": [],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-007-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E07",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-007-1"
+              },
+              {
+                "doc_id": "EV-007-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E07",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-007-2"
+              },
+              {
+                "doc_id": "EV-007-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E07",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-007-3"
+              },
+              {
+                "doc_id": "EV-007-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E07",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-007-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-007": {
+          "decision": "NEEDS_FIXES",
+          "rules_contains": [
+            "PA005"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "malformed-diagnosis",
+      "description": "ICD-10 without required structure",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-008",
+            "patient_id": "PT-SYN-E08",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-008",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "back-pain"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-008-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E08",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-008-1"
+              },
+              {
+                "doc_id": "EV-008-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E08",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-008-2"
+              },
+              {
+                "doc_id": "EV-008-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E08",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-008-3"
+              },
+              {
+                "doc_id": "EV-008-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E08",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-008-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-008": {
+          "decision": "NEEDS_FIXES",
+          "rules_contains": [
+            "PA005"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "unsigned-required-document",
+      "description": "Clinical notes unsigned",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-009",
+            "patient_id": "PT-SYN-E09",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-009",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-009-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E09",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-009-1"
+              },
+              {
+                "doc_id": "EV-009-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E09",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-009-2"
+              },
+              {
+                "doc_id": "EV-009-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E09",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-009-3"
+              },
+              {
+                "doc_id": "EV-009-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E09",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-009-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-009": {
+          "decision": "NEEDS_FIXES",
+          "rules_contains": [
+            "PA006"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "patient-id-mismatch",
+      "description": "Notes belong to another patient ID",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-010",
+            "patient_id": "PT-SYN-E10",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-010",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-010-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E10",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-010-1"
+              },
+              {
+                "doc_id": "EV-010-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-OTHER",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-010-2"
+              },
+              {
+                "doc_id": "EV-010-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E10",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-010-3"
+              },
+              {
+                "doc_id": "EV-010-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E10",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-010-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-010": {
+          "decision": "ESCALATE_TO_HUMAN",
+          "rules_contains": [
+            "PA007"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "missing-justification-elements",
+      "description": "Two of three checklist elements undocumented",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-011",
+            "patient_id": "PT-SYN-E11",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-011",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-011-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E11",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-011-1"
+              },
+              {
+                "doc_id": "EV-011-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E11",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-011-2"
+              },
+              {
+                "doc_id": "EV-011-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E11",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-011-3"
+              },
+              {
+                "doc_id": "EV-011-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E11",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-011-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-011": {
+          "decision": "NEEDS_FIXES",
+          "rules_contains": [
+            "PA008"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "duplicate-document-warning",
+      "description": "Duplicate form is a warning; packet still READY",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-012",
+            "patient_id": "PT-SYN-E12",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-012",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-012-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E12",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-012-1"
+              },
+              {
+                "doc_id": "EV-012-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E12",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-012-2"
+              },
+              {
+                "doc_id": "EV-012-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E12",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-012-3"
+              },
+              {
+                "doc_id": "EV-012-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E12",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-012-4"
+              },
+              {
+                "doc_id": "EV-012-DOC-9",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E12",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-012-1"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-012": {
+          "decision": "READY",
+          "rules_contains": [
+            "PA009"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "deadline-passed",
+      "description": "Submission deadline in the past",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-013",
+            "patient_id": "PT-SYN-E13",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-013",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-01",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-013-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E13",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-013-1"
+              },
+              {
+                "doc_id": "EV-013-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E13",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-013-2"
+              },
+              {
+                "doc_id": "EV-013-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E13",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-013-3"
+              },
+              {
+                "doc_id": "EV-013-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E13",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-013-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-013": {
+          "decision": "ESCALATE_TO_HUMAN",
+          "rules_contains": [
+            "PA010"
+          ],
+          "rules_absent": [
+            "PA011"
+          ]
+        }
+      }
+    },
+    {
+      "name": "deadline-urgent-warning",
+      "description": "Deadline in 2 days: warning, still READY",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-014",
+            "patient_id": "PT-SYN-E14",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-014",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-16",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-014-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E14",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-014-1"
+              },
+              {
+                "doc_id": "EV-014-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E14",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-014-2"
+              },
+              {
+                "doc_id": "EV-014-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E14",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-014-3"
+              },
+              {
+                "doc_id": "EV-014-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E14",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-014-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-014": {
+          "decision": "READY",
+          "rules_contains": [
+            "PA011"
+          ],
+          "rules_absent": [
+            "PA010"
+          ]
+        }
+      }
+    },
+    {
+      "name": "procedure-not-on-checklist",
+      "description": "Valid CPT but not in payer covered-code list",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-015",
+            "patient_id": "PT-SYN-E15",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-015",
+            "procedure_code": "70553",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-015-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E15",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-015-1"
+              },
+              {
+                "doc_id": "EV-015-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E15",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-015-2"
+              },
+              {
+                "doc_id": "EV-015-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E15",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-015-3"
+              },
+              {
+                "doc_id": "EV-015-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E15",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-015-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-015": {
+          "decision": "ESCALATE_TO_HUMAN",
+          "rules_contains": [
+            "PA012"
+          ],
+          "rules_absent": [
+            "PA004"
+          ]
+        }
+      }
+    },
+    {
+      "name": "invalid-provider-npi",
+      "description": "NPI not 10 digits",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-016",
+            "patient_id": "PT-SYN-E16",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-016",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "NPI-123"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-016-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E16",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-016-1"
+              },
+              {
+                "doc_id": "EV-016-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E16",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-016-2"
+              },
+              {
+                "doc_id": "EV-016-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E16",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-016-3"
+              },
+              {
+                "doc_id": "EV-016-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E16",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-016-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-016": {
+          "decision": "NEEDS_FIXES",
+          "rules_contains": [
+            "PA013"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "identifier-in-note",
+      "description": "Email address planted in synthetic note excerpt",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-017",
+            "patient_id": "PT-SYN-E17",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-017",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note; contact fake@example.com (fictional).",
+            "documents": [
+              {
+                "doc_id": "EV-017-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E17",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-017-1"
+              },
+              {
+                "doc_id": "EV-017-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E17",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-017-2"
+              },
+              {
+                "doc_id": "EV-017-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E17",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-017-3"
+              },
+              {
+                "doc_id": "EV-017-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E17",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-017-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-017": {
+          "decision": "ESCALATE_TO_HUMAN",
+          "rules_contains": [
+            "PA014"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "future-dated-document",
+      "description": "Request form dated next month",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-018",
+            "patient_id": "PT-SYN-E18",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-018",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-018-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2027-01-05",
+                "patient_id": "PT-SYN-E18",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-018-1"
+              },
+              {
+                "doc_id": "EV-018-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E18",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-018-2"
+              },
+              {
+                "doc_id": "EV-018-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E18",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-018-3"
+              },
+              {
+                "doc_id": "EV-018-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E18",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-018-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-018": {
+          "decision": "NEEDS_FIXES",
+          "rules_contains": [
+            "PA015"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "unknown-payer-checklist",
+      "description": "Payer with no checklist: never guess requirements",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-019",
+            "patient_id": "PT-SYN-E19",
+            "payer_id": "PAYER-UNKNOWN",
+            "member_id": "MBR-SYN-019",
+            "procedure_code": "72148",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-019-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E19",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-019-1"
+              },
+              {
+                "doc_id": "EV-019-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E19",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-019-2"
+              },
+              {
+                "doc_id": "EV-019-DOC-3",
+                "doc_type": "imaging_report",
+                "document_date": "2026-11-20",
+                "patient_id": "PT-SYN-E19",
+                "signed": false,
+                "expires_on": null,
+                "content_hash": "syn-ev-019-3"
+              },
+              {
+                "doc_id": "EV-019-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E19",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-019-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-019": {
+          "decision": "ESCALATE_TO_HUMAN",
+          "rules_contains": [
+            "PA016"
+          ],
+          "rules_absent": []
+        }
+      }
+    },
+    {
+      "name": "escalate-beats-needs-fixes",
+      "description": "Critical PA012 + major PA001 -> ESCALATE_TO_HUMAN",
+      "dataset": {
+        "as_of": "2026-12-14",
+        "payer_checklists": {
+          "PAYER-NORTHSTAR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 90,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "imaging_report",
+                "max_age_days": 180,
+                "requires_signature": false
+              },
+              {
+                "doc_type": "eligibility_verification",
+                "max_age_days": 30,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "covered_procedure_codes": [
+              "72148",
+              "73721",
+              "97110",
+              "J7321"
+            ]
+          },
+          "PAYER-HARBOR": {
+            "required_documents": [
+              {
+                "doc_type": "pa_request_form",
+                "max_age_days": 30,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "clinical_notes",
+                "max_age_days": 60,
+                "requires_signature": true
+              },
+              {
+                "doc_type": "lab_results",
+                "max_age_days": 90,
+                "requires_signature": false
+              }
+            ],
+            "required_justification_elements": [
+              "symptom_duration",
+              "prior_treatment_history"
+            ],
+            "covered_procedure_codes": [
+              "97110",
+              "97530"
+            ]
+          }
+        },
+        "packets": [
+          {
+            "packet_id": "EV-020",
+            "patient_id": "PT-SYN-E20",
+            "payer_id": "PAYER-NORTHSTAR",
+            "member_id": "MBR-SYN-020",
+            "procedure_code": "70553",
+            "diagnosis_codes": [
+              "M54.50"
+            ],
+            "provider": {
+              "name": "Dr. Example (fictional)",
+              "npi": "1234567893"
+            },
+            "submission_deadline": "2026-12-28",
+            "justification_elements_present": [
+              "symptom_duration",
+              "failed_conservative_therapy",
+              "functional_limitation"
+            ],
+            "note_excerpt": "Synthetic note: patient reports lower-back pain for 8 weeks; conservative therapy attempted; daily activities limited. (Fictional.)",
+            "documents": [
+              {
+                "doc_id": "EV-020-DOC-1",
+                "doc_type": "pa_request_form",
+                "document_date": "2026-12-10",
+                "patient_id": "PT-SYN-E20",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-020-1"
+              },
+              {
+                "doc_id": "EV-020-DOC-2",
+                "doc_type": "clinical_notes",
+                "document_date": "2026-12-05",
+                "patient_id": "PT-SYN-E20",
+                "signed": true,
+                "expires_on": null,
+                "content_hash": "syn-ev-020-2"
+              },
+              {
+                "doc_id": "EV-020-DOC-4",
+                "doc_type": "eligibility_verification",
+                "document_date": "2026-12-12",
+                "patient_id": "PT-SYN-E20",
+                "signed": false,
+                "expires_on": "2027-01-12",
+                "content_hash": "syn-ev-020-4"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "EV-020": {
+          "decision": "ESCALATE_TO_HUMAN",
+          "rules_contains": [
+            "PA001",
+            "PA012"
+          ],
+          "rules_absent": []
+        }
+      }
+    }
+  ]
+}
