@@ -1,0 +1,902 @@
+[
+  {
+    "id": 1,
+    "name": "Patient intake triage router",
+    "industry": "Healthcare",
+    "framework": "LangGraph",
+    "open_source_model": "llama3.1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/001-patient-intake-triage-router"
+  },
+  {
+    "id": 2,
+    "name": "Prior-authorization document checker",
+    "industry": "Healthcare",
+    "framework": "CrewAI",
+    "open_source_model": "qwen2.5:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/002-prior-authorization-document-checker"
+  },
+  {
+    "id": 3,
+    "name": "Clinical note summarizer with citations",
+    "industry": "Healthcare",
+    "framework": "AG2 (AutoGen)",
+    "open_source_model": "mistral:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/003-clinical-note-summarizer-with-citations"
+  },
+  {
+    "id": 4,
+    "name": "Appointment no-show predictor + outreach drafter",
+    "industry": "Healthcare",
+    "framework": "LlamaIndex Workflows",
+    "open_source_model": "qwen2.5-coder:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/004-appointment-no-show-predictor-plus-outreach-drafter"
+  },
+  {
+    "id": 5,
+    "name": "Medical billing denial appeal drafter",
+    "industry": "Healthcare",
+    "framework": "Haystack",
+    "open_source_model": "deepseek-r1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/005-medical-billing-denial-appeal-drafter"
+  },
+  {
+    "id": 6,
+    "name": "Lab result explainer (plain language, non-diagnostic)",
+    "industry": "Healthcare",
+    "framework": "smolagents",
+    "open_source_model": "gemma3:4b (Ollama)",
+    "status": "planned",
+    "folder": "agents/006-lab-result-explainer-plain-language,-non-diagnostic"
+  },
+  {
+    "id": 7,
+    "name": "Hospital bed & discharge planner",
+    "industry": "Healthcare",
+    "framework": "Pydantic AI",
+    "open_source_model": "phi4-mini (Ollama)",
+    "status": "planned",
+    "folder": "agents/007-hospital-bed-and-discharge-planner"
+  },
+  {
+    "id": 8,
+    "name": "Pharmacy refill & interaction flagger",
+    "industry": "Healthcare",
+    "framework": "DSPy",
+    "open_source_model": "llava:7b (Ollama, vision)",
+    "status": "planned",
+    "folder": "agents/008-pharmacy-refill-and-interaction-flagger"
+  },
+  {
+    "id": 9,
+    "name": "Remote-monitoring alert triager",
+    "industry": "Healthcare",
+    "framework": "Semantic Kernel",
+    "open_source_model": "qwen3:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/009-remote-monitoring-alert-triager"
+  },
+  {
+    "id": 10,
+    "name": "Provider credentialing verifier",
+    "industry": "Healthcare",
+    "framework": "MCP + LangChain",
+    "open_source_model": "llama3.2:3b (Ollama)",
+    "status": "planned",
+    "folder": "agents/010-provider-credentialing-verifier"
+  },
+  {
+    "id": 11,
+    "name": "Invoice-to-payment reconciliation agent",
+    "industry": "Finance & Insurance",
+    "framework": "LangGraph",
+    "open_source_model": "llama3.1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/011-invoice-to-payment-reconciliation-agent"
+  },
+  {
+    "id": 12,
+    "name": "Loan document underwriting assistant",
+    "industry": "Finance & Insurance",
+    "framework": "CrewAI",
+    "open_source_model": "qwen2.5:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/012-loan-document-underwriting-assistant"
+  },
+  {
+    "id": 13,
+    "name": "Fraud transaction investigator",
+    "industry": "Finance & Insurance",
+    "framework": "AG2 (AutoGen)",
+    "open_source_model": "mistral:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/013-fraud-transaction-investigator"
+  },
+  {
+    "id": 14,
+    "name": "Insurance claims FNOL intake agent",
+    "industry": "Finance & Insurance",
+    "framework": "LlamaIndex Workflows",
+    "open_source_model": "qwen2.5-coder:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/014-insurance-claims-fnol-intake-agent"
+  },
+  {
+    "id": 15,
+    "name": "KYC/AML document verifier",
+    "industry": "Finance & Insurance",
+    "framework": "Haystack",
+    "open_source_model": "deepseek-r1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/015-kyc-aml-document-verifier"
+  },
+  {
+    "id": 16,
+    "name": "Earnings-call analyst",
+    "industry": "Finance & Insurance",
+    "framework": "smolagents",
+    "open_source_model": "gemma3:4b (Ollama)",
+    "status": "planned",
+    "folder": "agents/016-earnings-call-analyst"
+  },
+  {
+    "id": 17,
+    "name": "Personal finance budget coach",
+    "industry": "Finance & Insurance",
+    "framework": "Pydantic AI",
+    "open_source_model": "phi4-mini (Ollama)",
+    "status": "planned",
+    "folder": "agents/017-personal-finance-budget-coach"
+  },
+  {
+    "id": 18,
+    "name": "Tax document organizer",
+    "industry": "Finance & Insurance",
+    "framework": "DSPy",
+    "open_source_model": "llava:7b (Ollama, vision)",
+    "status": "planned",
+    "folder": "agents/018-tax-document-organizer"
+  },
+  {
+    "id": 19,
+    "name": "Chargeback dispute builder",
+    "industry": "Finance & Insurance",
+    "framework": "Semantic Kernel",
+    "open_source_model": "qwen3:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/019-chargeback-dispute-builder"
+  },
+  {
+    "id": 20,
+    "name": "Portfolio risk briefing agent",
+    "industry": "Finance & Insurance",
+    "framework": "MCP + LangChain",
+    "open_source_model": "llama3.2:3b (Ollama)",
+    "status": "planned",
+    "folder": "agents/020-portfolio-risk-briefing-agent"
+  },
+  {
+    "id": 21,
+    "name": "Product catalog enrichment agent",
+    "industry": "Retail & E-commerce",
+    "framework": "LangGraph",
+    "open_source_model": "llama3.1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/021-product-catalog-enrichment-agent"
+  },
+  {
+    "id": 22,
+    "name": "Returns & refund decision agent",
+    "industry": "Retail & E-commerce",
+    "framework": "CrewAI",
+    "open_source_model": "qwen2.5:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/022-returns-and-refund-decision-agent"
+  },
+  {
+    "id": 23,
+    "name": "Dynamic pricing researcher",
+    "industry": "Retail & E-commerce",
+    "framework": "AG2 (AutoGen)",
+    "open_source_model": "mistral:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/023-dynamic-pricing-researcher"
+  },
+  {
+    "id": 24,
+    "name": "Inventory stockout forecaster",
+    "industry": "Retail & E-commerce",
+    "framework": "LlamaIndex Workflows",
+    "open_source_model": "qwen2.5-coder:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/024-inventory-stockout-forecaster"
+  },
+  {
+    "id": 25,
+    "name": "Visual search shopping assistant",
+    "industry": "Retail & E-commerce",
+    "framework": "Haystack",
+    "open_source_model": "deepseek-r1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/025-visual-search-shopping-assistant"
+  },
+  {
+    "id": 26,
+    "name": "Review mining & defect detector",
+    "industry": "Retail & E-commerce",
+    "framework": "smolagents",
+    "open_source_model": "gemma3:4b (Ollama)",
+    "status": "planned",
+    "folder": "agents/026-review-mining-and-defect-detector"
+  },
+  {
+    "id": 27,
+    "name": "Cart abandonment recovery drafter",
+    "industry": "Retail & E-commerce",
+    "framework": "Pydantic AI",
+    "open_source_model": "phi4-mini (Ollama)",
+    "status": "planned",
+    "folder": "agents/027-cart-abandonment-recovery-drafter"
+  },
+  {
+    "id": 28,
+    "name": "Supplier negotiation prep agent",
+    "industry": "Retail & E-commerce",
+    "framework": "DSPy",
+    "open_source_model": "llava:7b (Ollama, vision)",
+    "status": "planned",
+    "folder": "agents/028-supplier-negotiation-prep-agent"
+  },
+  {
+    "id": 29,
+    "name": "Store planogram auditor",
+    "industry": "Retail & E-commerce",
+    "framework": "Semantic Kernel",
+    "open_source_model": "qwen3:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/029-store-planogram-auditor"
+  },
+  {
+    "id": 30,
+    "name": "E-commerce support agent with order tools",
+    "industry": "Retail & E-commerce",
+    "framework": "MCP + LangChain",
+    "open_source_model": "llama3.2:3b (Ollama)",
+    "status": "planned",
+    "folder": "agents/030-e-commerce-support-agent-with-order-tools"
+  },
+  {
+    "id": 31,
+    "name": "Lease abstraction agent",
+    "industry": "Real Estate & Construction",
+    "framework": "LangGraph",
+    "open_source_model": "llama3.1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/031-lease-abstraction-agent"
+  },
+  {
+    "id": 32,
+    "name": "Property listing writer + comp researcher",
+    "industry": "Real Estate & Construction",
+    "framework": "CrewAI",
+    "open_source_model": "qwen2.5:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/032-property-listing-writer-plus-comp-researcher"
+  },
+  {
+    "id": 33,
+    "name": "Tenant maintenance triage agent",
+    "industry": "Real Estate & Construction",
+    "framework": "AG2 (AutoGen)",
+    "open_source_model": "mistral:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/033-tenant-maintenance-triage-agent"
+  },
+  {
+    "id": 34,
+    "name": "Construction RFI responder",
+    "industry": "Real Estate & Construction",
+    "framework": "LlamaIndex Workflows",
+    "open_source_model": "qwen2.5-coder:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/034-construction-rfi-responder"
+  },
+  {
+    "id": 35,
+    "name": "Permit document checker",
+    "industry": "Real Estate & Construction",
+    "framework": "Haystack",
+    "open_source_model": "deepseek-r1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/035-permit-document-checker"
+  },
+  {
+    "id": 36,
+    "name": "Mortgage pre-qual document collector",
+    "industry": "Real Estate & Construction",
+    "framework": "smolagents",
+    "open_source_model": "gemma3:4b (Ollama)",
+    "status": "planned",
+    "folder": "agents/036-mortgage-pre-qual-document-collector"
+  },
+  {
+    "id": 37,
+    "name": "Site safety photo auditor",
+    "industry": "Real Estate & Construction",
+    "framework": "Pydantic AI",
+    "open_source_model": "phi4-mini (Ollama)",
+    "status": "planned",
+    "folder": "agents/037-site-safety-photo-auditor"
+  },
+  {
+    "id": 38,
+    "name": "HOA inquiry agent",
+    "industry": "Real Estate & Construction",
+    "framework": "DSPy",
+    "open_source_model": "llava:7b (Ollama, vision)",
+    "status": "planned",
+    "folder": "agents/038-hoa-inquiry-agent"
+  },
+  {
+    "id": 39,
+    "name": "Bid / RFP response builder",
+    "industry": "Real Estate & Construction",
+    "framework": "Semantic Kernel",
+    "open_source_model": "qwen3:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/039-bid---rfp-response-builder"
+  },
+  {
+    "id": 40,
+    "name": "Energy retrofit recommender",
+    "industry": "Real Estate & Construction",
+    "framework": "MCP + LangChain",
+    "open_source_model": "llama3.2:3b (Ollama)",
+    "status": "planned",
+    "folder": "agents/040-energy-retrofit-recommender"
+  },
+  {
+    "id": 41,
+    "name": "Adaptive tutor with mastery tracking",
+    "industry": "Education",
+    "framework": "LangGraph",
+    "open_source_model": "llama3.1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/041-adaptive-tutor-with-mastery-tracking"
+  },
+  {
+    "id": 42,
+    "name": "Assignment feedback agent",
+    "industry": "Education",
+    "framework": "CrewAI",
+    "open_source_model": "qwen2.5:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/042-assignment-feedback-agent"
+  },
+  {
+    "id": 43,
+    "name": "Course curriculum builder",
+    "industry": "Education",
+    "framework": "AG2 (AutoGen)",
+    "open_source_model": "mistral:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/043-course-curriculum-builder"
+  },
+  {
+    "id": 44,
+    "name": "Admissions application reviewer assistant",
+    "industry": "Education",
+    "framework": "LlamaIndex Workflows",
+    "open_source_model": "qwen2.5-coder:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/044-admissions-application-reviewer-assistant"
+  },
+  {
+    "id": 45,
+    "name": "Research paper reading companion",
+    "industry": "Education",
+    "framework": "Haystack",
+    "open_source_model": "deepseek-r1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/045-research-paper-reading-companion"
+  },
+  {
+    "id": 46,
+    "name": "Language speaking practice partner",
+    "industry": "Education",
+    "framework": "smolagents",
+    "open_source_model": "gemma3:4b (Ollama)",
+    "status": "planned",
+    "folder": "agents/046-language-speaking-practice-partner"
+  },
+  {
+    "id": 47,
+    "name": "Exam question generator + validator",
+    "industry": "Education",
+    "framework": "Pydantic AI",
+    "open_source_model": "phi4-mini (Ollama)",
+    "status": "planned",
+    "folder": "agents/047-exam-question-generator-plus-validator"
+  },
+  {
+    "id": 48,
+    "name": "Student at-risk early-warning agent",
+    "industry": "Education",
+    "framework": "DSPy",
+    "open_source_model": "llava:7b (Ollama, vision)",
+    "status": "planned",
+    "folder": "agents/048-student-at-risk-early-warning-agent"
+  },
+  {
+    "id": 49,
+    "name": "Scholarship matching agent",
+    "industry": "Education",
+    "framework": "Semantic Kernel",
+    "open_source_model": "qwen3:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/049-scholarship-matching-agent"
+  },
+  {
+    "id": 50,
+    "name": "Lecture-to-notes + quiz agent",
+    "industry": "Education",
+    "framework": "MCP + LangChain",
+    "open_source_model": "llama3.2:3b (Ollama)",
+    "status": "planned",
+    "folder": "agents/050-lecture-to-notes-plus-quiz-agent"
+  },
+  {
+    "id": 51,
+    "name": "Shipment delay investigator",
+    "industry": "Logistics & Supply Chain",
+    "framework": "LangGraph",
+    "open_source_model": "llama3.1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/051-shipment-delay-investigator"
+  },
+  {
+    "id": 52,
+    "name": "Route optimization planner",
+    "industry": "Logistics & Supply Chain",
+    "framework": "CrewAI",
+    "open_source_model": "qwen2.5:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/052-route-optimization-planner"
+  },
+  {
+    "id": 53,
+    "name": "Warehouse picking assistant",
+    "industry": "Logistics & Supply Chain",
+    "framework": "AG2 (AutoGen)",
+    "open_source_model": "mistral:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/053-warehouse-picking-assistant"
+  },
+  {
+    "id": 54,
+    "name": "Customs document checker",
+    "industry": "Logistics & Supply Chain",
+    "framework": "LlamaIndex Workflows",
+    "open_source_model": "qwen2.5-coder:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/054-customs-document-checker"
+  },
+  {
+    "id": 55,
+    "name": "Supplier risk monitor",
+    "industry": "Logistics & Supply Chain",
+    "framework": "Haystack",
+    "open_source_model": "deepseek-r1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/055-supplier-risk-monitor"
+  },
+  {
+    "id": 56,
+    "name": "Demand forecasting agent",
+    "industry": "Logistics & Supply Chain",
+    "framework": "smolagents",
+    "open_source_model": "gemma3:4b (Ollama)",
+    "status": "planned",
+    "folder": "agents/056-demand-forecasting-agent"
+  },
+  {
+    "id": 57,
+    "name": "Last-mile exception resolver",
+    "industry": "Logistics & Supply Chain",
+    "framework": "Pydantic AI",
+    "open_source_model": "phi4-mini (Ollama)",
+    "status": "planned",
+    "folder": "agents/057-last-mile-exception-resolver"
+  },
+  {
+    "id": 58,
+    "name": "Freight quote comparison agent",
+    "industry": "Logistics & Supply Chain",
+    "framework": "DSPy",
+    "open_source_model": "llava:7b (Ollama, vision)",
+    "status": "planned",
+    "folder": "agents/058-freight-quote-comparison-agent"
+  },
+  {
+    "id": 59,
+    "name": "Cold-chain excursion triager",
+    "industry": "Logistics & Supply Chain",
+    "framework": "Semantic Kernel",
+    "open_source_model": "qwen3:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/059-cold-chain-excursion-triager"
+  },
+  {
+    "id": 60,
+    "name": "Procurement purchase-order agent",
+    "industry": "Logistics & Supply Chain",
+    "framework": "MCP + LangChain",
+    "open_source_model": "llama3.2:3b (Ollama)",
+    "status": "planned",
+    "folder": "agents/060-procurement-purchase-order-agent"
+  },
+  {
+    "id": 61,
+    "name": "Predictive maintenance investigator",
+    "industry": "Manufacturing & Energy",
+    "framework": "LangGraph",
+    "open_source_model": "llama3.1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/061-predictive-maintenance-investigator"
+  },
+  {
+    "id": 62,
+    "name": "Quality defect root-cause agent",
+    "industry": "Manufacturing & Energy",
+    "framework": "CrewAI",
+    "open_source_model": "qwen2.5:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/062-quality-defect-root-cause-agent"
+  },
+  {
+    "id": 63,
+    "name": "SOP / manual RAG technician",
+    "industry": "Manufacturing & Energy",
+    "framework": "AG2 (AutoGen)",
+    "open_source_model": "mistral:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/063-sop---manual-rag-technician"
+  },
+  {
+    "id": 64,
+    "name": "Production schedule optimizer",
+    "industry": "Manufacturing & Energy",
+    "framework": "LlamaIndex Workflows",
+    "open_source_model": "qwen2.5-coder:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/064-production-schedule-optimizer"
+  },
+  {
+    "id": 65,
+    "name": "Energy usage anomaly hunter",
+    "industry": "Manufacturing & Energy",
+    "framework": "Haystack",
+    "open_source_model": "deepseek-r1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/065-energy-usage-anomaly-hunter"
+  },
+  {
+    "id": 66,
+    "name": "Solar site feasibility agent",
+    "industry": "Manufacturing & Energy",
+    "framework": "smolagents",
+    "open_source_model": "gemma3:4b (Ollama)",
+    "status": "planned",
+    "folder": "agents/066-solar-site-feasibility-agent"
+  },
+  {
+    "id": 67,
+    "name": "Grid outage report summarizer",
+    "industry": "Manufacturing & Energy",
+    "framework": "Pydantic AI",
+    "open_source_model": "phi4-mini (Ollama)",
+    "status": "planned",
+    "folder": "agents/067-grid-outage-report-summarizer"
+  },
+  {
+    "id": 68,
+    "name": "Spare-parts demand planner",
+    "industry": "Manufacturing & Energy",
+    "framework": "DSPy",
+    "open_source_model": "llava:7b (Ollama, vision)",
+    "status": "planned",
+    "folder": "agents/068-spare-parts-demand-planner"
+  },
+  {
+    "id": 69,
+    "name": "Safety incident report analyzer",
+    "industry": "Manufacturing & Energy",
+    "framework": "Semantic Kernel",
+    "open_source_model": "qwen3:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/069-safety-incident-report-analyzer"
+  },
+  {
+    "id": 70,
+    "name": "Carbon emissions accounting agent",
+    "industry": "Manufacturing & Energy",
+    "framework": "MCP + LangChain",
+    "open_source_model": "llama3.2:3b (Ollama)",
+    "status": "planned",
+    "folder": "agents/070-carbon-emissions-accounting-agent"
+  },
+  {
+    "id": 71,
+    "name": "Contract clause risk reviewer",
+    "industry": "Legal, HR & Operations",
+    "framework": "LangGraph",
+    "open_source_model": "llama3.1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/071-contract-clause-risk-reviewer"
+  },
+  {
+    "id": 72,
+    "name": "NDA redline suggester",
+    "industry": "Legal, HR & Operations",
+    "framework": "CrewAI",
+    "open_source_model": "qwen2.5:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/072-nda-redline-suggester"
+  },
+  {
+    "id": 73,
+    "name": "Resume screening with bias checks",
+    "industry": "Legal, HR & Operations",
+    "framework": "AG2 (AutoGen)",
+    "open_source_model": "mistral:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/073-resume-screening-with-bias-checks"
+  },
+  {
+    "id": 74,
+    "name": "Interview scheduling coordinator",
+    "industry": "Legal, HR & Operations",
+    "framework": "LlamaIndex Workflows",
+    "open_source_model": "qwen2.5-coder:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/074-interview-scheduling-coordinator"
+  },
+  {
+    "id": 75,
+    "name": "Employee onboarding agent",
+    "industry": "Legal, HR & Operations",
+    "framework": "Haystack",
+    "open_source_model": "deepseek-r1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/075-employee-onboarding-agent"
+  },
+  {
+    "id": 76,
+    "name": "Policy Q&A with citations",
+    "industry": "Legal, HR & Operations",
+    "framework": "smolagents",
+    "open_source_model": "gemma3:4b (Ollama)",
+    "status": "planned",
+    "folder": "agents/076-policy-qanda-with-citations"
+  },
+  {
+    "id": 77,
+    "name": "Meeting-to-action-items agent",
+    "industry": "Legal, HR & Operations",
+    "framework": "Pydantic AI",
+    "open_source_model": "phi4-mini (Ollama)",
+    "status": "planned",
+    "folder": "agents/077-meeting-to-action-items-agent"
+  },
+  {
+    "id": 78,
+    "name": "Vendor contract renewal monitor",
+    "industry": "Legal, HR & Operations",
+    "framework": "DSPy",
+    "open_source_model": "llava:7b (Ollama, vision)",
+    "status": "planned",
+    "folder": "agents/078-vendor-contract-renewal-monitor"
+  },
+  {
+    "id": 79,
+    "name": "Internal IT helpdesk agent",
+    "industry": "Legal, HR & Operations",
+    "framework": "Semantic Kernel",
+    "open_source_model": "qwen3:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/079-internal-it-helpdesk-agent"
+  },
+  {
+    "id": 80,
+    "name": "Compliance evidence collector",
+    "industry": "Legal, HR & Operations",
+    "framework": "MCP + LangChain",
+    "open_source_model": "llama3.2:3b (Ollama)",
+    "status": "planned",
+    "folder": "agents/080-compliance-evidence-collector"
+  },
+  {
+    "id": 81,
+    "name": "Lead research & enrichment agent",
+    "industry": "Sales, Marketing & Support",
+    "framework": "LangGraph",
+    "open_source_model": "llama3.1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/081-lead-research-and-enrichment-agent"
+  },
+  {
+    "id": 82,
+    "name": "Outbound outreach drafter (human-in-loop)",
+    "industry": "Sales, Marketing & Support",
+    "framework": "CrewAI",
+    "open_source_model": "qwen2.5:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/082-outbound-outreach-drafter-human-in-loop"
+  },
+  {
+    "id": 83,
+    "name": "CRM data hygiene agent",
+    "industry": "Sales, Marketing & Support",
+    "framework": "AG2 (AutoGen)",
+    "open_source_model": "mistral:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/083-crm-data-hygiene-agent"
+  },
+  {
+    "id": 84,
+    "name": "Customer churn save-play agent",
+    "industry": "Sales, Marketing & Support",
+    "framework": "LlamaIndex Workflows",
+    "open_source_model": "qwen2.5-coder:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/084-customer-churn-save-play-agent"
+  },
+  {
+    "id": 85,
+    "name": "Support ticket triage + draft reply",
+    "industry": "Sales, Marketing & Support",
+    "framework": "Haystack",
+    "open_source_model": "deepseek-r1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/085-support-ticket-triage-plus-draft-reply"
+  },
+  {
+    "id": 86,
+    "name": "Voice-of-customer insight agent",
+    "industry": "Sales, Marketing & Support",
+    "framework": "smolagents",
+    "open_source_model": "gemma3:4b (Ollama)",
+    "status": "planned",
+    "folder": "agents/086-voice-of-customer-insight-agent"
+  },
+  {
+    "id": 87,
+    "name": "Ad creative variant tester",
+    "industry": "Sales, Marketing & Support",
+    "framework": "Pydantic AI",
+    "open_source_model": "phi4-mini (Ollama)",
+    "status": "planned",
+    "folder": "agents/087-ad-creative-variant-tester"
+  },
+  {
+    "id": 88,
+    "name": "SEO content brief builder",
+    "industry": "Sales, Marketing & Support",
+    "framework": "DSPy",
+    "open_source_model": "llava:7b (Ollama, vision)",
+    "status": "planned",
+    "folder": "agents/088-seo-content-brief-builder"
+  },
+  {
+    "id": 89,
+    "name": "Competitor monitor",
+    "industry": "Sales, Marketing & Support",
+    "framework": "Semantic Kernel",
+    "open_source_model": "qwen3:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/089-competitor-monitor"
+  },
+  {
+    "id": 90,
+    "name": "RFP / security questionnaire responder",
+    "industry": "Sales, Marketing & Support",
+    "framework": "MCP + LangChain",
+    "open_source_model": "llama3.2:3b (Ollama)",
+    "status": "planned",
+    "folder": "agents/090-rfp---security-questionnaire-responder"
+  },
+  {
+    "id": 91,
+    "name": "Multi-agent code reviewer",
+    "industry": "DevTools, Security & Data",
+    "framework": "LangGraph",
+    "open_source_model": "qwen2.5-coder:7b (Ollama)",
+    "status": "built-locally",
+    "folder": "agents/091-multi-agent-code-reviewer"
+  },
+  {
+    "id": 92,
+    "name": "Legacy code migration agent",
+    "industry": "DevTools, Security & Data",
+    "framework": "CrewAI",
+    "open_source_model": "qwen2.5:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/092-legacy-code-migration-agent"
+  },
+  {
+    "id": 93,
+    "name": "Test generation & coverage agent",
+    "industry": "DevTools, Security & Data",
+    "framework": "AG2 (AutoGen)",
+    "open_source_model": "mistral:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/093-test-generation-and-coverage-agent"
+  },
+  {
+    "id": 94,
+    "name": "Incident postmortem builder",
+    "industry": "DevTools, Security & Data",
+    "framework": "LlamaIndex Workflows",
+    "open_source_model": "qwen2.5-coder:7b (Ollama)",
+    "status": "planned",
+    "folder": "agents/094-incident-postmortem-builder"
+  },
+  {
+    "id": 95,
+    "name": "Log anomaly investigator",
+    "industry": "DevTools, Security & Data",
+    "framework": "Haystack",
+    "open_source_model": "deepseek-r1:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/095-log-anomaly-investigator"
+  },
+  {
+    "id": 96,
+    "name": "SQL analyst agent with guardrails",
+    "industry": "DevTools, Security & Data",
+    "framework": "smolagents",
+    "open_source_model": "gemma3:4b (Ollama)",
+    "status": "planned",
+    "folder": "agents/096-sql-analyst-agent-with-guardrails"
+  },
+  {
+    "id": 97,
+    "name": "Data pipeline failure fixer",
+    "industry": "DevTools, Security & Data",
+    "framework": "Pydantic AI",
+    "open_source_model": "phi4-mini (Ollama)",
+    "status": "planned",
+    "folder": "agents/097-data-pipeline-failure-fixer"
+  },
+  {
+    "id": 98,
+    "name": "API documentation generator",
+    "industry": "DevTools, Security & Data",
+    "framework": "DSPy",
+    "open_source_model": "llava:7b (Ollama, vision)",
+    "status": "planned",
+    "folder": "agents/098-api-documentation-generator"
+  },
+  {
+    "id": 99,
+    "name": "Vulnerability triage agent",
+    "industry": "DevTools, Security & Data",
+    "framework": "Semantic Kernel",
+    "open_source_model": "qwen3:8b (Ollama)",
+    "status": "planned",
+    "folder": "agents/099-vulnerability-triage-agent"
+  },
+  {
+    "id": 100,
+    "name": "Agent evaluation harness (LLM-as-judge)",
+    "industry": "DevTools, Security & Data",
+    "framework": "MCP + LangChain",
+    "open_source_model": "llama3.2:3b (Ollama)",
+    "status": "planned",
+    "folder": "agents/100-agent-evaluation-harness-llm-as-judge"
+  }
+]

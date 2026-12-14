@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-code-reviewer"
+version = "0.1.0"
+description = "Agent #91: multi-agent code reviewer — LangGraph architecture, deterministic checks, optional local Ollama model"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+langgraph = ["langgraph>=0.2"]
+
+[project.scripts]
+code-reviewer = "code_reviewer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

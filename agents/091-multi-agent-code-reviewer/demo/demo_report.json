@@ -1,0 +1,250 @@
+{
+  "file": "samples/vulnerable_app.py",
+  "verdict": "REQUEST CHANGES \u2014 critical/high findings must be fixed before merge",
+  "summary": {
+    "total": 20,
+    "by_severity": {
+      "critical": 4,
+      "high": 3,
+      "medium": 4,
+      "low": 2,
+      "info": 7
+    },
+    "by_category": {
+      "security": 7,
+      "correctness": 4,
+      "style": 9
+    }
+  },
+  "agents_run": [
+    "parse",
+    "security_reviewer",
+    "correctness_reviewer",
+    "style_reviewer",
+    "coordinator"
+  ],
+  "llm_status": "skipped (mock mode)",
+  "llm_comments": "",
+  "findings": [
+    {
+      "rule_id": "SEC001",
+      "category": "security",
+      "severity": "critical",
+      "line": 9,
+      "title": "Hardcoded secret",
+      "message": "`API_KEY` is assigned a literal value in source. Secrets in code leak via repos, logs, and artifacts.",
+      "suggestion": "Load it from an environment variable or secret manager, and rotate the exposed value.",
+      "reviewer": "security_reviewer",
+      "snippet": "API_KEY = \"<redacted>\""
+    },
+    {
+      "rule_id": "SEC001",
+      "category": "security",
+      "severity": "critical",
+      "line": 10,
+      "title": "Hardcoded secret",
+      "message": "`DB_PASSWORD` is assigned a literal value in source. Secrets in code leak via repos, logs, and artifacts.",
+      "suggestion": "Load it from an environment variable or secret manager, and rotate the exposed value.",
+      "reviewer": "security_reviewer",
+      "snippet": "DB_PASSWORD = \"<redacted>\""
+    },
+    {
+      "rule_id": "SEC007",
+      "category": "security",
+      "severity": "critical",
+      "line": 15,
+      "title": "SQL built by string formatting",
+      "message": "Interpolating values into SQL enables SQL injection.",
+      "suggestion": "Use parameterized queries: execute(sql, (params,)).",
+      "reviewer": "security_reviewer",
+      "snippet": "return conn.execute(query).fetchone()"
+    },
+    {
+      "rule_id": "SEC002",
+      "category": "security",
+      "severity": "critical",
+      "line": 33,
+      "title": "Use of eval()",
+      "message": "eval() executes arbitrary code; any attacker-controlled input becomes remote code execution.",
+      "suggestion": "Replace with ast.literal_eval for literals, or an explicit dispatch table for commands.",
+      "reviewer": "security_reviewer",
+      "snippet": "return eval(expression)"
+    },
+    {
+      "rule_id": "BUG002",
+      "category": "correctness",
+      "severity": "high",
+      "line": 18,
+      "title": "Mutable default argument",
+      "message": "`run_report` has a mutable default that is shared across calls and accumulates state.",
+      "suggestion": "Default to None and create the container inside.",
+      "reviewer": "correctness_reviewer",
+      "snippet": "def run_report(report_name, options=[]):"
+    },
+    {
+      "rule_id": "SEC006",
+      "category": "security",
+      "severity": "high",
+      "line": 20,
+      "title": "Shell command execution",
+      "message": "Running through a shell invites command injection when any argument is user-controlled.",
+      "suggestion": "Pass an argv list with shell=False and validate inputs.",
+      "reviewer": "security_reviewer",
+      "snippet": "subprocess.run(f\"generate-report {report_name}\", shell=True)"
+    },
+    {
+      "rule_id": "SEC003",
+      "category": "security",
+      "severity": "high",
+      "line": 25,
+      "title": "Unsafe deserialization",
+      "message": "pickle.loads() on untrusted data allows arbitrary code execution.",
+      "suggestion": "Use JSON or a signed/allow-listed format instead.",
+      "reviewer": "security_reviewer",
+      "snippet": "return pickle.loads(blob)"
+    },
+    {
+      "rule_id": "SEC005",
+      "category": "security",
+      "severity": "medium",
+      "line": 29,
+      "title": "Weak hash algorithm",
+      "message": "hashlib.md5 is broken for security purposes (collisions).",
+      "suggestion": "Use hashlib.sha256, or bcrypt/argon2 for passwords.",
+      "reviewer": "security_reviewer",
+      "snippet": "return hashlib.md5(password.encode()).hexdigest()"
+    },
+    {
+      "rule_id": "BUG004",
+      "category": "correctness",
+      "severity": "medium",
+      "line": 37,
+      "title": "File opened without context manager",
+      "message": "The handle may leak if an exception occurs before close().",
+      "suggestion": "Use `with open(...) as f:`.",
+      "reviewer": "correctness_reviewer",
+      "snippet": "f = open(path)"
+    },
+    {
+      "rule_id": "BUG001",
+      "category": "correctness",
+      "severity": "medium",
+      "line": 40,
+      "title": "Bare except clause",
+      "message": "Bare `except:` swallows KeyboardInterrupt/SystemExit and hides real bugs.",
+      "suggestion": "Catch the specific exception type and log it.",
+      "reviewer": "correctness_reviewer",
+      "snippet": "except:"
+    },
+    {
+      "rule_id": "STY001",
+      "category": "style",
+      "severity": "medium",
+      "line": 45,
+      "title": "FIXME marker left in code",
+      "message": "Unresolved FIXME: rate limiting is missing entirely",
+      "suggestion": "Resolve it or track it in an issue and link the issue here.",
+      "reviewer": "style_reviewer",
+      "snippet": "# FIXME: rate limiting is missing entirely"
+    },
+    {
+      "rule_id": "STY001",
+      "category": "style",
+      "severity": "low",
+      "line": 44,
+      "title": "TODO marker left in code",
+      "message": "Unresolved TODO: add authentication before shipping this endpoint",
+      "suggestion": "Resolve it or track it in an issue and link the issue here.",
+      "reviewer": "style_reviewer",
+      "snippet": "# TODO: add authentication before shipping this endpoint"
+    },
+    {
+      "rule_id": "BUG003",
+      "category": "correctness",
+      "severity": "low",
+      "line": 48,
+      "title": "Comparison to None with ==",
+      "message": "== None can be overridden by __eq__ and mislead.",
+      "suggestion": "Use `is None` / `is not None`.",
+      "reviewer": "correctness_reviewer",
+      "snippet": "if user == None:"
+    },
+    {
+      "rule_id": "STY004",
+      "category": "style",
+      "severity": "info",
+      "line": 13,
+      "title": "Public function without docstring",
+      "message": "`get_user` has no docstring; reviewers must reverse-engineer its contract.",
+      "suggestion": "Add a one-line docstring: purpose, args, returns.",
+      "reviewer": "style_reviewer",
+      "snippet": "def get_user(conn, username):"
+    },
+    {
+      "rule_id": "STY004",
+      "category": "style",
+      "severity": "info",
+      "line": 18,
+      "title": "Public function without docstring",
+      "message": "`run_report` has no docstring; reviewers must reverse-engineer its contract.",
+      "suggestion": "Add a one-line docstring: purpose, args, returns.",
+      "reviewer": "style_reviewer",
+      "snippet": "def run_report(report_name, options=[]):"
+    },
+    {
+      "rule_id": "STY004",
+      "category": "style",
+      "severity": "info",
+      "line": 24,
+      "title": "Public function without docstring",
+      "message": "`load_session` has no docstring; reviewers must reverse-engineer its contract.",
+      "suggestion": "Add a one-line docstring: purpose, args, returns.",
+      "reviewer": "style_reviewer",
+      "snippet": "def load_session(blob):"
+    },
+    {
+      "rule_id": "STY004",
+      "category": "style",
+      "severity": "info",
+      "line": 28,
+      "title": "Public function without docstring",
+      "message": "`hash_password` has no docstring; reviewers must reverse-engineer its contract.",
+      "suggestion": "Add a one-line docstring: purpose, args, returns.",
+      "reviewer": "style_reviewer",
+      "snippet": "def hash_password(password):"
+    },
+    {
+      "rule_id": "STY004",
+      "category": "style",
+      "severity": "info",
+      "line": 32,
+      "title": "Public function without docstring",
+      "message": "`calculate` has no docstring; reviewers must reverse-engineer its contract.",
+      "suggestion": "Add a one-line docstring: purpose, args, returns.",
+      "reviewer": "style_reviewer",
+      "snippet": "def calculate(expression):"
+    },
+    {
+      "rule_id": "STY004",
+      "category": "style",
+      "severity": "info",
+      "line": 36,
+      "title": "Public function without docstring",
+      "message": "`read_config` has no docstring; reviewers must reverse-engineer its contract.",
+      "suggestion": "Add a one-line docstring: purpose, args, returns.",
+      "reviewer": "style_reviewer",
+      "snippet": "def read_config(path):"
+    },
+    {
+      "rule_id": "STY004",
+      "category": "style",
+      "severity": "info",
+      "line": 46,
+      "title": "Public function without docstring",
+      "message": "`handle_request` has no docstring; reviewers must reverse-engineer its contract.",
+      "suggestion": "Add a one-line docstring: purpose, args, returns.",
+      "reviewer": "style_reviewer",
+      "snippet": "def handle_request(request):"
+    }
+  ]
+}
