@@ -1,0 +1,111 @@
+[
+  {
+    "name": "lookup_order",
+    "description": "Look up order status/items after identity verification.",
+    "parameters": {
+      "order_id": {
+        "type": "string",
+        "required": true,
+        "description": "e.g. ORD-1001"
+      },
+      "email": {
+        "type": "string",
+        "required": true,
+        "description": "Email used at checkout (identity check)"
+      }
+    }
+  },
+  {
+    "name": "estimate_delivery",
+    "description": "Estimate delivery date for a verified order.",
+    "parameters": {
+      "order_id": {
+        "type": "string",
+        "required": true,
+        "description": "e.g. ORD-1001"
+      },
+      "email": {
+        "type": "string",
+        "required": true,
+        "description": "Email used at checkout (identity check)"
+      }
+    }
+  },
+  {
+    "name": "check_return_eligibility",
+    "description": "Deterministic return-window/final-sale eligibility check.",
+    "parameters": {
+      "order_id": {
+        "type": "string",
+        "required": true,
+        "description": "e.g. ORD-1001"
+      },
+      "email": {
+        "type": "string",
+        "required": true,
+        "description": "Email used at checkout (identity check)"
+      },
+      "reason": {
+        "type": "string",
+        "required": false,
+        "enum": [
+          "changed_mind",
+          "damaged",
+          "defective",
+          "wrong_item",
+          "other"
+        ]
+      }
+    }
+  },
+  {
+    "name": "draft_refund",
+    "description": "Draft a refund for human approval. Never pays out directly.",
+    "parameters": {
+      "order_id": {
+        "type": "string",
+        "required": true,
+        "description": "e.g. ORD-1001"
+      },
+      "email": {
+        "type": "string",
+        "required": true,
+        "description": "Email used at checkout (identity check)"
+      },
+      "reason": {
+        "type": "string",
+        "required": false,
+        "enum": [
+          "changed_mind",
+          "damaged",
+          "defective",
+          "wrong_item",
+          "other"
+        ]
+      }
+    }
+  },
+  {
+    "name": "escalate_to_human",
+    "description": "Hand the conversation to a human support agent.",
+    "parameters": {
+      "summary": {
+        "type": "string",
+        "required": true
+      },
+      "order_id": {
+        "type": "string",
+        "required": false
+      },
+      "priority": {
+        "type": "string",
+        "required": false,
+        "enum": [
+          "low",
+          "normal",
+          "high"
+        ]
+      }
+    }
+  }
+]

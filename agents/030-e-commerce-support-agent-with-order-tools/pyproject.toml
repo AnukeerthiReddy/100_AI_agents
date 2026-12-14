@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecommerce-support-agent"
+version = "0.1.0"
+description = "Agent #30: e-commerce support agent — MCP + LangChain order tools, deterministic policy engine, optional local Ollama model"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=2"]
+langchain = ["langchain-core>=0.3"]
+
+[project.scripts]
+support-agent = "support_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

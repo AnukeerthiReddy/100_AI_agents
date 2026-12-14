@@ -266,7 +266,7 @@
     "industry": "Retail & E-commerce",
     "framework": "MCP + LangChain",
     "open_source_model": "llama3.2:3b (Ollama)",
-    "status": "planned",
+    "status": "built-locally",
     "folder": "agents/030-e-commerce-support-agent-with-order-tools"
   },
   {
@@ -815,7 +815,7 @@
     "industry": "DevTools, Security & Data",
     "framework": "LangGraph",
     "open_source_model": "qwen2.5-coder:7b (Ollama)",
-    "status": "built-locally",
+    "status": "shipped",
     "folder": "agents/091-multi-agent-code-reviewer"
   },
   {

@@ -33,7 +33,7 @@ Building 100 production-style AI agents across industries — open-source models
 | 27 | Cart abandonment recovery drafter | Retail & E-commerce | Pydantic AI | `phi4-mini (Ollama)` | planned |
 | 28 | Supplier negotiation prep agent | Retail & E-commerce | DSPy | `llava:7b (Ollama, vision)` | planned |
 | 29 | Store planogram auditor | Retail & E-commerce | Semantic Kernel | `qwen3:8b (Ollama)` | planned |
-| 30 | E-commerce support agent with order tools | Retail & E-commerce | MCP + LangChain | `llama3.2:3b (Ollama)` | planned |
+| 30 | E-commerce support agent with order tools | Retail & E-commerce | MCP + LangChain | `llama3.2:3b (Ollama)` | built-locally |
 | 31 | Lease abstraction agent | Real Estate & Construction | LangGraph | `llama3.1:8b (Ollama)` | planned |
 | 32 | Property listing writer + comp researcher | Real Estate & Construction | CrewAI | `qwen2.5:7b (Ollama)` | planned |
 | 33 | Tenant maintenance triage agent | Real Estate & Construction | AG2 (AutoGen) | `mistral:7b (Ollama)` | planned |
@@ -94,7 +94,7 @@ Building 100 production-style AI agents across industries — open-source models
 | 88 | SEO content brief builder | Sales, Marketing & Support | DSPy | `llava:7b (Ollama, vision)` | planned |
 | 89 | Competitor monitor | Sales, Marketing & Support | Semantic Kernel | `qwen3:8b (Ollama)` | planned |
 | 90 | RFP / security questionnaire responder | Sales, Marketing & Support | MCP + LangChain | `llama3.2:3b (Ollama)` | planned |
-| 91 | Multi-agent code reviewer | DevTools, Security & Data | LangGraph | `qwen2.5-coder:7b (Ollama)` | built-locally |
+| 91 | Multi-agent code reviewer | DevTools, Security & Data | LangGraph | `qwen2.5-coder:7b (Ollama)` | shipped |
 | 92 | Legacy code migration agent | DevTools, Security & Data | CrewAI | `qwen2.5:7b (Ollama)` | planned |
 | 93 | Test generation & coverage agent | DevTools, Security & Data | AG2 (AutoGen) | `mistral:7b (Ollama)` | planned |
 | 94 | Incident postmortem builder | DevTools, Security & Data | LlamaIndex Workflows | `qwen2.5-coder:7b (Ollama)` | planned |

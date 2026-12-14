@@ -1,0 +1,5 @@
+# Core agent + tests + evals: NO dependencies (Python 3.10+ stdlib only).
+# Optional: real MCP server (--mcp) and LangChain StructuredTool adapter.
+# Verified with mcp 2.3.0 and langchain-core 1.9.4.
+mcp>=2
+langchain-core>=0.3
