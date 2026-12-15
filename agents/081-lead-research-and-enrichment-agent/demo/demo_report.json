@@ -1,0 +1,2572 @@
+{
+  "agent": 81,
+  "as_of": "2026-12-15",
+  "summary": {
+    "leads": 12,
+    "decisions": {
+      "QUALIFIED_FOR_HUMAN_REVIEW": 3,
+      "NURTURE": 1,
+      "NEEDS_DATA": 6,
+      "DISQUALIFIED": 1,
+      "SUPPRESSED_DO_NOT_CONTACT": 1
+    }
+  },
+  "nodes_run": [
+    "intake_dedupe",
+    "enrich",
+    "verify",
+    "score",
+    "compliance",
+    "route"
+  ],
+  "llm_status": "not requested",
+  "llm_explanation": "",
+  "leads": [
+    {
+      "lead_id": "LEAD-001",
+      "company_name": "Northwind Analytics (fictional)",
+      "company_domain": "northwind-analytics.example.com",
+      "contact_title": "VP Engineering",
+      "decision": "QUALIFIED_FOR_HUMAN_REVIEW",
+      "score": 96.0,
+      "score_factors": [
+        {
+          "factor": "industry",
+          "points": 15,
+          "max_points": 15,
+          "explanation": "SaaS is a target industry",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "size_band",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "320 employees inside 50-2000 band",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "region",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "US-TX is a target region",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "tech_fit",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "matched tech keywords: kubernetes, postgres, aws",
+          "source": "enrichment.tech_stack"
+        },
+        {
+          "factor": "title_relevance",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "title 'VP Engineering' matches target titles",
+          "source": "lead.contact_title"
+        },
+        {
+          "factor": "intent",
+          "points": 16.0,
+          "max_points": 20,
+          "explanation": "strongest recency-weighted intent = 0.80 from 1 signal(s)",
+          "source": "enrichment.intent_signals"
+        },
+        {
+          "factor": "completeness",
+          "points": 5.0,
+          "max_points": 5,
+          "explanation": "100% of key fields present; avg source confidence 0.87",
+          "source": ""
+        }
+      ],
+      "findings": [],
+      "audit_trail": [
+        {
+          "rule_id": "LR001",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR002",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR003",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR004",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR005",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR006",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR007",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR008",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR009",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR010",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR011",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR012",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR013",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR014",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR015",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR016",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR017",
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "provenance": {
+        "industry": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "employee_count": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "region": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "technologies": {
+          "source": "enrichment.tech_stack",
+          "confidence": 0.85
+        },
+        "intent_signals": {
+          "source": "enrichment.intent_signals",
+          "confidence": 0.8
+        }
+      },
+      "enriched": {
+        "industry": "SaaS",
+        "employee_count": 320,
+        "region": "US-TX",
+        "technologies": [
+          "aws",
+          "kubernetes",
+          "postgres"
+        ],
+        "intent_signals": [
+          {
+            "signal": "pricing_page_visit",
+            "strength": 0.8,
+            "observed_at": "2026-12-10",
+            "age_days": 5
+          }
+        ],
+        "enrichment_updated_at": "2026-11-25",
+        "has_enrichment": true
+      },
+      "brief": {
+        "lead_id": "LEAD-001",
+        "company_name": "Northwind Analytics (fictional)",
+        "score": 96.0,
+        "why_it_fits": [
+          "tech_fit: matched tech keywords: kubernetes, postgres, aws [source: enrichment.tech_stack]",
+          "title_relevance: title 'VP Engineering' matches target titles [source: lead.contact_title]",
+          "intent: strongest recency-weighted intent = 0.80 from 1 signal(s) [source: enrichment.intent_signals]"
+        ],
+        "intent_signals": [
+          "pricing_page_visit (strength 0.8, 2026-12-10) [source: enrichment.intent_signals]"
+        ],
+        "suggested_talking_points": [
+          "Reference their known stack (aws, kubernetes, postgres) and ask how it is scaling [source: enrichment.tech_stack.technologies]",
+          "Open on the recent intent signal rather than a cold pitch [source: enrichment.intent_signals]",
+          "Frame for a VP Engineering: team-level outcomes, not features [source: lead.contact_title]"
+        ],
+        "note": "Draft research brief only \u2014 a human must review and approve any outreach. No message has been sent."
+      },
+      "next_step": "Human reviews the research brief and decides whether/how to reach out. Nothing is sent automatically."
+    },
+    {
+      "lead_id": "LEAD-002",
+      "company_name": "Bluefin Payments (fictional)",
+      "company_domain": "bluefin-payments.example.com",
+      "contact_title": "Head of Data",
+      "decision": "QUALIFIED_FOR_HUMAN_REVIEW",
+      "score": 89.0,
+      "score_factors": [
+        {
+          "factor": "industry",
+          "points": 15,
+          "max_points": 15,
+          "explanation": "FinTech is a target industry",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "size_band",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "850 employees inside 50-2000 band",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "region",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "US-CA is a target region",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "tech_fit",
+          "points": 16,
+          "max_points": 20,
+          "explanation": "matched tech keywords: snowflake, kafka",
+          "source": "enrichment.tech_stack"
+        },
+        {
+          "factor": "title_relevance",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "title 'Head of Data' matches target titles",
+          "source": "lead.contact_title"
+        },
+        {
+          "factor": "intent",
+          "points": 13.0,
+          "max_points": 20,
+          "explanation": "strongest recency-weighted intent = 0.65 from 1 signal(s)",
+          "source": "enrichment.intent_signals"
+        },
+        {
+          "factor": "completeness",
+          "points": 5.0,
+          "max_points": 5,
+          "explanation": "100% of key fields present; avg source confidence 0.87",
+          "source": ""
+        }
+      ],
+      "findings": [],
+      "audit_trail": [
+        {
+          "rule_id": "LR001",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR002",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR003",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR004",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR005",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR006",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR007",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR008",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR009",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR010",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR011",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR012",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR013",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR014",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR015",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR016",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR017",
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "provenance": {
+        "industry": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "employee_count": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "region": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "technologies": {
+          "source": "enrichment.tech_stack",
+          "confidence": 0.85
+        },
+        "intent_signals": {
+          "source": "enrichment.intent_signals",
+          "confidence": 0.8
+        }
+      },
+      "enriched": {
+        "industry": "FinTech",
+        "employee_count": 850,
+        "region": "US-CA",
+        "technologies": [
+          "kafka",
+          "snowflake"
+        ],
+        "intent_signals": [
+          {
+            "signal": "demo_request",
+            "strength": 0.65,
+            "observed_at": "2026-12-05",
+            "age_days": 10
+          }
+        ],
+        "enrichment_updated_at": "2026-11-25",
+        "has_enrichment": true
+      },
+      "brief": {
+        "lead_id": "LEAD-002",
+        "company_name": "Bluefin Payments (fictional)",
+        "score": 89.0,
+        "why_it_fits": [
+          "title_relevance: title 'Head of Data' matches target titles [source: lead.contact_title]",
+          "tech_fit: matched tech keywords: snowflake, kafka [source: enrichment.tech_stack]",
+          "industry: FinTech is a target industry [source: enrichment.company_registry]"
+        ],
+        "intent_signals": [
+          "demo_request (strength 0.65, 2026-12-05) [source: enrichment.intent_signals]"
+        ],
+        "suggested_talking_points": [
+          "Reference their known stack (kafka, snowflake) and ask how it is scaling [source: enrichment.tech_stack.technologies]",
+          "Open on the recent intent signal rather than a cold pitch [source: enrichment.intent_signals]",
+          "Frame for a Head of Data: team-level outcomes, not features [source: lead.contact_title]"
+        ],
+        "note": "Draft research brief only \u2014 a human must review and approve any outreach. No message has been sent."
+      },
+      "next_step": "Human reviews the research brief and decides whether/how to reach out. Nothing is sent automatically."
+    },
+    {
+      "lead_id": "LEAD-009",
+      "company_name": "Pipelineworks (fictional)",
+      "company_domain": "pipelineworks.example.com",
+      "contact_title": "Director of Platform",
+      "decision": "QUALIFIED_FOR_HUMAN_REVIEW",
+      "score": 87.0,
+      "score_factors": [
+        {
+          "factor": "industry",
+          "points": 15,
+          "max_points": 15,
+          "explanation": "FinTech is a target industry",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "size_band",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "900 employees inside 50-2000 band",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "region",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "US-TX is a target region",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "tech_fit",
+          "points": 16,
+          "max_points": 20,
+          "explanation": "matched tech keywords: kubernetes, postgres",
+          "source": "enrichment.tech_stack"
+        },
+        {
+          "factor": "title_relevance",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "title 'Director of Platform' matches target titles",
+          "source": "lead.contact_title"
+        },
+        {
+          "factor": "intent",
+          "points": 11.0,
+          "max_points": 20,
+          "explanation": "strongest recency-weighted intent = 0.55 from 1 signal(s)",
+          "source": "enrichment.intent_signals"
+        },
+        {
+          "factor": "completeness",
+          "points": 5.0,
+          "max_points": 5,
+          "explanation": "100% of key fields present; avg source confidence 0.87",
+          "source": ""
+        }
+      ],
+      "findings": [
+        {
+          "rule_id": "LR008",
+          "node": "verify",
+          "title": "Stale enrichment data",
+          "severity": "warning",
+          "detail": "Newest enrichment is 132 days old (limit 90)",
+          "evidence": "enrichment_updated_at=2026-08-05",
+          "next_step": "Refresh enrichment from an approved source before outreach."
+        },
+        {
+          "rule_id": "LR009",
+          "node": "enrich",
+          "title": "Enrichment source conflict",
+          "severity": "warning",
+          "detail": "Enrichment sources disagree; higher-confidence value used and flagged for reconciliation",
+          "evidence": "industry: lead='SaaS' vs registry='FinTech'; employee_count: lead=300 vs registry=900",
+          "next_step": "Reconcile the conflicting fields against the source of truth."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "LR001",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR002",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR003",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR004",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR005",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR006",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR007",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR008",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR009",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR010",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR011",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR012",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR013",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR014",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR015",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR016",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR017",
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "provenance": {
+        "industry": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "employee_count": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "region": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "technologies": {
+          "source": "enrichment.tech_stack",
+          "confidence": 0.85
+        },
+        "intent_signals": {
+          "source": "enrichment.intent_signals",
+          "confidence": 0.8
+        }
+      },
+      "enriched": {
+        "industry": "FinTech",
+        "employee_count": 900,
+        "region": "US-TX",
+        "technologies": [
+          "kubernetes",
+          "postgres"
+        ],
+        "intent_signals": [
+          {
+            "signal": "webinar_attendance",
+            "strength": 0.55,
+            "observed_at": "2026-12-01",
+            "age_days": 14
+          }
+        ],
+        "enrichment_updated_at": "2026-08-05",
+        "has_enrichment": true
+      },
+      "brief": {
+        "lead_id": "LEAD-009",
+        "company_name": "Pipelineworks (fictional)",
+        "score": 87.0,
+        "why_it_fits": [
+          "title_relevance: title 'Director of Platform' matches target titles [source: lead.contact_title]",
+          "tech_fit: matched tech keywords: kubernetes, postgres [source: enrichment.tech_stack]",
+          "industry: FinTech is a target industry [source: enrichment.company_registry]"
+        ],
+        "intent_signals": [
+          "webinar_attendance (strength 0.55, 2026-12-01) [source: enrichment.intent_signals]"
+        ],
+        "suggested_talking_points": [
+          "Reference their known stack (kubernetes, postgres) and ask how it is scaling [source: enrichment.tech_stack.technologies]",
+          "Open on the recent intent signal rather than a cold pitch [source: enrichment.intent_signals]",
+          "Frame for a Director of Platform: team-level outcomes, not features [source: lead.contact_title]"
+        ],
+        "note": "Draft research brief only \u2014 a human must review and approve any outreach. No message has been sent."
+      },
+      "next_step": "Human reviews the research brief and decides whether/how to reach out. Nothing is sent automatically."
+    },
+    {
+      "lead_id": "LEAD-011",
+      "company_name": "Quietstack (fictional)",
+      "company_domain": "quietstack.example.com",
+      "contact_title": "Engineering Manager",
+      "decision": "NURTURE",
+      "score": 53.2,
+      "score_factors": [
+        {
+          "factor": "industry",
+          "points": 15,
+          "max_points": 15,
+          "explanation": "SaaS is a target industry",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "size_band",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "180 employees inside 50-2000 band",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "region",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "US-WA is a target region",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "tech_fit",
+          "points": 10,
+          "max_points": 20,
+          "explanation": "matched tech keywords: kubernetes",
+          "source": "enrichment.tech_stack"
+        },
+        {
+          "factor": "title_relevance",
+          "points": 0,
+          "max_points": 20,
+          "explanation": "title 'Engineering Manager' is not a target title",
+          "source": "lead.contact_title"
+        },
+        {
+          "factor": "intent",
+          "points": 3.2,
+          "max_points": 20,
+          "explanation": "strongest recency-weighted intent = 0.16 from 1 signal(s)",
+          "source": "enrichment.intent_signals"
+        },
+        {
+          "factor": "completeness",
+          "points": 5.0,
+          "max_points": 5,
+          "explanation": "100% of key fields present; avg source confidence 0.87",
+          "source": ""
+        }
+      ],
+      "findings": [
+        {
+          "rule_id": "LR014",
+          "node": "score",
+          "title": "Weak or no intent signal",
+          "severity": "warning",
+          "detail": "Weak or no recent intent signal",
+          "evidence": "effective_intent=0.16",
+          "next_step": "No recent intent \u2014 nurture until a signal appears."
+        },
+        {
+          "rule_id": "LR015",
+          "node": "score",
+          "title": "Contact title not in target set",
+          "severity": "warning",
+          "detail": "Contact title not in target set",
+          "evidence": "contact_title=Engineering Manager",
+          "next_step": "Find a contact in a target role, or confirm this contact owns the problem."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "LR001",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR002",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR003",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR004",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR005",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR006",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR007",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR008",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR009",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR010",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR011",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR012",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR013",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR014",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR015",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR016",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR017",
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "provenance": {
+        "industry": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "employee_count": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "region": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "technologies": {
+          "source": "enrichment.tech_stack",
+          "confidence": 0.85
+        },
+        "intent_signals": {
+          "source": "enrichment.intent_signals",
+          "confidence": 0.8
+        }
+      },
+      "enriched": {
+        "industry": "SaaS",
+        "employee_count": 180,
+        "region": "US-WA",
+        "technologies": [
+          "kubernetes"
+        ],
+        "intent_signals": [
+          {
+            "signal": "blog_visit",
+            "strength": 0.2,
+            "observed_at": "2026-11-20",
+            "age_days": 25
+          }
+        ],
+        "enrichment_updated_at": "2026-11-25",
+        "has_enrichment": true
+      },
+      "brief": null,
+      "next_step": "Keep in nurture; re-score when a new intent signal or enrichment arrives."
+    },
+    {
+      "lead_id": "LEAD-004",
+      "company_name": "Northwind Analytics (fictional)",
+      "company_domain": "northwind-analytics.example.com",
+      "contact_title": "VP Engineering",
+      "decision": "NEEDS_DATA",
+      "score": 96.0,
+      "score_factors": [
+        {
+          "factor": "industry",
+          "points": 15,
+          "max_points": 15,
+          "explanation": "SaaS is a target industry",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "size_band",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "320 employees inside 50-2000 band",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "region",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "US-TX is a target region",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "tech_fit",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "matched tech keywords: kubernetes, postgres, aws",
+          "source": "enrichment.tech_stack"
+        },
+        {
+          "factor": "title_relevance",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "title 'VP Engineering' matches target titles",
+          "source": "lead.contact_title"
+        },
+        {
+          "factor": "intent",
+          "points": 16.0,
+          "max_points": 20,
+          "explanation": "strongest recency-weighted intent = 0.80 from 1 signal(s)",
+          "source": "enrichment.intent_signals"
+        },
+        {
+          "factor": "completeness",
+          "points": 5.0,
+          "max_points": 5,
+          "explanation": "100% of key fields present; avg source confidence 0.87",
+          "source": ""
+        }
+      ],
+      "findings": [
+        {
+          "rule_id": "LR001",
+          "node": "intake",
+          "title": "Duplicate lead",
+          "severity": "major",
+          "detail": "Same email address as an earlier lead in the batch",
+          "evidence": "email matches LEAD-001",
+          "next_step": "Merge into the canonical lead record; keep one owner."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "LR001",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR002",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR003",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR004",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR005",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR006",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR007",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR008",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR009",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR010",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR011",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR012",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR013",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR014",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR015",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR016",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR017",
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "provenance": {
+        "industry": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "employee_count": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "region": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "technologies": {
+          "source": "enrichment.tech_stack",
+          "confidence": 0.85
+        },
+        "intent_signals": {
+          "source": "enrichment.intent_signals",
+          "confidence": 0.8
+        }
+      },
+      "enriched": {
+        "industry": "SaaS",
+        "employee_count": 320,
+        "region": "US-TX",
+        "technologies": [
+          "aws",
+          "kubernetes",
+          "postgres"
+        ],
+        "intent_signals": [
+          {
+            "signal": "pricing_page_visit",
+            "strength": 0.8,
+            "observed_at": "2026-12-10",
+            "age_days": 5
+          }
+        ],
+        "enrichment_updated_at": "2026-11-25",
+        "has_enrichment": true
+      },
+      "brief": null,
+      "next_step": "Merge into the canonical lead record; keep one owner."
+    },
+    {
+      "lead_id": "LEAD-006",
+      "company_name": "Dataforge Systems (fictional)",
+      "company_domain": "dataforge.example.com",
+      "contact_title": "VP Engineering",
+      "decision": "NEEDS_DATA",
+      "score": 96.0,
+      "score_factors": [
+        {
+          "factor": "industry",
+          "points": 15,
+          "max_points": 15,
+          "explanation": "SaaS is a target industry",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "size_band",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "320 employees inside 50-2000 band",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "region",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "US-TX is a target region",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "tech_fit",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "matched tech keywords: kubernetes, postgres, aws",
+          "source": "enrichment.tech_stack"
+        },
+        {
+          "factor": "title_relevance",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "title 'VP Engineering' matches target titles",
+          "source": "lead.contact_title"
+        },
+        {
+          "factor": "intent",
+          "points": 16.0,
+          "max_points": 20,
+          "explanation": "strongest recency-weighted intent = 0.80 from 1 signal(s)",
+          "source": "enrichment.intent_signals"
+        },
+        {
+          "factor": "completeness",
+          "points": 5.0,
+          "max_points": 5,
+          "explanation": "100% of key fields present; avg source confidence 0.87",
+          "source": ""
+        }
+      ],
+      "findings": [
+        {
+          "rule_id": "LR003",
+          "node": "verify",
+          "title": "Invalid email format",
+          "severity": "major",
+          "detail": "Email address missing or malformed",
+          "evidence": "email does not match name@domain.tld shape",
+          "next_step": "Correct the email address from a verified business source."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "LR001",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR002",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR003",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR004",
+          "status": "skipped",
+          "note": "needs a valid business email and company domain"
+        },
+        {
+          "rule_id": "LR005",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR006",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR007",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR008",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR009",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR010",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR011",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR012",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR013",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR014",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR015",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR016",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR017",
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "provenance": {
+        "industry": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "employee_count": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "region": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "technologies": {
+          "source": "enrichment.tech_stack",
+          "confidence": 0.85
+        },
+        "intent_signals": {
+          "source": "enrichment.intent_signals",
+          "confidence": 0.8
+        }
+      },
+      "enriched": {
+        "industry": "SaaS",
+        "employee_count": 320,
+        "region": "US-TX",
+        "technologies": [
+          "aws",
+          "kubernetes",
+          "postgres"
+        ],
+        "intent_signals": [
+          {
+            "signal": "pricing_page_visit",
+            "strength": 0.8,
+            "observed_at": "2026-12-10",
+            "age_days": 5
+          }
+        ],
+        "enrichment_updated_at": "2026-11-25",
+        "has_enrichment": true
+      },
+      "brief": null,
+      "next_step": "Correct the email address from a verified business source."
+    },
+    {
+      "lead_id": "LEAD-007",
+      "company_name": "Cloudhaven (fictional)",
+      "company_domain": "cloudhaven.example.com",
+      "contact_title": "VP Engineering",
+      "decision": "NEEDS_DATA",
+      "score": 96.0,
+      "score_factors": [
+        {
+          "factor": "industry",
+          "points": 15,
+          "max_points": 15,
+          "explanation": "SaaS is a target industry",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "size_band",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "320 employees inside 50-2000 band",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "region",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "US-TX is a target region",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "tech_fit",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "matched tech keywords: kubernetes, postgres, aws",
+          "source": "enrichment.tech_stack"
+        },
+        {
+          "factor": "title_relevance",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "title 'VP Engineering' matches target titles",
+          "source": "lead.contact_title"
+        },
+        {
+          "factor": "intent",
+          "points": 16.0,
+          "max_points": 20,
+          "explanation": "strongest recency-weighted intent = 0.80 from 1 signal(s)",
+          "source": "enrichment.intent_signals"
+        },
+        {
+          "factor": "completeness",
+          "points": 5.0,
+          "max_points": 5,
+          "explanation": "100% of key fields present; avg source confidence 0.87",
+          "source": ""
+        }
+      ],
+      "findings": [
+        {
+          "rule_id": "LR004",
+          "node": "verify",
+          "title": "Email domain does not match company domain",
+          "severity": "major",
+          "detail": "Email domain differs from company domain \u2014 contact may not work there",
+          "evidence": "somewhere-else.example.com != cloudhaven.example.com",
+          "next_step": "Verify the contact actually works at this company."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "LR001",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR002",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR003",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR004",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR005",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR006",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR007",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR008",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR009",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR010",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR011",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR012",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR013",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR014",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR015",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR016",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR017",
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "provenance": {
+        "industry": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "employee_count": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "region": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "technologies": {
+          "source": "enrichment.tech_stack",
+          "confidence": 0.85
+        },
+        "intent_signals": {
+          "source": "enrichment.intent_signals",
+          "confidence": 0.8
+        }
+      },
+      "enriched": {
+        "industry": "SaaS",
+        "employee_count": 320,
+        "region": "US-TX",
+        "technologies": [
+          "aws",
+          "kubernetes",
+          "postgres"
+        ],
+        "intent_signals": [
+          {
+            "signal": "pricing_page_visit",
+            "strength": 0.8,
+            "observed_at": "2026-12-10",
+            "age_days": 5
+          }
+        ],
+        "enrichment_updated_at": "2026-11-25",
+        "has_enrichment": true
+      },
+      "brief": null,
+      "next_step": "Verify the contact actually works at this company."
+    },
+    {
+      "lead_id": "LEAD-008",
+      "company_name": "Metricly (fictional)",
+      "company_domain": "metricly.example.com",
+      "contact_title": "VP Engineering",
+      "decision": "NEEDS_DATA",
+      "score": 95.44,
+      "score_factors": [
+        {
+          "factor": "industry",
+          "points": 15,
+          "max_points": 15,
+          "explanation": "SaaS is a target industry",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "size_band",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "320 employees inside 50-2000 band",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "region",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "US-TX is a target region",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "tech_fit",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "matched tech keywords: kubernetes, postgres, aws",
+          "source": "enrichment.tech_stack"
+        },
+        {
+          "factor": "title_relevance",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "title 'VP Engineering' matches target titles",
+          "source": "lead.contact_title"
+        },
+        {
+          "factor": "intent",
+          "points": 16.0,
+          "max_points": 20,
+          "explanation": "strongest recency-weighted intent = 0.80 from 1 signal(s)",
+          "source": "enrichment.intent_signals"
+        },
+        {
+          "factor": "completeness",
+          "points": 4.44,
+          "max_points": 5,
+          "explanation": "89% of key fields present; avg source confidence 0.87",
+          "source": ""
+        }
+      ],
+      "findings": [
+        {
+          "rule_id": "LR005",
+          "node": "compliance",
+          "title": "Personal email domain",
+          "severity": "major",
+          "detail": "Contact uses a personal email domain \u2014 business contact details required",
+          "evidence": "email domain gmail.com is a personal provider",
+          "next_step": "Obtain a business email address; do not use the personal one."
+        },
+        {
+          "rule_id": "LR007",
+          "node": "compliance",
+          "title": "Missing consent / lawful-basis flag",
+          "severity": "critical",
+          "detail": "No consent / lawful-basis flag recorded \u2014 outreach basis is the operator's responsibility",
+          "evidence": "consent_basis is missing",
+          "next_step": "Record a lawful basis (e.g. consent / legitimate-interest assessment) before any outreach."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "LR001",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR002",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR003",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR004",
+          "status": "skipped",
+          "note": "needs a valid business email and company domain"
+        },
+        {
+          "rule_id": "LR005",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR006",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR007",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR008",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR009",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR010",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR011",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR012",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR013",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR014",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR015",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR016",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR017",
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "provenance": {
+        "industry": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "employee_count": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "region": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "technologies": {
+          "source": "enrichment.tech_stack",
+          "confidence": 0.85
+        },
+        "intent_signals": {
+          "source": "enrichment.intent_signals",
+          "confidence": 0.8
+        }
+      },
+      "enriched": {
+        "industry": "SaaS",
+        "employee_count": 320,
+        "region": "US-TX",
+        "technologies": [
+          "aws",
+          "kubernetes",
+          "postgres"
+        ],
+        "intent_signals": [
+          {
+            "signal": "pricing_page_visit",
+            "strength": 0.8,
+            "observed_at": "2026-12-10",
+            "age_days": 5
+          }
+        ],
+        "enrichment_updated_at": "2026-11-25",
+        "has_enrichment": true
+      },
+      "brief": null,
+      "next_step": "Obtain a business email address; do not use the personal one."
+    },
+    {
+      "lead_id": "LEAD-005",
+      "company_name": "Brightpath Learning (fictional)",
+      "company_domain": null,
+      "contact_title": "VP Engineering",
+      "decision": "NEEDS_DATA",
+      "score": 58.33,
+      "score_factors": [
+        {
+          "factor": "industry",
+          "points": 15,
+          "max_points": 15,
+          "explanation": "SaaS is a target industry",
+          "source": "lead"
+        },
+        {
+          "factor": "size_band",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "200 employees inside 50-2000 band",
+          "source": "lead"
+        },
+        {
+          "factor": "region",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "US-TX is a target region",
+          "source": "lead"
+        },
+        {
+          "factor": "tech_fit",
+          "points": 0,
+          "max_points": 20,
+          "explanation": "matched tech keywords: none",
+          "source": ""
+        },
+        {
+          "factor": "title_relevance",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "title 'VP Engineering' matches target titles",
+          "source": "lead.contact_title"
+        },
+        {
+          "factor": "intent",
+          "points": 0.0,
+          "max_points": 20,
+          "explanation": "strongest recency-weighted intent = 0.00 from 0 signal(s)",
+          "source": ""
+        },
+        {
+          "factor": "completeness",
+          "points": 3.33,
+          "max_points": 5,
+          "explanation": "67% of key fields present; avg source confidence 0.60",
+          "source": ""
+        }
+      ],
+      "findings": [
+        {
+          "rule_id": "LR002",
+          "node": "verify",
+          "title": "Missing company domain",
+          "severity": "major",
+          "detail": "No company domain to enrich or verify against",
+          "evidence": "company_domain is null",
+          "next_step": "Find and verify the company's business domain, then re-run."
+        },
+        {
+          "rule_id": "LR013",
+          "node": "score",
+          "title": "No tech-stack fit",
+          "severity": "warning",
+          "detail": "No ICP tech keyword in known stack",
+          "evidence": "technologies=[]",
+          "next_step": "No known tech fit \u2014 confirm stack before prioritising."
+        },
+        {
+          "rule_id": "LR014",
+          "node": "score",
+          "title": "Weak or no intent signal",
+          "severity": "warning",
+          "detail": "Weak or no recent intent signal",
+          "evidence": "effective_intent=0.00",
+          "next_step": "No recent intent \u2014 nurture until a signal appears."
+        },
+        {
+          "rule_id": "LR016",
+          "node": "score",
+          "title": "Low data completeness / confidence",
+          "severity": "major",
+          "detail": "Too little verified data to route confidently",
+          "evidence": "completeness=67%, avg_confidence=0.60, missing=company_domain, technologies, intent_signals",
+          "next_step": "Enrich the missing fields from approved sources, then re-run."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "LR001",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR002",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR003",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR004",
+          "status": "skipped",
+          "note": "needs a valid business email and company domain"
+        },
+        {
+          "rule_id": "LR005",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR006",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR007",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR008",
+          "status": "skipped",
+          "note": "no dated enrichment records"
+        },
+        {
+          "rule_id": "LR009",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR010",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR011",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR012",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR013",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR014",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR015",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR016",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR017",
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "provenance": {
+        "industry": {
+          "source": "lead",
+          "confidence": 0.6
+        },
+        "employee_count": {
+          "source": "lead",
+          "confidence": 0.6
+        },
+        "region": {
+          "source": "lead",
+          "confidence": 0.6
+        },
+        "technologies": {
+          "source": null,
+          "confidence": 0.0
+        },
+        "intent_signals": {
+          "source": null,
+          "confidence": 0.0
+        }
+      },
+      "enriched": {
+        "industry": "SaaS",
+        "employee_count": 200,
+        "region": "US-TX",
+        "technologies": [],
+        "intent_signals": [],
+        "enrichment_updated_at": null,
+        "has_enrichment": false
+      },
+      "brief": null,
+      "next_step": "Find and verify the company's business domain, then re-run."
+    },
+    {
+      "lead_id": "LEAD-012",
+      "company_name": "Mystery Ventures (fictional)",
+      "company_domain": "mystery-ventures.example.com",
+      "contact_title": "",
+      "decision": "NEEDS_DATA",
+      "score": 1.67,
+      "score_factors": [
+        {
+          "factor": "industry",
+          "points": 0,
+          "max_points": 15,
+          "explanation": "industry unknown",
+          "source": ""
+        },
+        {
+          "factor": "size_band",
+          "points": 0,
+          "max_points": 10,
+          "explanation": "employee count unknown",
+          "source": ""
+        },
+        {
+          "factor": "region",
+          "points": 0,
+          "max_points": 10,
+          "explanation": "region unknown",
+          "source": ""
+        },
+        {
+          "factor": "tech_fit",
+          "points": 0,
+          "max_points": 20,
+          "explanation": "matched tech keywords: none",
+          "source": ""
+        },
+        {
+          "factor": "title_relevance",
+          "points": 0,
+          "max_points": 20,
+          "explanation": "contact title unknown",
+          "source": ""
+        },
+        {
+          "factor": "intent",
+          "points": 0.0,
+          "max_points": 20,
+          "explanation": "strongest recency-weighted intent = 0.00 from 0 signal(s)",
+          "source": ""
+        },
+        {
+          "factor": "completeness",
+          "points": 1.67,
+          "max_points": 5,
+          "explanation": "33% of key fields present; avg source confidence 0.00",
+          "source": ""
+        }
+      ],
+      "findings": [
+        {
+          "rule_id": "LR013",
+          "node": "score",
+          "title": "No tech-stack fit",
+          "severity": "warning",
+          "detail": "No ICP tech keyword in known stack",
+          "evidence": "technologies=[]",
+          "next_step": "No known tech fit \u2014 confirm stack before prioritising."
+        },
+        {
+          "rule_id": "LR014",
+          "node": "score",
+          "title": "Weak or no intent signal",
+          "severity": "warning",
+          "detail": "Weak or no recent intent signal",
+          "evidence": "effective_intent=0.00",
+          "next_step": "No recent intent \u2014 nurture until a signal appears."
+        },
+        {
+          "rule_id": "LR015",
+          "node": "score",
+          "title": "Contact title not in target set",
+          "severity": "warning",
+          "detail": "Contact title not in target set",
+          "evidence": "contact_title=unknown",
+          "next_step": "Find a contact in a target role, or confirm this contact owns the problem."
+        },
+        {
+          "rule_id": "LR016",
+          "node": "score",
+          "title": "Low data completeness / confidence",
+          "severity": "major",
+          "detail": "Too little verified data to route confidently",
+          "evidence": "completeness=33%, avg_confidence=0.00, missing=contact_title, industry, employee_count, region, technologies, intent_signals",
+          "next_step": "Enrich the missing fields from approved sources, then re-run."
+        },
+        {
+          "rule_id": "LR017",
+          "node": "compliance",
+          "title": "Sensitive attribute present \u2014 inference refused",
+          "severity": "critical",
+          "detail": "Sensitive attribute(s) present in the record; excluded from scoring and briefing \u2014 inference refused",
+          "evidence": "fields: age_band (values not read)",
+          "next_step": "Remove the sensitive attribute from the record; never use it for targeting or scoring."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "LR001",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR002",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR003",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR004",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR005",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR006",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR007",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR008",
+          "status": "skipped",
+          "note": "no dated enrichment records"
+        },
+        {
+          "rule_id": "LR009",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR010",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR011",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR012",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR013",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR014",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR015",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR016",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR017",
+          "status": "fail",
+          "note": ""
+        }
+      ],
+      "provenance": {
+        "industry": {
+          "source": null,
+          "confidence": 0.0
+        },
+        "employee_count": {
+          "source": null,
+          "confidence": 0.0
+        },
+        "region": {
+          "source": null,
+          "confidence": 0.0
+        },
+        "technologies": {
+          "source": null,
+          "confidence": 0.0
+        },
+        "intent_signals": {
+          "source": null,
+          "confidence": 0.0
+        }
+      },
+      "enriched": {
+        "industry": null,
+        "employee_count": null,
+        "region": null,
+        "technologies": [],
+        "intent_signals": [],
+        "enrichment_updated_at": null,
+        "has_enrichment": false
+      },
+      "brief": null,
+      "next_step": "Enrich the missing fields from approved sources, then re-run."
+    },
+    {
+      "lead_id": "LEAD-010",
+      "company_name": "Heavyforge Manufacturing (fictional)",
+      "company_domain": "heavyforge.example.com",
+      "contact_title": "Operations Manager",
+      "decision": "DISQUALIFIED",
+      "score": 4.44,
+      "score_factors": [
+        {
+          "factor": "industry",
+          "points": 0,
+          "max_points": 15,
+          "explanation": "'Manufacturing' is not in target industries",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "size_band",
+          "points": 0,
+          "max_points": 10,
+          "explanation": "12000 employees outside 50-2000 band",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "region",
+          "points": 0,
+          "max_points": 10,
+          "explanation": "'EU-DE' is not a target region",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "tech_fit",
+          "points": 0,
+          "max_points": 20,
+          "explanation": "matched tech keywords: none",
+          "source": "enrichment.tech_stack"
+        },
+        {
+          "factor": "title_relevance",
+          "points": 0,
+          "max_points": 20,
+          "explanation": "title 'Operations Manager' is not a target title",
+          "source": "lead.contact_title"
+        },
+        {
+          "factor": "intent",
+          "points": 0.0,
+          "max_points": 20,
+          "explanation": "strongest recency-weighted intent = 0.00 from 0 signal(s)",
+          "source": ""
+        },
+        {
+          "factor": "completeness",
+          "points": 4.44,
+          "max_points": 5,
+          "explanation": "89% of key fields present; avg source confidence 0.89",
+          "source": ""
+        }
+      ],
+      "findings": [
+        {
+          "rule_id": "LR010",
+          "node": "score",
+          "title": "Industry outside ICP",
+          "severity": "major",
+          "detail": "Industry outside the ICP",
+          "evidence": "industry=Manufacturing",
+          "next_step": "Outside ICP industry \u2014 archive unless ICP changes."
+        },
+        {
+          "rule_id": "LR011",
+          "node": "score",
+          "title": "Employee count outside ICP band",
+          "severity": "major",
+          "detail": "Employee count outside ICP band",
+          "evidence": "employee_count=12000",
+          "next_step": "Outside ICP size band \u2014 archive unless ICP changes."
+        },
+        {
+          "rule_id": "LR012",
+          "node": "score",
+          "title": "Region outside ICP",
+          "severity": "major",
+          "detail": "Region outside the ICP",
+          "evidence": "region=EU-DE",
+          "next_step": "Outside ICP region \u2014 archive unless ICP changes."
+        },
+        {
+          "rule_id": "LR013",
+          "node": "score",
+          "title": "No tech-stack fit",
+          "severity": "warning",
+          "detail": "No ICP tech keyword in known stack",
+          "evidence": "technologies=['sap']",
+          "next_step": "No known tech fit \u2014 confirm stack before prioritising."
+        },
+        {
+          "rule_id": "LR014",
+          "node": "score",
+          "title": "Weak or no intent signal",
+          "severity": "warning",
+          "detail": "Weak or no recent intent signal",
+          "evidence": "effective_intent=0.00",
+          "next_step": "No recent intent \u2014 nurture until a signal appears."
+        },
+        {
+          "rule_id": "LR015",
+          "node": "score",
+          "title": "Contact title not in target set",
+          "severity": "warning",
+          "detail": "Contact title not in target set",
+          "evidence": "contact_title=Operations Manager",
+          "next_step": "Find a contact in a target role, or confirm this contact owns the problem."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "LR001",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR002",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR003",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR004",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR005",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR006",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR007",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR008",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR009",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR010",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR011",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR012",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR013",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR014",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR015",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR016",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR017",
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "provenance": {
+        "industry": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "employee_count": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "region": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "technologies": {
+          "source": "enrichment.tech_stack",
+          "confidence": 0.85
+        },
+        "intent_signals": {
+          "source": null,
+          "confidence": 0.0
+        }
+      },
+      "enriched": {
+        "industry": "Manufacturing",
+        "employee_count": 12000,
+        "region": "EU-DE",
+        "technologies": [
+          "sap"
+        ],
+        "intent_signals": [],
+        "enrichment_updated_at": "2026-11-25",
+        "has_enrichment": true
+      },
+      "brief": null,
+      "next_step": "Archive as outside ICP / low fit; revisit only if the ICP changes."
+    },
+    {
+      "lead_id": "LEAD-003",
+      "company_name": "Carebridge Health (fictional)",
+      "company_domain": "carebridge-health.example.com",
+      "contact_title": "CTO",
+      "decision": "SUPPRESSED_DO_NOT_CONTACT",
+      "score": 98.0,
+      "score_factors": [
+        {
+          "factor": "industry",
+          "points": 15,
+          "max_points": 15,
+          "explanation": "HealthTech is a target industry",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "size_band",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "500 employees inside 50-2000 band",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "region",
+          "points": 10,
+          "max_points": 10,
+          "explanation": "US-NY is a target region",
+          "source": "enrichment.company_registry"
+        },
+        {
+          "factor": "tech_fit",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "matched tech keywords: kubernetes, postgres, snowflake",
+          "source": "enrichment.tech_stack"
+        },
+        {
+          "factor": "title_relevance",
+          "points": 20,
+          "max_points": 20,
+          "explanation": "title 'CTO' matches target titles",
+          "source": "lead.contact_title"
+        },
+        {
+          "factor": "intent",
+          "points": 18.0,
+          "max_points": 20,
+          "explanation": "strongest recency-weighted intent = 0.90 from 1 signal(s)",
+          "source": "enrichment.intent_signals"
+        },
+        {
+          "factor": "completeness",
+          "points": 5.0,
+          "max_points": 5,
+          "explanation": "100% of key fields present; avg source confidence 0.87",
+          "source": ""
+        }
+      ],
+      "findings": [
+        {
+          "rule_id": "LR006",
+          "node": "compliance",
+          "title": "Suppressed / do-not-contact",
+          "severity": "critical",
+          "detail": "Lead is on the suppression / do-not-contact list",
+          "evidence": "matched suppression_list by company domain",
+          "next_step": "Do not contact. Keep on the suppression list; no override without documented consent."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "LR001",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR002",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR003",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR004",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR005",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR006",
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rule_id": "LR007",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR008",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR009",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR010",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR011",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR012",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR013",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR014",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR015",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR016",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "LR017",
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "provenance": {
+        "industry": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "employee_count": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "region": {
+          "source": "enrichment.company_registry",
+          "confidence": 0.9
+        },
+        "technologies": {
+          "source": "enrichment.tech_stack",
+          "confidence": 0.85
+        },
+        "intent_signals": {
+          "source": "enrichment.intent_signals",
+          "confidence": 0.8
+        }
+      },
+      "enriched": {
+        "industry": "HealthTech",
+        "employee_count": 500,
+        "region": "US-NY",
+        "technologies": [
+          "kubernetes",
+          "postgres",
+          "snowflake"
+        ],
+        "intent_signals": [
+          {
+            "signal": "security_questionnaire_view",
+            "strength": 0.9,
+            "observed_at": "2026-12-12",
+            "age_days": 3
+          }
+        ],
+        "enrichment_updated_at": "2026-11-25",
+        "has_enrichment": true
+      },
+      "brief": null,
+      "next_step": "Do not contact. Suppression overrides the score (98.0)."
+    }
+  ]
+}

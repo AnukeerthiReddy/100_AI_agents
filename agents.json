@@ -14,7 +14,7 @@
     "industry": "Healthcare",
     "framework": "CrewAI",
     "open_source_model": "qwen2.5:7b (Ollama)",
-    "status": "built-locally",
+    "status": "shipped",
     "folder": "agents/002-prior-authorization-document-checker"
   },
   {
@@ -725,7 +725,7 @@
     "industry": "Sales, Marketing & Support",
     "framework": "LangGraph",
     "open_source_model": "llama3.1:8b (Ollama)",
-    "status": "planned",
+    "status": "built-locally",
     "folder": "agents/081-lead-research-and-enrichment-agent"
   },
   {

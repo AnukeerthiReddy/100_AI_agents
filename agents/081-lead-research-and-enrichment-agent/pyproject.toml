@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lead-research-enrichment-agent"
+version = "0.1.0"
+description = "Agent #81: lead research & enrichment — LangGraph architecture, deterministic ICP scoring with compliance gates, optional local Ollama model"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+langgraph = ["langgraph>=0.2"]
+
+[project.scripts]
+lead-research = "lead_research.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

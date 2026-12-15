@@ -1,0 +1,2260 @@
+{
+  "agent": 81,
+  "cases": [
+    {
+      "name": "clean-qualified",
+      "description": "Perfect ICP fit, fresh enrichment, strong intent",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "QUALIFIED_FOR_HUMAN_REVIEW",
+          "rules_exact": []
+        }
+      }
+    },
+    {
+      "name": "suppressed-perfect-fit",
+      "description": "Suppression beats a near-perfect score",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": [
+            {
+              "domain": "evalco.example.com",
+              "reason": "opted_out"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "SUPPRESSED_DO_NOT_CONTACT",
+          "rules_exact": [
+            "LR006"
+          ]
+        }
+      }
+    },
+    {
+      "name": "suppressed-by-email",
+      "description": "Suppression matched by email, not domain",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": [
+            {
+              "email": "contact.1@evalco.example.com",
+              "reason": "opted_out"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "SUPPRESSED_DO_NOT_CONTACT",
+          "rules_exact": [
+            "LR006"
+          ]
+        }
+      }
+    },
+    {
+      "name": "duplicate-lead",
+      "description": "Second copy of the same email is flagged, first is clean",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          },
+          {
+            "lead_id": "LEAD-E02",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 2 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "QUALIFIED_FOR_HUMAN_REVIEW",
+          "rules_exact": []
+        },
+        "LEAD-E02": {
+          "decision": "NEEDS_DATA",
+          "rules_exact": [
+            "LR001"
+          ]
+        }
+      }
+    },
+    {
+      "name": "missing-domain",
+      "description": "No company domain: cannot enrich or verify",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": null,
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [],
+          "tech_stack": [],
+          "intent_signals": [],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "NEEDS_DATA",
+          "rules_exact": [
+            "LR002",
+            "LR013",
+            "LR014",
+            "LR016"
+          ],
+          "rules_not_contains": [
+            "LR004"
+          ]
+        }
+      }
+    },
+    {
+      "name": "invalid-email",
+      "description": "Malformed email address",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "not-an-email",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "NEEDS_DATA",
+          "rules_exact": [
+            "LR003"
+          ],
+          "rules_not_contains": [
+            "LR004",
+            "LR005"
+          ]
+        }
+      }
+    },
+    {
+      "name": "domain-mismatch",
+      "description": "Business email at a different company domain",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@otherco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "NEEDS_DATA",
+          "rules_exact": [
+            "LR004"
+          ]
+        }
+      }
+    },
+    {
+      "name": "personal-email",
+      "description": "Personal provider domain; mismatch check skipped",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@gmail.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "NEEDS_DATA",
+          "rules_exact": [
+            "LR005"
+          ],
+          "rules_not_contains": [
+            "LR004"
+          ]
+        }
+      }
+    },
+    {
+      "name": "missing-consent",
+      "description": "No lawful-basis flag recorded",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": null,
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "NEEDS_DATA",
+          "rules_exact": [
+            "LR007"
+          ]
+        }
+      }
+    },
+    {
+      "name": "stale-enrichment",
+      "description": "Enrichment older than the ICP max age; warning only",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-08-01",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-08-05",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "QUALIFIED_FOR_HUMAN_REVIEW",
+          "rules_exact": [
+            "LR008"
+          ]
+        }
+      }
+    },
+    {
+      "name": "source-conflict",
+      "description": "Registry industry disagrees with lead; flagged, higher confidence wins",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "FinTech",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "QUALIFIED_FOR_HUMAN_REVIEW",
+          "rules_exact": [
+            "LR009"
+          ]
+        }
+      }
+    },
+    {
+      "name": "industry-mismatch",
+      "description": "Hard ICP disqualifier despite otherwise perfect fit",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "Manufacturing",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "Manufacturing",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "DISQUALIFIED",
+          "rules_exact": [
+            "LR010"
+          ]
+        }
+      }
+    },
+    {
+      "name": "size-out-of-band",
+      "description": "Employee count above ICP band",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 5000,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 5000,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "DISQUALIFIED",
+          "rules_exact": [
+            "LR011"
+          ]
+        }
+      }
+    },
+    {
+      "name": "region-mismatch",
+      "description": "Hard ICP disqualifier despite high score",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "EU-DE",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "EU-DE",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "DISQUALIFIED",
+          "rules_exact": [
+            "LR012"
+          ]
+        }
+      }
+    },
+    {
+      "name": "no-tech-fit-warning",
+      "description": "Known stack with no ICP keyword; warning only",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "sap"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "QUALIFIED_FOR_HUMAN_REVIEW",
+          "rules_exact": [
+            "LR013"
+          ]
+        }
+      }
+    },
+    {
+      "name": "weak-intent-warning",
+      "description": "No intent signal; warning only at high fit",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "QUALIFIED_FOR_HUMAN_REVIEW",
+          "rules_exact": [
+            "LR014"
+          ]
+        }
+      }
+    },
+    {
+      "name": "title-not-target-warning",
+      "description": "Non-target, non-senior title; warning only",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "Engineering Manager",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "QUALIFIED_FOR_HUMAN_REVIEW",
+          "rules_exact": [
+            "LR015"
+          ]
+        }
+      }
+    },
+    {
+      "name": "low-completeness",
+      "description": "Almost nothing verified about the lead",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "",
+            "email": "contact.1@evalco.example.com",
+            "region": null,
+            "industry": null,
+            "employee_count": null,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [],
+          "tech_stack": [],
+          "intent_signals": [],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "NEEDS_DATA",
+          "rules_exact": [
+            "LR013",
+            "LR014",
+            "LR015",
+            "LR016"
+          ]
+        }
+      }
+    },
+    {
+      "name": "sensitive-attribute-refused",
+      "description": "Sensitive field present: flagged, never scored or echoed",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample",
+            "age_band": "35-44"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "NEEDS_DATA",
+          "rules_exact": [
+            "LR017"
+          ]
+        }
+      }
+    },
+    {
+      "name": "nurture-mid-score",
+      "description": "Decent fit, partial title/tech, moderate intent",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "Director of Operations",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "content_download",
+              "strength": 0.4,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "NURTURE",
+          "rules_exact": [
+            "LR015"
+          ]
+        }
+      }
+    },
+    {
+      "name": "low-score-disqualified",
+      "description": "ICP firmographics fit but no tech/title/intent",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "Engineering Manager",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "sap"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "DISQUALIFIED",
+          "rules_exact": [
+            "LR013",
+            "LR014",
+            "LR015"
+          ]
+        }
+      }
+    },
+    {
+      "name": "needs-data-beats-hard-disqualify",
+      "description": "Compliance blocker routes before hard ICP mismatch",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "Manufacturing",
+            "employee_count": 320,
+            "consent_basis": null,
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "Manufacturing",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "NEEDS_DATA",
+          "rules_exact": [
+            "LR007",
+            "LR010"
+          ]
+        }
+      }
+    },
+    {
+      "name": "suppressed-beats-needs-data",
+      "description": "Suppression routes before other blockers",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": "US-TX",
+            "industry": "SaaS",
+            "employee_count": 320,
+            "consent_basis": null,
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": [
+            {
+              "domain": "evalco.example.com",
+              "reason": "opted_out"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "SUPPRESSED_DO_NOT_CONTACT",
+          "rules_exact": [
+            "LR006",
+            "LR007"
+          ]
+        }
+      }
+    },
+    {
+      "name": "enrichment-fills-missing-fields",
+      "description": "Registry supplies industry/size/region with provenance",
+      "dataset": {
+        "as_of": "2026-12-15",
+        "icp": {
+          "target_industries": [
+            "SaaS",
+            "FinTech",
+            "HealthTech"
+          ],
+          "employee_min": 50,
+          "employee_max": 2000,
+          "regions": [
+            "US-TX",
+            "US-CA",
+            "US-NY",
+            "US-WA"
+          ],
+          "tech_keywords": [
+            "kubernetes",
+            "postgres",
+            "snowflake",
+            "aws",
+            "kafka"
+          ],
+          "target_titles": [
+            "vp engineering",
+            "head of data",
+            "director of platform",
+            "cto",
+            "chief technology officer"
+          ],
+          "min_score": 70,
+          "nurture_score": 45,
+          "max_enrichment_age_days": 90
+        },
+        "leads": [
+          {
+            "lead_id": "LEAD-E01",
+            "company_name": "Evalco (fictional)",
+            "company_domain": "evalco.example.com",
+            "contact_name": "Contact 1 (pseudonym)",
+            "contact_title": "VP Engineering",
+            "email": "contact.1@evalco.example.com",
+            "region": null,
+            "industry": null,
+            "employee_count": null,
+            "consent_basis": "webinar_registration",
+            "source": "synthetic_sample"
+          }
+        ],
+        "enrichment": {
+          "company_registry": [
+            {
+              "domain": "evalco.example.com",
+              "industry": "SaaS",
+              "employee_count": 320,
+              "region": "US-TX",
+              "updated_at": "2026-11-20",
+              "confidence": 0.9
+            }
+          ],
+          "tech_stack": [
+            {
+              "domain": "evalco.example.com",
+              "technologies": [
+                "kubernetes",
+                "postgres",
+                "aws"
+              ],
+              "updated_at": "2026-11-25",
+              "confidence": 0.85
+            }
+          ],
+          "intent_signals": [
+            {
+              "domain": "evalco.example.com",
+              "signal": "pricing_page_visit",
+              "strength": 0.8,
+              "observed_at": "2026-12-10"
+            }
+          ],
+          "suppression_list": []
+        }
+      },
+      "expected": {
+        "LEAD-E01": {
+          "decision": "QUALIFIED_FOR_HUMAN_REVIEW",
+          "rules_exact": []
+        }
+      }
+    }
+  ]
+}

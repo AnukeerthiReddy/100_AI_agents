@@ -5,7 +5,7 @@ Building 100 production-style AI agents across industries — open-source models
 | # | Agent | Industry | Framework | Open-source model | Status |
 |---|---|---|---|---|---|
 | 1 | Patient intake triage router | Healthcare | LangGraph | `llama3.1:8b (Ollama)` | planned |
-| 2 | Prior-authorization document checker | Healthcare | CrewAI | `qwen2.5:7b (Ollama)` | built-locally |
+| 2 | Prior-authorization document checker | Healthcare | CrewAI | `qwen2.5:7b (Ollama)` | shipped |
 | 3 | Clinical note summarizer with citations | Healthcare | AG2 (AutoGen) | `mistral:7b (Ollama)` | planned |
 | 4 | Appointment no-show predictor + outreach drafter | Healthcare | LlamaIndex Workflows | `qwen2.5-coder:7b (Ollama)` | planned |
 | 5 | Medical billing denial appeal drafter | Healthcare | Haystack | `deepseek-r1:8b (Ollama)` | planned |
@@ -84,7 +84,7 @@ Building 100 production-style AI agents across industries — open-source models
 | 78 | Vendor contract renewal monitor | Legal, HR & Operations | DSPy | `llava:7b (Ollama, vision)` | planned |
 | 79 | Internal IT helpdesk agent | Legal, HR & Operations | Semantic Kernel | `qwen3:8b (Ollama)` | planned |
 | 80 | Compliance evidence collector | Legal, HR & Operations | MCP + LangChain | `llama3.2:3b (Ollama)` | planned |
-| 81 | Lead research & enrichment agent | Sales, Marketing & Support | LangGraph | `llama3.1:8b (Ollama)` | planned |
+| 81 | Lead research & enrichment agent | Sales, Marketing & Support | LangGraph | `llama3.1:8b (Ollama)` | built-locally |
 | 82 | Outbound outreach drafter (human-in-loop) | Sales, Marketing & Support | CrewAI | `qwen2.5:7b (Ollama)` | planned |
 | 83 | CRM data hygiene agent | Sales, Marketing & Support | AG2 (AutoGen) | `mistral:7b (Ollama)` | planned |
 | 84 | Customer churn save-play agent | Sales, Marketing & Support | LlamaIndex Workflows | `qwen2.5-coder:7b (Ollama)` | planned |

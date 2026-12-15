@@ -1,0 +1,413 @@
+{
+  "as_of": "2026-12-15",
+  "icp": {
+    "target_industries": [
+      "SaaS",
+      "FinTech",
+      "HealthTech"
+    ],
+    "employee_min": 50,
+    "employee_max": 2000,
+    "regions": [
+      "US-TX",
+      "US-CA",
+      "US-NY",
+      "US-WA"
+    ],
+    "tech_keywords": [
+      "kubernetes",
+      "postgres",
+      "snowflake",
+      "aws",
+      "kafka"
+    ],
+    "target_titles": [
+      "vp engineering",
+      "head of data",
+      "director of platform",
+      "cto",
+      "chief technology officer"
+    ],
+    "min_score": 70,
+    "nurture_score": 45,
+    "max_enrichment_age_days": 90
+  },
+  "leads": [
+    {
+      "lead_id": "LEAD-001",
+      "company_name": "Northwind Analytics (fictional)",
+      "company_domain": "northwind-analytics.example.com",
+      "contact_name": "Contact 1 (pseudonym)",
+      "contact_title": "VP Engineering",
+      "email": "contact.1@northwind-analytics.example.com",
+      "region": "US-TX",
+      "industry": "SaaS",
+      "employee_count": 320,
+      "consent_basis": "webinar_registration",
+      "source": "synthetic_sample"
+    },
+    {
+      "lead_id": "LEAD-002",
+      "company_name": "Bluefin Payments (fictional)",
+      "company_domain": "bluefin-payments.example.com",
+      "contact_name": "Contact 2 (pseudonym)",
+      "contact_title": "Head of Data",
+      "email": "contact.2@bluefin-payments.example.com",
+      "region": "US-CA",
+      "industry": "FinTech",
+      "employee_count": 850,
+      "consent_basis": "webinar_registration",
+      "source": "synthetic_sample"
+    },
+    {
+      "lead_id": "LEAD-003",
+      "company_name": "Carebridge Health (fictional)",
+      "company_domain": "carebridge-health.example.com",
+      "contact_name": "Contact 3 (pseudonym)",
+      "contact_title": "CTO",
+      "email": "contact.3@carebridge-health.example.com",
+      "region": "US-NY",
+      "industry": "HealthTech",
+      "employee_count": 500,
+      "consent_basis": "webinar_registration",
+      "source": "synthetic_sample"
+    },
+    {
+      "lead_id": "LEAD-004",
+      "company_name": "Northwind Analytics (fictional)",
+      "company_domain": "northwind-analytics.example.com",
+      "contact_name": "Contact 4 (pseudonym)",
+      "contact_title": "VP Engineering",
+      "email": "contact.1@northwind-analytics.example.com",
+      "region": "US-TX",
+      "industry": "SaaS",
+      "employee_count": 320,
+      "consent_basis": "webinar_registration",
+      "source": "synthetic_sample"
+    },
+    {
+      "lead_id": "LEAD-005",
+      "company_name": "Brightpath Learning (fictional)",
+      "company_domain": null,
+      "contact_name": "Contact 5 (pseudonym)",
+      "contact_title": "VP Engineering",
+      "email": "contact.5@brightpath-learning.example.com",
+      "region": "US-TX",
+      "industry": "SaaS",
+      "employee_count": 200,
+      "consent_basis": "webinar_registration",
+      "source": "synthetic_sample"
+    },
+    {
+      "lead_id": "LEAD-006",
+      "company_name": "Dataforge Systems (fictional)",
+      "company_domain": "dataforge.example.com",
+      "contact_name": "Contact 6 (pseudonym)",
+      "contact_title": "VP Engineering",
+      "email": "contact.6@@dataforge.example.com",
+      "region": "US-TX",
+      "industry": "SaaS",
+      "employee_count": 320,
+      "consent_basis": "webinar_registration",
+      "source": "synthetic_sample"
+    },
+    {
+      "lead_id": "LEAD-007",
+      "company_name": "Cloudhaven (fictional)",
+      "company_domain": "cloudhaven.example.com",
+      "contact_name": "Contact 7 (pseudonym)",
+      "contact_title": "VP Engineering",
+      "email": "contact.7@somewhere-else.example.com",
+      "region": "US-TX",
+      "industry": "SaaS",
+      "employee_count": 320,
+      "consent_basis": "webinar_registration",
+      "source": "synthetic_sample"
+    },
+    {
+      "lead_id": "LEAD-008",
+      "company_name": "Metricly (fictional)",
+      "company_domain": "metricly.example.com",
+      "contact_name": "Contact 8 (pseudonym)",
+      "contact_title": "VP Engineering",
+      "email": "contact.8@gmail.com",
+      "region": "US-TX",
+      "industry": "SaaS",
+      "employee_count": 320,
+      "consent_basis": null,
+      "source": "synthetic_sample"
+    },
+    {
+      "lead_id": "LEAD-009",
+      "company_name": "Pipelineworks (fictional)",
+      "company_domain": "pipelineworks.example.com",
+      "contact_name": "Contact 9 (pseudonym)",
+      "contact_title": "Director of Platform",
+      "email": "contact.9@pipelineworks.example.com",
+      "region": "US-TX",
+      "industry": "SaaS",
+      "employee_count": 300,
+      "consent_basis": "webinar_registration",
+      "source": "synthetic_sample"
+    },
+    {
+      "lead_id": "LEAD-010",
+      "company_name": "Heavyforge Manufacturing (fictional)",
+      "company_domain": "heavyforge.example.com",
+      "contact_name": "Contact 0 (pseudonym)",
+      "contact_title": "Operations Manager",
+      "email": "contact.0@heavyforge.example.com",
+      "region": "EU-DE",
+      "industry": "Manufacturing",
+      "employee_count": 12000,
+      "consent_basis": "legitimate_interest_assessment",
+      "source": "synthetic_sample"
+    },
+    {
+      "lead_id": "LEAD-011",
+      "company_name": "Quietstack (fictional)",
+      "company_domain": "quietstack.example.com",
+      "contact_name": "Contact 1 (pseudonym)",
+      "contact_title": "Engineering Manager",
+      "email": "contact.1@quietstack.example.com",
+      "region": "US-WA",
+      "industry": "SaaS",
+      "employee_count": 180,
+      "consent_basis": "webinar_registration",
+      "source": "synthetic_sample"
+    },
+    {
+      "lead_id": "LEAD-012",
+      "company_name": "Mystery Ventures (fictional)",
+      "company_domain": "mystery-ventures.example.com",
+      "contact_name": "Contact 2 (pseudonym)",
+      "contact_title": "",
+      "email": "contact.2@mystery-ventures.example.com",
+      "region": null,
+      "industry": null,
+      "employee_count": null,
+      "consent_basis": "webinar_registration",
+      "source": "synthetic_sample",
+      "age_band": "35-44"
+    }
+  ],
+  "enrichment": {
+    "company_registry": [
+      {
+        "domain": "northwind-analytics.example.com",
+        "industry": "SaaS",
+        "employee_count": 320,
+        "region": "US-TX",
+        "updated_at": "2026-11-20",
+        "confidence": 0.9
+      },
+      {
+        "domain": "bluefin-payments.example.com",
+        "industry": "FinTech",
+        "employee_count": 850,
+        "region": "US-CA",
+        "updated_at": "2026-11-20",
+        "confidence": 0.9
+      },
+      {
+        "domain": "carebridge-health.example.com",
+        "industry": "HealthTech",
+        "employee_count": 500,
+        "region": "US-NY",
+        "updated_at": "2026-11-20",
+        "confidence": 0.9
+      },
+      {
+        "domain": "dataforge.example.com",
+        "industry": "SaaS",
+        "employee_count": 320,
+        "region": "US-TX",
+        "updated_at": "2026-11-20",
+        "confidence": 0.9
+      },
+      {
+        "domain": "cloudhaven.example.com",
+        "industry": "SaaS",
+        "employee_count": 320,
+        "region": "US-TX",
+        "updated_at": "2026-11-20",
+        "confidence": 0.9
+      },
+      {
+        "domain": "metricly.example.com",
+        "industry": "SaaS",
+        "employee_count": 320,
+        "region": "US-TX",
+        "updated_at": "2026-11-20",
+        "confidence": 0.9
+      },
+      {
+        "domain": "pipelineworks.example.com",
+        "industry": "FinTech",
+        "employee_count": 900,
+        "region": "US-TX",
+        "updated_at": "2026-08-01",
+        "confidence": 0.9
+      },
+      {
+        "domain": "heavyforge.example.com",
+        "industry": "Manufacturing",
+        "employee_count": 12000,
+        "region": "EU-DE",
+        "updated_at": "2026-11-20",
+        "confidence": 0.9
+      },
+      {
+        "domain": "quietstack.example.com",
+        "industry": "SaaS",
+        "employee_count": 180,
+        "region": "US-WA",
+        "updated_at": "2026-11-20",
+        "confidence": 0.9
+      }
+    ],
+    "tech_stack": [
+      {
+        "domain": "northwind-analytics.example.com",
+        "technologies": [
+          "kubernetes",
+          "postgres",
+          "aws"
+        ],
+        "updated_at": "2026-11-25",
+        "confidence": 0.85
+      },
+      {
+        "domain": "bluefin-payments.example.com",
+        "technologies": [
+          "snowflake",
+          "kafka"
+        ],
+        "updated_at": "2026-11-25",
+        "confidence": 0.85
+      },
+      {
+        "domain": "carebridge-health.example.com",
+        "technologies": [
+          "kubernetes",
+          "postgres",
+          "snowflake"
+        ],
+        "updated_at": "2026-11-25",
+        "confidence": 0.85
+      },
+      {
+        "domain": "dataforge.example.com",
+        "technologies": [
+          "kubernetes",
+          "postgres",
+          "aws"
+        ],
+        "updated_at": "2026-11-25",
+        "confidence": 0.85
+      },
+      {
+        "domain": "cloudhaven.example.com",
+        "technologies": [
+          "kubernetes",
+          "postgres",
+          "aws"
+        ],
+        "updated_at": "2026-11-25",
+        "confidence": 0.85
+      },
+      {
+        "domain": "metricly.example.com",
+        "technologies": [
+          "kubernetes",
+          "postgres",
+          "aws"
+        ],
+        "updated_at": "2026-11-25",
+        "confidence": 0.85
+      },
+      {
+        "domain": "pipelineworks.example.com",
+        "technologies": [
+          "kubernetes",
+          "postgres"
+        ],
+        "updated_at": "2026-08-05",
+        "confidence": 0.85
+      },
+      {
+        "domain": "heavyforge.example.com",
+        "technologies": [
+          "sap"
+        ],
+        "updated_at": "2026-11-25",
+        "confidence": 0.85
+      },
+      {
+        "domain": "quietstack.example.com",
+        "technologies": [
+          "kubernetes"
+        ],
+        "updated_at": "2026-11-25",
+        "confidence": 0.85
+      }
+    ],
+    "intent_signals": [
+      {
+        "domain": "northwind-analytics.example.com",
+        "signal": "pricing_page_visit",
+        "strength": 0.8,
+        "observed_at": "2026-12-10"
+      },
+      {
+        "domain": "bluefin-payments.example.com",
+        "signal": "demo_request",
+        "strength": 0.65,
+        "observed_at": "2026-12-05"
+      },
+      {
+        "domain": "carebridge-health.example.com",
+        "signal": "security_questionnaire_view",
+        "strength": 0.9,
+        "observed_at": "2026-12-12"
+      },
+      {
+        "domain": "dataforge.example.com",
+        "signal": "pricing_page_visit",
+        "strength": 0.8,
+        "observed_at": "2026-12-10"
+      },
+      {
+        "domain": "cloudhaven.example.com",
+        "signal": "pricing_page_visit",
+        "strength": 0.8,
+        "observed_at": "2026-12-10"
+      },
+      {
+        "domain": "metricly.example.com",
+        "signal": "pricing_page_visit",
+        "strength": 0.8,
+        "observed_at": "2026-12-10"
+      },
+      {
+        "domain": "pipelineworks.example.com",
+        "signal": "webinar_attendance",
+        "strength": 0.55,
+        "observed_at": "2026-12-01"
+      },
+      {
+        "domain": "quietstack.example.com",
+        "signal": "blog_visit",
+        "strength": 0.2,
+        "observed_at": "2026-11-20"
+      }
+    ],
+    "suppression_list": [
+      {
+        "domain": "carebridge-health.example.com",
+        "reason": "opted_out"
+      }
+    ]
+  },
+  "_note": "Fully synthetic: fictional companies, contact pseudonyms, example.com domains. No real people or companies."
+}
