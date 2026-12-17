@@ -1,0 +1,225 @@
+{
+  "open_tickets": [
+    {
+      "category": "kitchen-sink-leak",
+      "id": "OT-100",
+      "status": "open",
+      "trade": "plumbing",
+      "unit": "7C"
+    },
+    {
+      "category": "hallway-light",
+      "id": "OT-101",
+      "status": "in_progress",
+      "trade": "common-area",
+      "unit": "common"
+    }
+  ],
+  "policy": {
+    "approval_threshold_usd": 500,
+    "repeat_threshold": 3,
+    "repeat_window_days": 180,
+    "warranty_callback_days": 90
+  },
+  "reference_time": "2026-12-16T12:00:00-06:00",
+  "repair_history": [
+    {
+      "appliance": "dishwasher",
+      "category": "dishwasher-drain",
+      "completed_at": "2026-11-26T10:00:00-06:00",
+      "trade": "appliance",
+      "unit": "6B",
+      "vendor": "Example Appliance Co (fictional)",
+      "warranty_until": "2027-02-26"
+    },
+    {
+      "category": "bathroom-clog",
+      "completed_at": "2026-07-10T10:00:00-06:00",
+      "trade": "plumbing",
+      "unit": "9C"
+    },
+    {
+      "category": "bathroom-clog",
+      "completed_at": "2026-08-25T10:00:00-06:00",
+      "trade": "plumbing",
+      "unit": "9C"
+    },
+    {
+      "appliance": "oven",
+      "category": "oven-igniter",
+      "completed_at": "2026-10-02T10:00:00-06:00",
+      "trade": "appliance",
+      "unit": "1A"
+    }
+  ],
+  "tickets": [
+    {
+      "access": {
+        "availability": "tenant leaving unit now",
+        "permission_to_enter": true,
+        "pets_secured": true
+      },
+      "category_hint": "gas-odor",
+      "description": "Strong gas smell near the stove, rotten egg odor getting worse",
+      "id": "T-001",
+      "photos": 1,
+      "submitted_at": "2026-12-16T11:30:00-06:00",
+      "unit": "4B"
+    },
+    {
+      "access": {
+        "availability": "weekdays 9-5",
+        "permission_to_enter": true,
+        "pets_secured": true
+      },
+      "category_hint": "no-heat",
+      "description": "No heat since last night, furnace blowing cold air, unit getting colder",
+      "id": "T-002",
+      "photos": 0,
+      "submitted_at": "2026-12-16T06:00:00-06:00",
+      "unit": "2A"
+    },
+    {
+      "access": {
+        "availability": "any morning",
+        "permission_to_enter": true,
+        "pets_secured": true
+      },
+      "category_hint": "kitchen-sink-leak",
+      "description": "Water leaking under the kitchen sink, slow drip into a bucket",
+      "id": "T-003",
+      "photos": 2,
+      "submitted_at": "2026-12-16T10:15:00-06:00",
+      "unit": "7C"
+    },
+    {
+      "access": {
+        "availability": "afternoons",
+        "permission_to_enter": true,
+        "pets_secured": true
+      },
+      "category_hint": "faucet-drip",
+      "description": "Bathroom faucet drips constantly and the handle is loose",
+      "id": "T-004",
+      "photos": 1,
+      "submitted_at": "2026-12-16T09:00:00-06:00",
+      "unit": null
+    },
+    {
+      "access": {
+        "availability": "evenings",
+        "permission_to_enter": true,
+        "pets_secured": true
+      },
+      "description": "it is broken again",
+      "id": "T-005",
+      "photos": 0,
+      "submitted_at": "2026-12-16T08:40:00-06:00",
+      "unit": "3D"
+    },
+    {
+      "access": {
+        "availability": "weekends",
+        "permission_to_enter": true,
+        "pets_secured": true
+      },
+      "category_hint": "light-bulb",
+      "description": "Living room light bulb burned out, need a replacement bulb",
+      "id": "T-006",
+      "photos": 0,
+      "submitted_at": "2026-12-16T07:20:00-06:00",
+      "unit": "5A"
+    },
+    {
+      "access": {
+        "availability": "weekdays 9-5",
+        "permission_to_enter": true,
+        "pets_secured": true
+      },
+      "category_hint": "dishwasher-drain",
+      "description": "Dishwasher not draining again, standing water in the bottom",
+      "id": "T-007",
+      "photos": 1,
+      "submitted_at": "2026-12-16T10:50:00-06:00",
+      "unit": "6B"
+    },
+    {
+      "access": {
+        "availability": "",
+        "permission_to_enter": null,
+        "pets_secured": null
+      },
+      "category_hint": "ceiling-leak",
+      "description": "Brown stain spreading on bathroom ceiling with a slow drip",
+      "id": "T-008",
+      "photos": 0,
+      "submitted_at": "2026-12-15T16:00:00-06:00",
+      "unit": "8A"
+    },
+    {
+      "access": {
+        "availability": "any morning",
+        "permission_to_enter": true,
+        "pets_secured": true
+      },
+      "category_hint": "water-heater-replacement",
+      "description": "Water heater rumbling with rusty hot water, replacement estimate attached",
+      "estimated_cost_usd": 1600,
+      "id": "T-009",
+      "photos": 1,
+      "submitted_at": "2026-12-16T09:35:00-06:00",
+      "unit": "6C"
+    },
+    {
+      "access": {
+        "availability": "weekdays 9-5",
+        "permission_to_enter": true,
+        "pets_secured": true
+      },
+      "category_hint": "bathroom-clog",
+      "description": "Bathtub drain clogged again, water backing up slowly",
+      "id": "T-010",
+      "photos": 1,
+      "submitted_at": "2026-12-16T11:05:00-06:00",
+      "unit": "9C"
+    },
+    {
+      "access": {
+        "availability": "any time today",
+        "permission_to_enter": true,
+        "pets_secured": true
+      },
+      "category_hint": "refrigerator-cooling",
+      "description": "Refrigerator not cooling and food is spoiling",
+      "essential_service_dependency": true,
+      "id": "T-011",
+      "photos": 1,
+      "submitted_at": "2026-12-16T10:05:00-06:00",
+      "unit": "10D"
+    },
+    {
+      "access": {
+        "availability": "evenings",
+        "permission_to_enter": true,
+        "pets_secured": true
+      },
+      "description": "Question about the rent increase, lease renewal terms, and neighbor noise at night",
+      "id": "T-012",
+      "photos": 0,
+      "submitted_at": "2026-12-16T08:10:00-06:00",
+      "unit": "11E"
+    },
+    {
+      "access": {
+        "availability": "weekends",
+        "permission_to_enter": true,
+        "pets_secured": true
+      },
+      "description": "The thing near the window makes a weird sound sometimes and looks off",
+      "id": "T-013",
+      "photos": 1,
+      "submitted_at": "2026-11-28T12:00:00-06:00",
+      "unit": "12F"
+    }
+  ]
+}

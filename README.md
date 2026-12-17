@@ -36,7 +36,7 @@ Building 100 production-style AI agents across industries — open-source models
 | 30 | E-commerce support agent with order tools | Retail & E-commerce | MCP + LangChain | `llama3.2:3b (Ollama)` | shipped |
 | 31 | Lease abstraction agent | Real Estate & Construction | LangGraph | `llama3.1:8b (Ollama)` | planned |
 | 32 | Property listing writer + comp researcher | Real Estate & Construction | CrewAI | `qwen2.5:7b (Ollama)` | planned |
-| 33 | Tenant maintenance triage agent | Real Estate & Construction | AG2 (AutoGen) | `mistral:7b (Ollama)` | planned |
+| 33 | Tenant maintenance triage agent | Real Estate & Construction | AG2 (AutoGen) | `mistral:7b (Ollama)` | built-locally |
 | 34 | Construction RFI responder | Real Estate & Construction | LlamaIndex Workflows | `qwen2.5-coder:7b (Ollama)` | planned |
 | 35 | Permit document checker | Real Estate & Construction | Haystack | `deepseek-r1:8b (Ollama)` | planned |
 | 36 | Mortgage pre-qual document collector | Real Estate & Construction | smolagents | `gemma3:4b (Ollama)` | planned |
@@ -84,7 +84,7 @@ Building 100 production-style AI agents across industries — open-source models
 | 78 | Vendor contract renewal monitor | Legal, HR & Operations | DSPy | `llava:7b (Ollama, vision)` | planned |
 | 79 | Internal IT helpdesk agent | Legal, HR & Operations | Semantic Kernel | `qwen3:8b (Ollama)` | planned |
 | 80 | Compliance evidence collector | Legal, HR & Operations | MCP + LangChain | `llama3.2:3b (Ollama)` | planned |
-| 81 | Lead research & enrichment agent | Sales, Marketing & Support | LangGraph | `llama3.1:8b (Ollama)` | built-locally |
+| 81 | Lead research & enrichment agent | Sales, Marketing & Support | LangGraph | `llama3.1:8b (Ollama)` | shipped |
 | 82 | Outbound outreach drafter (human-in-loop) | Sales, Marketing & Support | CrewAI | `qwen2.5:7b (Ollama)` | planned |
 | 83 | CRM data hygiene agent | Sales, Marketing & Support | AG2 (AutoGen) | `mistral:7b (Ollama)` | planned |
 | 84 | Customer churn save-play agent | Sales, Marketing & Support | LlamaIndex Workflows | `qwen2.5-coder:7b (Ollama)` | planned |

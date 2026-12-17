@@ -293,7 +293,7 @@
     "industry": "Real Estate & Construction",
     "framework": "AG2 (AutoGen)",
     "open_source_model": "mistral:7b (Ollama)",
-    "status": "planned",
+    "status": "built-locally",
     "folder": "agents/033-tenant-maintenance-triage-agent"
   },
   {
@@ -725,7 +725,7 @@
     "industry": "Sales, Marketing & Support",
     "framework": "LangGraph",
     "open_source_model": "llama3.1:8b (Ollama)",
-    "status": "built-locally",
+    "status": "shipped",
     "folder": "agents/081-lead-research-and-enrichment-agent"
   },
   {

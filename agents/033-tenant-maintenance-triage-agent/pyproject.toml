@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tenant-maintenance-triage-agent"
+version = "0.1.0"
+description = "Agent #33: tenant maintenance triage — AG2 (AutoGen) architecture, deterministic safety/priority rules, optional local Ollama model"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+ag2 = ["ag2>=0.9"]
+
+[project.scripts]
+maintenance-triage = "maintenance_triage.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

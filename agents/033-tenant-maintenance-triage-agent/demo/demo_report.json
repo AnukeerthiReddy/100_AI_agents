@@ -1,0 +1,2380 @@
+{
+  "agent": 33,
+  "reference_time": "2026-12-16T12:00:00-06:00",
+  "summary": {
+    "tickets": 13,
+    "decisions": {
+      "EMERGENCY_ESCALATE": 1,
+      "DISPATCH_RECOMMENDED": 1,
+      "DUPLICATE_OF_OPEN": 1,
+      "NEEDS_INFO": 3,
+      "SCHEDULE_RECOMMENDED": 4,
+      "VENDOR_CALLBACK": 1,
+      "ROOT_CAUSE_REVIEW": 1,
+      "ROUTE_TO_PROPERTY_MANAGER": 1
+    }
+  },
+  "roles_run": [
+    "Intake",
+    "SafetyScreener",
+    "TradeClassifier",
+    "PriorityScorer",
+    "HistoryChecker",
+    "Coordinator"
+  ],
+  "transcript": [
+    {
+      "role": "Intake",
+      "message": "13 ticket(s) accepted; 0 personal-data field(s) dropped at intake."
+    },
+    {
+      "role": "Intake",
+      "message": "MT002 x1, MT003 x1, MT013 x1."
+    },
+    {
+      "role": "SafetyScreener",
+      "message": "MT004 emergencies x1, MT005 habitability x1."
+    },
+    {
+      "role": "TradeClassifier",
+      "message": "trades: T-001=plumbing, T-002=hvac, T-003=plumbing, T-004=plumbing, T-005=none, T-006=general/handyman, T-007=appliance, T-008=plumbing, T-009=appliance, T-010=plumbing, T-011=appliance, T-012=none, T-013=none"
+    },
+    {
+      "role": "PriorityScorer",
+      "message": "bands: T-001=P0(77), T-002=P1(57), T-003=P3(34), T-004=P3(34), T-005=P4(15), T-006=P4(11), T-007=P3(30), T-008=P3(36), T-009=P3(30), T-010=P3(40), T-011=P2(35), T-012=P4(2), T-013=P4(23)"
+    },
+    {
+      "role": "HistoryChecker",
+      "message": "MT001 duplicates x1, MT007 callbacks x1, MT011 repeats x1."
+    },
+    {
+      "role": "Coordinator",
+      "message": "decisions: T-001=EMERGENCY_ESCALATE, T-002=DISPATCH_RECOMMENDED, T-003=DUPLICATE_OF_OPEN, T-004=NEEDS_INFO, T-005=NEEDS_INFO, T-006=SCHEDULE_RECOMMENDED, T-007=VENDOR_CALLBACK, T-008=NEEDS_INFO, T-009=SCHEDULE_RECOMMENDED, T-010=ROOT_CAUSE_REVIEW, T-011=SCHEDULE_RECOMMENDED, T-012=ROUTE_TO_PROPERTY_MANAGER, T-013=SCHEDULE_RECOMMENDED. All dispatch/spend items are recommendations for human approval."
+    }
+  ],
+  "redacted_field_count": 0,
+  "llm_status": "not requested",
+  "llm_explanation": "",
+  "tickets": [
+    {
+      "ticket_id": "T-001",
+      "unit": "4B",
+      "trade": "plumbing",
+      "category": "gas-odor",
+      "decision": "EMERGENCY_ESCALATE",
+      "priority_band": "P0",
+      "priority_label": "emergency",
+      "sla_target_hours": 1,
+      "score": 77.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 40.0,
+          "max_points": 40,
+          "why": "life-safety emergency (MT004)"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 20.0,
+          "max_points": 20,
+          "why": "emergency \u2014 whole-unit impact"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 15.0,
+          "max_points": 15,
+          "why": "life-safety emergency"
+        },
+        {
+          "factor": "age",
+          "points": 2.0,
+          "max_points": 10,
+          "why": "open 0.5h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 0.0,
+          "max_points": 10,
+          "why": "no recent same-category history"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 0.0,
+          "max_points": 5,
+          "why": "none stated"
+        }
+      ],
+      "age_hours": 0.5,
+      "hazards": [
+        "gas"
+      ],
+      "duplicate_of": null,
+      "cost_approval_required": false,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT004",
+          "title": "Life-safety emergency keywords",
+          "severity": "critical",
+          "role": "SafetyScreener",
+          "evidence": "emergency keyword(s) \u2014 gas: gas smell, rotten egg",
+          "next_step": "Escalate to on-call human now; tenant safety instructions in draft. Agent does not call emergency services."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "fail",
+          "note": "emergency keyword(s) \u2014 gas: gas smell, rotten egg"
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no leak/damage reported"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no estimate provided"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": "plumbing via gas smell"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": "open 0.5h within P0 target 1h"
+        }
+      ],
+      "tenant_message_draft": "URGENT safety message about 4B: please leave the unit now if you can do so safely. Call emergency services (911 in the US) and your gas utility from outside the unit. Do not operate light switches, appliances, or phones inside. Our on-call team has been alerted by this escalation draft for human action. This message does not confirm an arrival time.",
+      "work_order_draft": {
+        "ticket_id": "T-001",
+        "unit": "4B",
+        "trade": "plumbing",
+        "category": "gas-odor",
+        "priority_band": "P0",
+        "sla_target_hours": 1,
+        "scope": "Strong gas smell near the stove, rotten egg odor getting worse",
+        "access_notes": [
+          "permission to enter: yes",
+          "availability: tenant leaving unit now",
+          "pets secured: yes"
+        ],
+        "photo_count": 1,
+        "estimated_cost_usd": null,
+        "cost_approval_required": false,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "On-call human takes over now (emergency services/utility as needed); agent has not dispatched anyone."
+    },
+    {
+      "ticket_id": "T-003",
+      "unit": "7C",
+      "trade": "plumbing",
+      "category": "kitchen-sink-leak",
+      "decision": "DUPLICATE_OF_OPEN",
+      "priority_band": "P3",
+      "priority_label": "routine",
+      "sla_target_hours": 168,
+      "score": 34.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 10.0,
+          "max_points": 40,
+          "why": "plumbing base risk"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 12.0,
+          "max_points": 20,
+          "why": "plumbing base impact"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 10.0,
+          "max_points": 15,
+          "why": "leak/damage can worsen"
+        },
+        {
+          "factor": "age",
+          "points": 2.0,
+          "max_points": 10,
+          "why": "open 1.8h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 0.0,
+          "max_points": 10,
+          "why": "no recent same-category history"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 0.0,
+          "max_points": 5,
+          "why": "none stated"
+        }
+      ],
+      "age_hours": 1.75,
+      "hazards": [],
+      "duplicate_of": "OT-100",
+      "cost_approval_required": false,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT001",
+          "title": "Duplicate of an open ticket",
+          "severity": "major",
+          "role": "HistoryChecker",
+          "evidence": "open ticket OT-100 already covers unit 7C / kitchen-sink-leak",
+          "next_step": "Link to the open ticket; update tenant on that ticket instead of opening a second work order."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "fail",
+          "note": "open ticket OT-100 already covers unit 7C / kitchen-sink-leak"
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": "2 photo(s) attached"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no estimate provided"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": "plumbing via leaking, drip, sink"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": "open 1.8h within P3 target 168h"
+        }
+      ],
+      "tenant_message_draft": "Thanks for reporting this for 7C. We already have an open ticket (OT-100) covering this issue, so we have linked your update to it rather than opening a second one. We will confirm the appointment once it is scheduled.",
+      "work_order_draft": {
+        "ticket_id": "T-003",
+        "unit": "7C",
+        "trade": "plumbing",
+        "category": "kitchen-sink-leak",
+        "priority_band": "P3",
+        "sla_target_hours": 168,
+        "scope": "Water leaking under the kitchen sink, slow drip into a bucket",
+        "access_notes": [
+          "permission to enter: yes",
+          "availability: any morning",
+          "pets secured: yes"
+        ],
+        "photo_count": 2,
+        "estimated_cost_usd": null,
+        "cost_approval_required": false,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "Human links ticket to the open one and updates tenant."
+    },
+    {
+      "ticket_id": "T-008",
+      "unit": "8A",
+      "trade": "plumbing",
+      "category": "ceiling-leak",
+      "decision": "NEEDS_INFO",
+      "priority_band": "P3",
+      "priority_label": "routine",
+      "sla_target_hours": 168,
+      "score": 36.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 10.0,
+          "max_points": 40,
+          "why": "plumbing base risk"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 12.0,
+          "max_points": 20,
+          "why": "plumbing base impact"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 10.0,
+          "max_points": 15,
+          "why": "leak/damage can worsen"
+        },
+        {
+          "factor": "age",
+          "points": 4.0,
+          "max_points": 10,
+          "why": "open 20.0h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 0.0,
+          "max_points": 10,
+          "why": "no recent same-category history"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 0.0,
+          "max_points": 5,
+          "why": "none stated"
+        }
+      ],
+      "age_hours": 20.0,
+      "hazards": [],
+      "duplicate_of": null,
+      "cost_approval_required": false,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT008",
+          "title": "Access information missing",
+          "severity": "major",
+          "role": "Coordinator",
+          "evidence": "missing access info: permission to enter, availability window",
+          "next_step": "Ask tenant for access details before scheduling in-unit work."
+        },
+        {
+          "rule_id": "MT009",
+          "title": "No photo evidence for leak/damage",
+          "severity": "warning",
+          "role": "Coordinator",
+          "evidence": "leak/damage reported (drip, stain) with no photos",
+          "next_step": "Ask tenant for photos if safe to take; do not delay emergency/urgent handling for photos."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "fail",
+          "note": "missing access info: permission to enter, availability window"
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "fail",
+          "note": "leak/damage reported (drip, stain) with no photos"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no estimate provided"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": "plumbing via drip"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": "open 20.0h within P3 target 168h"
+        }
+      ],
+      "tenant_message_draft": "Thanks for reporting this for 8A. Before we can schedule a visit we need a little more information (see the questions from our team). Once we have it, we will confirm the appointment.",
+      "work_order_draft": {
+        "ticket_id": "T-008",
+        "unit": "8A",
+        "trade": "plumbing",
+        "category": "ceiling-leak",
+        "priority_band": "P3",
+        "sla_target_hours": 168,
+        "scope": "Brown stain spreading on bathroom ceiling with a slow drip",
+        "access_notes": [
+          "permission to enter: not stated",
+          "availability: not stated",
+          "pets secured: not stated"
+        ],
+        "photo_count": 0,
+        "estimated_cost_usd": null,
+        "cost_approval_required": false,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "Human asks tenant for the missing info; no dispatch yet."
+    },
+    {
+      "ticket_id": "T-004",
+      "unit": null,
+      "trade": "plumbing",
+      "category": "faucet-drip",
+      "decision": "NEEDS_INFO",
+      "priority_band": "P3",
+      "priority_label": "routine",
+      "sla_target_hours": 168,
+      "score": 34.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 10.0,
+          "max_points": 40,
+          "why": "plumbing base risk"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 12.0,
+          "max_points": 20,
+          "why": "plumbing base impact"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 10.0,
+          "max_points": 15,
+          "why": "leak/damage can worsen"
+        },
+        {
+          "factor": "age",
+          "points": 2.0,
+          "max_points": 10,
+          "why": "open 3.0h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 0.0,
+          "max_points": 10,
+          "why": "no recent same-category history"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 0.0,
+          "max_points": 5,
+          "why": "none stated"
+        }
+      ],
+      "age_hours": 3.0,
+      "hazards": [],
+      "duplicate_of": null,
+      "cost_approval_required": false,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT002",
+          "title": "Unit missing",
+          "severity": "major",
+          "role": "Intake",
+          "evidence": "no unit on ticket",
+          "next_step": "Ask tenant which unit; do not dispatch without it."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "skipped",
+          "note": "no unit to match against open tickets"
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "fail",
+          "note": "no unit on ticket"
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "skipped",
+          "note": "no unit to match repair history"
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no unit \u2014 access assessed after MT002"
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": "1 photo(s) attached"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no estimate provided"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "skipped",
+          "note": "no unit to match repair history"
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": "plumbing via drips, faucet"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": "open 3.0h within P3 target 168h"
+        }
+      ],
+      "tenant_message_draft": "Thanks for reporting this for your unit. Before we can schedule a visit we need a little more information (see the questions from our team). Once we have it, we will confirm the appointment.",
+      "work_order_draft": {
+        "ticket_id": "T-004",
+        "unit": null,
+        "trade": "plumbing",
+        "category": "faucet-drip",
+        "priority_band": "P3",
+        "sla_target_hours": 168,
+        "scope": "Bathroom faucet drips constantly and the handle is loose",
+        "access_notes": [
+          "permission to enter: yes",
+          "availability: afternoons",
+          "pets secured: yes"
+        ],
+        "photo_count": 1,
+        "estimated_cost_usd": null,
+        "cost_approval_required": false,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "Human asks tenant for the missing info; no dispatch yet."
+    },
+    {
+      "ticket_id": "T-005",
+      "unit": "3D",
+      "trade": null,
+      "category": "unclassified",
+      "decision": "NEEDS_INFO",
+      "priority_band": "P4",
+      "priority_label": "planned",
+      "sla_target_hours": 336,
+      "score": 15.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 5.0,
+          "max_points": 40,
+          "why": "unclassified base risk"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 5.0,
+          "max_points": 20,
+          "why": "unclassified base impact"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 3.0,
+          "max_points": 15,
+          "why": "low worsening risk"
+        },
+        {
+          "factor": "age",
+          "points": 2.0,
+          "max_points": 10,
+          "why": "open 3.3h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 0.0,
+          "max_points": 10,
+          "why": "no recent same-category history"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 0.0,
+          "max_points": 5,
+          "why": "none stated"
+        }
+      ],
+      "age_hours": 3.33,
+      "hazards": [],
+      "duplicate_of": null,
+      "cost_approval_required": false,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT003",
+          "title": "Description too short / vague",
+          "severity": "major",
+          "role": "Intake",
+          "evidence": "description 'it is broken again' does not say what is wrong or where",
+          "next_step": "Ask tenant what is broken, where, and since when."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "fail",
+          "note": "description 'it is broken again' does not say what is wrong or where"
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no leak/damage reported"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no estimate provided"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "skipped",
+          "note": "description too vague to classify (MT003)"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": "open 3.3h within P4 target 336h"
+        }
+      ],
+      "tenant_message_draft": "Thanks for reporting this for 3D. Before we can schedule a visit we need a little more information (see the questions from our team). Once we have it, we will confirm the appointment.",
+      "work_order_draft": {
+        "ticket_id": "T-005",
+        "unit": "3D",
+        "trade": null,
+        "category": "unclassified",
+        "priority_band": "P4",
+        "sla_target_hours": 336,
+        "scope": "it is broken again",
+        "access_notes": [
+          "permission to enter: yes",
+          "availability: evenings",
+          "pets secured: yes"
+        ],
+        "photo_count": 0,
+        "estimated_cost_usd": null,
+        "cost_approval_required": false,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "Human asks tenant for the missing info; no dispatch yet."
+    },
+    {
+      "ticket_id": "T-012",
+      "unit": "11E",
+      "trade": null,
+      "category": "out-of-scope",
+      "decision": "ROUTE_TO_PROPERTY_MANAGER",
+      "priority_band": "P4",
+      "priority_label": "planned",
+      "sla_target_hours": 336,
+      "score": 2.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 0.0,
+          "max_points": 40,
+          "why": "out of scope"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 0.0,
+          "max_points": 20,
+          "why": "out of scope"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 0.0,
+          "max_points": 15,
+          "why": "out of scope"
+        },
+        {
+          "factor": "age",
+          "points": 2.0,
+          "max_points": 10,
+          "why": "open 3.8h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 0.0,
+          "max_points": 10,
+          "why": "no recent same-category history"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 0.0,
+          "max_points": 5,
+          "why": "none stated"
+        }
+      ],
+      "age_hours": 3.83,
+      "hazards": [],
+      "duplicate_of": null,
+      "cost_approval_required": false,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT013",
+          "title": "Out of scope (not maintenance)",
+          "severity": "major",
+          "role": "Intake",
+          "evidence": "non-maintenance topic(s): rent, lease, noise, neighbor, renewal",
+          "next_step": "Route to property manager; no work order."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "out of scope \u2014 no in-unit work"
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no leak/damage reported"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no estimate provided"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "fail",
+          "note": "non-maintenance topic(s): rent, lease, noise, neighbor, renewal"
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "skipped",
+          "note": "out of scope \u2014 no trade needed"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": "open 3.8h within P4 target 336h"
+        }
+      ],
+      "tenant_message_draft": "Thanks for your message about 11E. This looks like a property-management matter rather than a maintenance repair, so we have routed it to the property manager, who will follow up.",
+      "work_order_draft": {
+        "ticket_id": "T-012",
+        "unit": "11E",
+        "trade": null,
+        "category": "out-of-scope",
+        "priority_band": "P4",
+        "sla_target_hours": 336,
+        "scope": "Question about the rent increase, lease renewal terms, and neighbor noise at night",
+        "access_notes": [
+          "permission to enter: yes",
+          "availability: evenings",
+          "pets secured: yes"
+        ],
+        "photo_count": 0,
+        "estimated_cost_usd": null,
+        "cost_approval_required": false,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "Property manager handles; no maintenance work order."
+    },
+    {
+      "ticket_id": "T-007",
+      "unit": "6B",
+      "trade": "appliance",
+      "category": "dishwasher-drain",
+      "decision": "VENDOR_CALLBACK",
+      "priority_band": "P3",
+      "priority_label": "routine",
+      "sla_target_hours": 168,
+      "score": 30.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 6.0,
+          "max_points": 40,
+          "why": "appliance base risk"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 10.0,
+          "max_points": 20,
+          "why": "appliance base impact"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 5.0,
+          "max_points": 15,
+          "why": "appliance deterioration"
+        },
+        {
+          "factor": "age",
+          "points": 2.0,
+          "max_points": 10,
+          "why": "open 1.2h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 7.0,
+          "max_points": 10,
+          "why": "recent repair / warranty (MT007)"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 0.0,
+          "max_points": 5,
+          "why": "none stated"
+        }
+      ],
+      "age_hours": 1.17,
+      "hazards": [],
+      "duplicate_of": null,
+      "cost_approval_required": false,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT007",
+          "title": "Recent repair / warranty callback",
+          "severity": "major",
+          "role": "HistoryChecker",
+          "evidence": "same unit/trade repaired recently (completed 2026-11-26, warranty until 2027-02-26) by Example Appliance Co (fictional)",
+          "next_step": "Route as vendor callback under warranty; human confirms warranty terms before any new spend."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "fail",
+          "note": "same unit/trade repaired recently (completed 2026-11-26, warranty until 2027-02-26) by Example Appliance Co (fictional)"
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no leak/damage reported"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no estimate provided"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": "appliance via dishwasher"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": "open 1.2h within P3 target 168h"
+        }
+      ],
+      "tenant_message_draft": "Thanks for reporting this for 6B. We have logged it as P3 (routine) priority with a target response window of 168 hours. That is a target, not a confirmed appointment \u2014 we will confirm the actual visit time once a technician is scheduled, and any cost will be confirmed with you before work begins.",
+      "work_order_draft": {
+        "ticket_id": "T-007",
+        "unit": "6B",
+        "trade": "appliance",
+        "category": "dishwasher-drain",
+        "priority_band": "P3",
+        "sla_target_hours": 168,
+        "scope": "Dishwasher not draining again, standing water in the bottom",
+        "access_notes": [
+          "permission to enter: yes",
+          "availability: weekdays 9-5",
+          "pets secured: yes"
+        ],
+        "photo_count": 1,
+        "estimated_cost_usd": null,
+        "cost_approval_required": false,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "Human confirms warranty and books vendor callback."
+    },
+    {
+      "ticket_id": "T-010",
+      "unit": "9C",
+      "trade": "plumbing",
+      "category": "bathroom-clog",
+      "decision": "ROOT_CAUSE_REVIEW",
+      "priority_band": "P3",
+      "priority_label": "routine",
+      "sla_target_hours": 168,
+      "score": 40.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 10.0,
+          "max_points": 40,
+          "why": "plumbing base risk"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 12.0,
+          "max_points": 20,
+          "why": "plumbing base impact"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 6.0,
+          "max_points": 15,
+          "why": "can worsen if left"
+        },
+        {
+          "factor": "age",
+          "points": 2.0,
+          "max_points": 10,
+          "why": "open 0.9h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 10.0,
+          "max_points": 10,
+          "why": "2 prior same-category repairs in window (MT011)"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 0.0,
+          "max_points": 5,
+          "why": "none stated"
+        }
+      ],
+      "age_hours": 0.92,
+      "hazards": [],
+      "duplicate_of": null,
+      "cost_approval_required": false,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT011",
+          "title": "Repeat issue \u2014 root-cause review",
+          "severity": "major",
+          "role": "HistoryChecker",
+          "evidence": "2 prior 'bathroom-clog' repairs at unit 9C within 180 days (occurrence 3)",
+          "next_step": "Root-cause review before another like-for-like repair; human decides scope."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no leak/damage reported"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no estimate provided"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "fail",
+          "note": "2 prior 'bathroom-clog' repairs at unit 9C within 180 days (occurrence 3)"
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": "plumbing via drain, clogged, bathtub"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": "open 0.9h within P3 target 168h"
+        }
+      ],
+      "tenant_message_draft": "Thanks for reporting this for 9C. We have logged it as P3 (routine) priority with a target response window of 168 hours. That is a target, not a confirmed appointment \u2014 we will confirm the actual visit time once a technician is scheduled, and any cost will be confirmed with you before work begins.",
+      "work_order_draft": {
+        "ticket_id": "T-010",
+        "unit": "9C",
+        "trade": "plumbing",
+        "category": "bathroom-clog",
+        "priority_band": "P3",
+        "sla_target_hours": 168,
+        "scope": "Bathtub drain clogged again, water backing up slowly",
+        "access_notes": [
+          "permission to enter: yes",
+          "availability: weekdays 9-5",
+          "pets secured: yes"
+        ],
+        "photo_count": 1,
+        "estimated_cost_usd": null,
+        "cost_approval_required": false,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "Human reviews root cause before approving repair scope."
+    },
+    {
+      "ticket_id": "T-002",
+      "unit": "2A",
+      "trade": "hvac",
+      "category": "no-heat",
+      "decision": "DISPATCH_RECOMMENDED",
+      "priority_band": "P1",
+      "priority_label": "urgent",
+      "sla_target_hours": 24,
+      "score": 57.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 34.0,
+          "max_points": 40,
+          "why": "habitability-urgent (MT005)"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 18.0,
+          "max_points": 20,
+          "why": "essential service / security lost"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 3.0,
+          "max_points": 15,
+          "why": "low worsening risk"
+        },
+        {
+          "factor": "age",
+          "points": 2.0,
+          "max_points": 10,
+          "why": "open 6.0h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 0.0,
+          "max_points": 10,
+          "why": "no recent same-category history"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 0.0,
+          "max_points": 5,
+          "why": "none stated"
+        }
+      ],
+      "age_hours": 6.0,
+      "hazards": [],
+      "duplicate_of": null,
+      "cost_approval_required": false,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT005",
+          "title": "Habitability-urgent condition",
+          "severity": "major",
+          "role": "SafetyScreener",
+          "evidence": "habitability condition(s): no heat",
+          "next_step": "Urgent (P1) handling; human approves dispatch."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "fail",
+          "note": "habitability condition(s): no heat"
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no leak/damage reported"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no estimate provided"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": "hvac via furnace, no heat"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": "open 6.0h within P1 target 24h"
+        }
+      ],
+      "tenant_message_draft": "Thanks for reporting this for 2A. We have logged it as P1 (urgent) priority with a target response window of 24 hours. That is a target, not a confirmed appointment \u2014 we will confirm the actual visit time once a technician is scheduled, and any cost will be confirmed with you before work begins.",
+      "work_order_draft": {
+        "ticket_id": "T-002",
+        "unit": "2A",
+        "trade": "hvac",
+        "category": "no-heat",
+        "priority_band": "P1",
+        "sla_target_hours": 24,
+        "scope": "No heat since last night, furnace blowing cold air, unit getting colder",
+        "access_notes": [
+          "permission to enter: yes",
+          "availability: weekdays 9-5",
+          "pets secured: yes"
+        ],
+        "photo_count": 0,
+        "estimated_cost_usd": null,
+        "cost_approval_required": false,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "Human approves and dispatches; recommendation only."
+    },
+    {
+      "ticket_id": "T-011",
+      "unit": "10D",
+      "trade": "appliance",
+      "category": "refrigerator-cooling",
+      "decision": "SCHEDULE_RECOMMENDED",
+      "priority_band": "P2",
+      "priority_label": "high",
+      "sla_target_hours": 72,
+      "score": 35.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 6.0,
+          "max_points": 40,
+          "why": "appliance base risk"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 14.0,
+          "max_points": 20,
+          "why": "essential appliance affected"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 8.0,
+          "max_points": 15,
+          "why": "food/water damage risk"
+        },
+        {
+          "factor": "age",
+          "points": 2.0,
+          "max_points": 10,
+          "why": "open 1.9h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 0.0,
+          "max_points": 10,
+          "why": "no recent same-category history"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 5.0,
+          "max_points": 5,
+          "why": "tenant stated essential-service dependency (MT012)"
+        }
+      ],
+      "age_hours": 1.92,
+      "hazards": [],
+      "duplicate_of": null,
+      "cost_approval_required": false,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT012",
+          "title": "Tenant-stated essential-service dependency",
+          "severity": "major",
+          "role": "PriorityScorer",
+          "evidence": "tenant stated an essential-service dependency (taken as stated; no diagnosis recorded)",
+          "next_step": "Escalate one priority band; human confirms handling. Do not record medical details."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no leak/damage reported"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no estimate provided"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "fail",
+          "note": "tenant stated an essential-service dependency (taken as stated; no diagnosis recorded)"
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": "appliance via refrigerator"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": "open 1.9h within P2 target 72h"
+        }
+      ],
+      "tenant_message_draft": "Thanks for reporting this for 10D. We have logged it as P2 (high) priority with a target response window of 72 hours. That is a target, not a confirmed appointment \u2014 we will confirm the actual visit time once a technician is scheduled, and any cost will be confirmed with you before work begins.",
+      "work_order_draft": {
+        "ticket_id": "T-011",
+        "unit": "10D",
+        "trade": "appliance",
+        "category": "refrigerator-cooling",
+        "priority_band": "P2",
+        "sla_target_hours": 72,
+        "scope": "Refrigerator not cooling and food is spoiling",
+        "access_notes": [
+          "permission to enter: yes",
+          "availability: any time today",
+          "pets secured: yes"
+        ],
+        "photo_count": 1,
+        "estimated_cost_usd": null,
+        "cost_approval_required": false,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "Human approves and schedules; recommendation only."
+    },
+    {
+      "ticket_id": "T-009",
+      "unit": "6C",
+      "trade": "appliance",
+      "category": "water-heater-replacement",
+      "decision": "SCHEDULE_RECOMMENDED",
+      "priority_band": "P3",
+      "priority_label": "routine",
+      "sla_target_hours": 168,
+      "score": 30.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 6.0,
+          "max_points": 40,
+          "why": "appliance base risk"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 14.0,
+          "max_points": 20,
+          "why": "essential appliance affected"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 8.0,
+          "max_points": 15,
+          "why": "food/water damage risk"
+        },
+        {
+          "factor": "age",
+          "points": 2.0,
+          "max_points": 10,
+          "why": "open 2.4h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 0.0,
+          "max_points": 10,
+          "why": "no recent same-category history"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 0.0,
+          "max_points": 5,
+          "why": "none stated"
+        }
+      ],
+      "age_hours": 2.42,
+      "hazards": [],
+      "duplicate_of": null,
+      "cost_approval_required": true,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT010",
+          "title": "Estimate above approval threshold",
+          "severity": "warning",
+          "role": "Coordinator",
+          "evidence": "estimate $1,600 exceeds approval threshold $500",
+          "next_step": "Manager approval required before authorising spend; agent authorises nothing."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": "1 photo(s) attached"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "fail",
+          "note": "estimate $1,600 exceeds approval threshold $500"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": "appliance via water heater"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": "open 2.4h within P3 target 168h"
+        }
+      ],
+      "tenant_message_draft": "Thanks for reporting this for 6C. We have logged it as P3 (routine) priority with a target response window of 168 hours. That is a target, not a confirmed appointment \u2014 we will confirm the actual visit time once a technician is scheduled, and any cost will be confirmed with you before work begins.",
+      "work_order_draft": {
+        "ticket_id": "T-009",
+        "unit": "6C",
+        "trade": "appliance",
+        "category": "water-heater-replacement",
+        "priority_band": "P3",
+        "sla_target_hours": 168,
+        "scope": "Water heater rumbling with rusty hot water, replacement estimate attached",
+        "access_notes": [
+          "permission to enter: yes",
+          "availability: any morning",
+          "pets secured: yes"
+        ],
+        "photo_count": 1,
+        "estimated_cost_usd": 1600.0,
+        "cost_approval_required": true,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "Human approves and schedules; recommendation only."
+    },
+    {
+      "ticket_id": "T-013",
+      "unit": "12F",
+      "trade": null,
+      "category": "unclassified",
+      "decision": "SCHEDULE_RECOMMENDED",
+      "priority_band": "P4",
+      "priority_label": "planned",
+      "sla_target_hours": 336,
+      "score": 23.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 5.0,
+          "max_points": 40,
+          "why": "unclassified base risk"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 5.0,
+          "max_points": 20,
+          "why": "unclassified base impact"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 3.0,
+          "max_points": 15,
+          "why": "low worsening risk"
+        },
+        {
+          "factor": "age",
+          "points": 10.0,
+          "max_points": 10,
+          "why": "open 432.0h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 0.0,
+          "max_points": 10,
+          "why": "no recent same-category history"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 0.0,
+          "max_points": 5,
+          "why": "none stated"
+        }
+      ],
+      "age_hours": 432.0,
+      "hazards": [],
+      "duplicate_of": null,
+      "cost_approval_required": false,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT014",
+          "title": "Trade could not be classified",
+          "severity": "warning",
+          "role": "TradeClassifier",
+          "evidence": "no trade keywords matched",
+          "next_step": "Human triages trade from description/photos."
+        },
+        {
+          "rule_id": "MT015",
+          "title": "SLA age risk for priority band",
+          "severity": "warning",
+          "role": "PriorityScorer",
+          "evidence": "open 432.0h exceeds P4 SLA target 336h",
+          "next_step": "Expedite or update tenant today; SLA already at risk."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no leak/damage reported"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no estimate provided"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "fail",
+          "note": "no trade keywords matched"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "fail",
+          "note": "open 432.0h exceeds P4 SLA target 336h"
+        }
+      ],
+      "tenant_message_draft": "Thanks for reporting this for 12F. We have logged it as P4 (planned) priority with a target response window of 336 hours. That is a target, not a confirmed appointment \u2014 we will confirm the actual visit time once a technician is scheduled, and any cost will be confirmed with you before work begins.",
+      "work_order_draft": {
+        "ticket_id": "T-013",
+        "unit": "12F",
+        "trade": null,
+        "category": "unclassified",
+        "priority_band": "P4",
+        "sla_target_hours": 336,
+        "scope": "The thing near the window makes a weird sound sometimes and looks off",
+        "access_notes": [
+          "permission to enter: yes",
+          "availability: weekends",
+          "pets secured: yes"
+        ],
+        "photo_count": 1,
+        "estimated_cost_usd": null,
+        "cost_approval_required": false,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "Human approves and schedules; recommendation only."
+    },
+    {
+      "ticket_id": "T-006",
+      "unit": "5A",
+      "trade": "general/handyman",
+      "category": "light-bulb",
+      "decision": "SCHEDULE_RECOMMENDED",
+      "priority_band": "P4",
+      "priority_label": "planned",
+      "sla_target_hours": 336,
+      "score": 11.0,
+      "score_breakdown": [
+        {
+          "factor": "safety_habitability",
+          "points": 4.0,
+          "max_points": 40,
+          "why": "general/handyman base risk"
+        },
+        {
+          "factor": "tenant_impact",
+          "points": 4.0,
+          "max_points": 20,
+          "why": "general/handyman base impact"
+        },
+        {
+          "factor": "damage_risk",
+          "points": 1.0,
+          "max_points": 15,
+          "why": "cosmetic / consumable"
+        },
+        {
+          "factor": "age",
+          "points": 2.0,
+          "max_points": 10,
+          "why": "open 4.7h at reference time"
+        },
+        {
+          "factor": "repeat_history",
+          "points": 0.0,
+          "max_points": 10,
+          "why": "no recent same-category history"
+        },
+        {
+          "factor": "essential_dependency",
+          "points": 0.0,
+          "max_points": 5,
+          "why": "none stated"
+        }
+      ],
+      "age_hours": 4.67,
+      "hazards": [],
+      "duplicate_of": null,
+      "cost_approval_required": false,
+      "human_approval_required": true,
+      "findings": [
+        {
+          "rule_id": "MT006",
+          "title": "Possibly tenant-responsibility item (human decides; never auto-charged)",
+          "severity": "warning",
+          "role": "TradeClassifier",
+          "evidence": "possibly tenant-responsibility: light bulb, bulb burned out",
+          "next_step": "Flag for human/lease review. Never auto-charge; no charge is created by this agent."
+        }
+      ],
+      "audit_trail": [
+        {
+          "rule_id": "MT001",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT002",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT003",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT004",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT005",
+          "role": "SafetyScreener",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT006",
+          "role": "TradeClassifier",
+          "status": "fail",
+          "note": "possibly tenant-responsibility: light bulb, bulb burned out"
+        },
+        {
+          "rule_id": "MT007",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT008",
+          "role": "Coordinator",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT009",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no leak/damage reported"
+        },
+        {
+          "rule_id": "MT010",
+          "role": "Coordinator",
+          "status": "skipped",
+          "note": "no estimate provided"
+        },
+        {
+          "rule_id": "MT011",
+          "role": "HistoryChecker",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT012",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT013",
+          "role": "Intake",
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rule_id": "MT014",
+          "role": "TradeClassifier",
+          "status": "pass",
+          "note": "general/handyman via light bulb, bulb"
+        },
+        {
+          "rule_id": "MT015",
+          "role": "PriorityScorer",
+          "status": "pass",
+          "note": "open 4.7h within P4 target 336h"
+        }
+      ],
+      "tenant_message_draft": "Thanks for reporting this for 5A. We have logged it as P4 (planned) priority with a target response window of 336 hours. That is a target, not a confirmed appointment \u2014 we will confirm the actual visit time once a technician is scheduled, and any cost will be confirmed with you before work begins.",
+      "work_order_draft": {
+        "ticket_id": "T-006",
+        "unit": "5A",
+        "trade": "general/handyman",
+        "category": "light-bulb",
+        "priority_band": "P4",
+        "sla_target_hours": 336,
+        "scope": "Living room light bulb burned out, need a replacement bulb",
+        "access_notes": [
+          "permission to enter: yes",
+          "availability: weekends",
+          "pets secured: yes"
+        ],
+        "photo_count": 0,
+        "estimated_cost_usd": null,
+        "cost_approval_required": false,
+        "human_approval_required": true,
+        "status": "DRAFT \u2014 not dispatched; a human must approve dispatch and any spend"
+      },
+      "next_step": "Human approves and schedules; recommendation only."
+    }
+  ],
+  "note": "Recommendations and drafts only \u2014 no vendor was dispatched, no tenant was messaged, and no spend was authorised by this agent."
+}

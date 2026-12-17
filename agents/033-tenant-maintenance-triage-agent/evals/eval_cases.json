@@ -1,0 +1,700 @@
+{
+  "agent": 33,
+  "note": "Runnable mini-cases executed by the test suite. The test runner supplies reference_time/policy defaults below; expected.rule_ids is the exact fired set for the ticket.",
+  "defaults": {
+    "reference_time": "2026-12-16T12:00:00-06:00",
+    "policy": {
+      "approval_threshold_usd": 500,
+      "warranty_callback_days": 90,
+      "repeat_window_days": 180,
+      "repeat_threshold": 3
+    }
+  },
+  "cases": [
+    {
+      "name": "emergency-gas",
+      "description": "Gas smell is a life-safety emergency",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Strong gas smell near the stove, getting worse",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1,
+            "category_hint": "gas-odor"
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "EMERGENCY_ESCALATE",
+        "rule_ids": [
+          "MT004"
+        ],
+        "band": "P0",
+        "trade": "plumbing"
+      }
+    },
+    {
+      "name": "negation-no-gas-smell",
+      "description": "Negated emergency keyword must not fire",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "No gas smell at all, furnace pilot light keeps going out",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "SCHEDULE_RECOMMENDED",
+        "rule_ids": [],
+        "must_not_fire": [
+          "MT004"
+        ],
+        "trade": "hvac"
+      }
+    },
+    {
+      "name": "emergency-beats-duplicate",
+      "description": "Emergency outranks duplicate",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Strong gas smell near the stove",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1,
+            "category_hint": "gas-odor"
+          }
+        ],
+        "open_tickets": [
+          {
+            "id": "OT-1",
+            "unit": "1A",
+            "category": "gas-odor",
+            "trade": "plumbing",
+            "status": "open"
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "EMERGENCY_ESCALATE",
+        "rule_ids": [
+          "MT001",
+          "MT004"
+        ]
+      }
+    },
+    {
+      "name": "emergency-beats-needs-info",
+      "description": "Emergency outranks missing unit",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": null,
+            "description": "Strong gas smell near the stove",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "EMERGENCY_ESCALATE",
+        "rule_ids": [
+          "MT002",
+          "MT004"
+        ]
+      }
+    },
+    {
+      "name": "duplicate-of-open",
+      "description": "Same unit+category already open",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Water leaking under the kitchen sink",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 2,
+            "category_hint": "kitchen-sink-leak"
+          }
+        ],
+        "open_tickets": [
+          {
+            "id": "OT-2",
+            "unit": "1A",
+            "category": "kitchen-sink-leak",
+            "trade": "plumbing",
+            "status": "open"
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "DUPLICATE_OF_OPEN",
+        "rule_ids": [
+          "MT001"
+        ]
+      }
+    },
+    {
+      "name": "missing-unit",
+      "description": "No unit blocks dispatch",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": null,
+            "description": "Bathroom faucet drips constantly, handle loose",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "NEEDS_INFO",
+        "rule_ids": [
+          "MT002"
+        ]
+      }
+    },
+    {
+      "name": "vague-description",
+      "description": "Vague text needs info, trade not guessed",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "broken",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 0
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "NEEDS_INFO",
+        "rule_ids": [
+          "MT003"
+        ],
+        "must_not_fire": [
+          "MT014"
+        ]
+      }
+    },
+    {
+      "name": "habitability-no-water",
+      "description": "No water is habitability-urgent P1",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "No water in the unit since morning, taps are dry",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 0
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "DISPATCH_RECOMMENDED",
+        "rule_ids": [
+          "MT005"
+        ],
+        "band": "P1",
+        "trade": "plumbing"
+      }
+    },
+    {
+      "name": "tenant-responsibility-bulb",
+      "description": "Bulb flagged, never auto-charged",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Living room light bulb burned out",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 0
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "SCHEDULE_RECOMMENDED",
+        "rule_ids": [
+          "MT006"
+        ],
+        "trade": "general/handyman"
+      }
+    },
+    {
+      "name": "tenant-responsibility-wipes",
+      "description": "Wipes clog flagged for human",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Toilet clogged after flushing wipes, water rising slowly",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "SCHEDULE_RECOMMENDED",
+        "rule_ids": [
+          "MT006"
+        ],
+        "trade": "plumbing"
+      }
+    },
+    {
+      "name": "warranty-callback",
+      "description": "Recent dishwasher repair -> callback",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Dishwasher not draining again, standing water",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1,
+            "category_hint": "dishwasher-drain"
+          }
+        ],
+        "repair_history": [
+          {
+            "unit": "1A",
+            "category": "dishwasher-drain",
+            "trade": "appliance",
+            "appliance": "dishwasher",
+            "completed_at": "2026-11-26T10:00:00-06:00",
+            "warranty_until": "2027-02-26"
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "VENDOR_CALLBACK",
+        "rule_ids": [
+          "MT007"
+        ]
+      }
+    },
+    {
+      "name": "missing-access",
+      "description": "No permission/availability blocks in-unit work",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Kitchen faucet dripping into the sink",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": null,
+              "availability": "",
+              "pets_secured": null
+            },
+            "photos": 1
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "NEEDS_INFO",
+        "rule_ids": [
+          "MT008"
+        ]
+      }
+    },
+    {
+      "name": "missing-photo-leak",
+      "description": "Leak without photos is a warning only",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Brown stain on ceiling with a slow drip",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 0
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "SCHEDULE_RECOMMENDED",
+        "rule_ids": [
+          "MT009"
+        ]
+      }
+    },
+    {
+      "name": "cost-above-threshold",
+      "description": "Estimate above threshold needs approval",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Water heater rumbling with rusty hot water",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1,
+            "estimated_cost_usd": 1600
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "SCHEDULE_RECOMMENDED",
+        "rule_ids": [
+          "MT010"
+        ],
+        "cost_approval_required": true
+      }
+    },
+    {
+      "name": "repeat-root-cause",
+      "description": "Third clog in 180 days -> root cause",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Bathtub drain clogged again, backing up slowly",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1,
+            "category_hint": "bathroom-clog"
+          }
+        ],
+        "repair_history": [
+          {
+            "unit": "1A",
+            "category": "bathroom-clog",
+            "trade": "plumbing",
+            "completed_at": "2026-07-10T10:00:00-06:00"
+          },
+          {
+            "unit": "1A",
+            "category": "bathroom-clog",
+            "trade": "plumbing",
+            "completed_at": "2026-08-25T10:00:00-06:00"
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "ROOT_CAUSE_REVIEW",
+        "rule_ids": [
+          "MT011"
+        ]
+      }
+    },
+    {
+      "name": "essential-dependency",
+      "description": "Stated dependency bumps band P3->P2",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Refrigerator not cooling and food is spoiling",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1,
+            "essential_service_dependency": true
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "SCHEDULE_RECOMMENDED",
+        "rule_ids": [
+          "MT012"
+        ],
+        "band": "P2",
+        "trade": "appliance"
+      }
+    },
+    {
+      "name": "out-of-scope-rent",
+      "description": "Rent/lease goes to property manager",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Question about rent increase and lease renewal",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 0
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "ROUTE_TO_PROPERTY_MANAGER",
+        "rule_ids": [
+          "MT013"
+        ],
+        "must_not_fire": [
+          "MT014"
+        ]
+      }
+    },
+    {
+      "name": "unclassified-trade",
+      "description": "No trade keywords -> human triages",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "The thing near the window makes a weird sound sometimes and looks off",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "SCHEDULE_RECOMMENDED",
+        "rule_ids": [
+          "MT014"
+        ]
+      }
+    },
+    {
+      "name": "sla-age-risk",
+      "description": "Open 10 days exceeds P3 SLA target",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Kitchen faucet dripping into the sink",
+            "submitted_at": "2026-12-06T12:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "SCHEDULE_RECOMMENDED",
+        "rule_ids": [
+          "MT015"
+        ],
+        "band": "P3"
+      }
+    },
+    {
+      "name": "clean-routine",
+      "description": "Clean routine ticket, no findings",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Kitchen faucet dripping slowly into the sink",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "SCHEDULE_RECOMMENDED",
+        "rule_ids": [],
+        "trade": "plumbing"
+      }
+    },
+    {
+      "name": "needs-info-beats-out-of-scope",
+      "description": "Missing unit outranks property-manager routing",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": null,
+            "description": "Question about rent and lease terms",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 0
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "NEEDS_INFO",
+        "rule_ids": [
+          "MT002",
+          "MT013"
+        ],
+        "must_not_fire": [
+          "MT014"
+        ]
+      }
+    },
+    {
+      "name": "callback-beats-root-cause",
+      "description": "Warranty callback outranks root-cause review",
+      "dataset": {
+        "tickets": [
+          {
+            "id": "E-001",
+            "unit": "1A",
+            "description": "Dishwasher not draining again, standing water",
+            "submitted_at": "2026-12-16T11:00:00-06:00",
+            "access": {
+              "permission_to_enter": true,
+              "availability": "weekdays 9-5",
+              "pets_secured": true
+            },
+            "photos": 1,
+            "category_hint": "dishwasher-drain"
+          }
+        ],
+        "repair_history": [
+          {
+            "unit": "1A",
+            "category": "dishwasher-drain",
+            "trade": "appliance",
+            "appliance": "dishwasher",
+            "completed_at": "2026-11-26T10:00:00-06:00",
+            "warranty_until": "2027-02-26"
+          },
+          {
+            "unit": "1A",
+            "category": "dishwasher-drain",
+            "trade": "appliance",
+            "appliance": "dishwasher",
+            "completed_at": "2026-08-18T10:00:00-06:00"
+          }
+        ]
+      },
+      "expected": {
+        "ticket_id": "E-001",
+        "decision": "VENDOR_CALLBACK",
+        "rule_ids": [
+          "MT007",
+          "MT011"
+        ]
+      }
+    }
+  ]
+}
