@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meeting-to-action-items-agent"
+version = "0.1.0"
+description = "Agent #77: meeting-to-action-items — Pydantic AI typed proposals, deterministic MA001-MA015 validation, optional local Ollama phi4-mini"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+pydantic-ai = ["pydantic-ai-slim[openai]>=0.2"]
+
+[project.scripts]
+meeting-actions = "meeting_actions.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

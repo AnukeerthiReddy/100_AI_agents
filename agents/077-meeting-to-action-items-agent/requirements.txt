@@ -1,0 +1,3 @@
+# Core agent + tests: NO dependencies (Python 3.10+ stdlib only).
+# Optional: real Pydantic AI extraction (--pydantic-ai flag), local Ollama model
+# pydantic-ai-slim[openai]>=0.2

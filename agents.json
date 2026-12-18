@@ -293,7 +293,7 @@
     "industry": "Real Estate & Construction",
     "framework": "AG2 (AutoGen)",
     "open_source_model": "mistral:7b (Ollama)",
-    "status": "built-locally",
+    "status": "shipped",
     "folder": "agents/033-tenant-maintenance-triage-agent"
   },
   {
@@ -689,7 +689,7 @@
     "industry": "Legal, HR & Operations",
     "framework": "Pydantic AI",
     "open_source_model": "phi4-mini (Ollama)",
-    "status": "planned",
+    "status": "built-locally",
     "folder": "agents/077-meeting-to-action-items-agent"
   },
   {

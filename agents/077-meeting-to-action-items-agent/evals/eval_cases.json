@@ -1,0 +1,806 @@
+[
+  {
+    "name": "ready-self-commit",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Priya Nair",
+          "text": "I will send the rollout plan by Friday."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "READY_TO_TRACK",
+      "rule_ids": [],
+      "absent_rule_ids": [],
+      "owner": "Priya Nair",
+      "due_date": "2026-12-18"
+    }
+  },
+  {
+    "name": "request-needs-confirmation",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Maya Chen",
+          "text": "Sam, can you review the vendor contract by Monday?"
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "NEEDS_CONFIRMATION",
+      "rule_ids": [],
+      "absent_rule_ids": [],
+      "owner": "Sam Ortiz",
+      "due_date": "2026-12-21"
+    }
+  },
+  {
+    "name": "todo-no-owner-no-date",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Maya Chen",
+          "text": "TODO: fix the login redirect bug."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "NEEDS_OWNER",
+      "rule_ids": [
+        "MA001",
+        "MA002"
+      ],
+      "absent_rule_ids": [],
+      "owner": null,
+      "due_date": null
+    }
+  },
+  {
+    "name": "owner-no-date",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Sam Ortiz",
+          "text": "I will draft the support macro library."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "NEEDS_DUE_DATE",
+      "rule_ids": [
+        "MA002"
+      ],
+      "absent_rule_ids": [],
+      "owner": "Sam Ortiz",
+      "due_date": null
+    }
+  },
+  {
+    "name": "vague-soon-never-guessed",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Sam Ortiz",
+          "text": "I will draft the support macro library soon."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "NEEDS_DUE_DATE",
+      "rule_ids": [
+        "MA003"
+      ],
+      "absent_rule_ids": [
+        "MA002"
+      ],
+      "due_date": null
+    }
+  },
+  {
+    "name": "collective-we-owner",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Maya Chen",
+          "text": "We need to book the customer interviews by Wednesday."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "NEEDS_OWNER",
+      "rule_ids": [
+        "MA011"
+      ],
+      "absent_rule_ids": [],
+      "owner": null,
+      "due_date": "2026-12-23"
+    }
+  },
+  {
+    "name": "unknown-owner",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Priya Nair",
+          "text": "Alex will draft the security questionnaire by Friday."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "NEEDS_OWNER",
+      "rule_ids": [
+        "MA004"
+      ],
+      "absent_rule_ids": [],
+      "owner": null
+    }
+  },
+  {
+    "name": "ambiguous-first-name",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Sam Ortiz"
+        },
+        {
+          "name": "Sam Reed"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Maya Chen",
+          "text": "Sam will send the weekly report by Friday."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "NEEDS_OWNER",
+      "rule_ids": [
+        "MA004"
+      ],
+      "absent_rule_ids": [],
+      "owner": null
+    }
+  },
+  {
+    "name": "duplicate-of-open",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [
+        {
+          "id": "OPEN-7",
+          "text": "Send the rollout plan to stakeholders",
+          "owner": "Priya Nair",
+          "due_date": "2026-12-18"
+        }
+      ],
+      "transcript": [
+        {
+          "speaker": "Priya Nair",
+          "text": "I will send the rollout plan by Friday."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "DUPLICATE_OF_OPEN",
+      "rule_ids": [
+        "MA005"
+      ],
+      "absent_rule_ids": []
+    }
+  },
+  {
+    "name": "blocked-by-dependency",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Sam Ortiz",
+          "text": "I will update the pricing page by Dec 22."
+        },
+        {
+          "speaker": "Maya Chen",
+          "text": "We are blocked by the vendor security review for the pricing page update."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "BLOCKED",
+      "rule_ids": [
+        "MA012"
+      ],
+      "absent_rule_ids": []
+    }
+  },
+  {
+    "name": "hedged-and-vague",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Sam Ortiz",
+          "text": "I will maybe look into it soon."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "NEEDS_DUE_DATE",
+      "rule_ids": [
+        "MA003",
+        "MA007",
+        "MA015"
+      ],
+      "absent_rule_ids": [],
+      "due_date": null
+    }
+  },
+  {
+    "name": "decision-with-owner",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Maya Chen",
+          "text": "We decided to go with the phased rollout, and Priya will communicate the plan."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "decision",
+      "index": 0,
+      "status": "READY_TO_TRACK",
+      "rule_ids": [],
+      "absent_rule_ids": [],
+      "owner": "Priya Nair"
+    }
+  },
+  {
+    "name": "decision-reversal",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Maya Chen",
+          "text": "We decided to go with the phased rollout, and Priya will communicate the plan."
+        },
+        {
+          "speaker": "Maya Chen",
+          "text": "Actually, let's not do the phased rollout until legal signs off."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "decision",
+      "index": 1,
+      "status": "NEEDS_CONFIRMATION",
+      "rule_ids": [
+        "MA006",
+        "MA009"
+      ],
+      "absent_rule_ids": []
+    }
+  },
+  {
+    "name": "open-question-no-owner",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Maya Chen",
+          "text": "Open question: should we charge for the beta?"
+        }
+      ]
+    },
+    "expect": {
+      "kind": "question",
+      "index": 0,
+      "status": "NEEDS_OWNER",
+      "rule_ids": [
+        "MA010"
+      ],
+      "absent_rule_ids": [],
+      "owner": null
+    }
+  },
+  {
+    "name": "open-question-owned",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Maya Chen",
+          "text": "Open question on launch regions, and Priya will check the legal constraints."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "question",
+      "index": 0,
+      "status": "NEEDS_CONFIRMATION",
+      "rule_ids": [],
+      "absent_rule_ids": [
+        "MA010"
+      ],
+      "owner": "Priya Nair"
+    }
+  },
+  {
+    "name": "past-due-date",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Sam Ortiz",
+          "text": "I will archive the old dashboard by Dec 10."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "NEEDS_DUE_DATE",
+      "rule_ids": [
+        "MA013"
+      ],
+      "absent_rule_ids": [],
+      "due_date": "2026-12-10"
+    }
+  },
+  {
+    "name": "redacted-email-still-ready",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Maya Chen",
+          "text": "Action: Priya to email the launch report to ops@example.com by Friday."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "READY_TO_TRACK",
+      "rule_ids": [
+        "MA008"
+      ],
+      "absent_rule_ids": [],
+      "owner": "Priya Nair",
+      "due_date": "2026-12-18"
+    }
+  },
+  {
+    "name": "speaker-not-attendee",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Taylor Brooks",
+          "text": "I will send the survey results by Friday."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "NEEDS_OWNER",
+      "rule_ids": [
+        "MA014",
+        "MA004"
+      ],
+      "absent_rule_ids": [],
+      "owner": null
+    }
+  },
+  {
+    "name": "next-friday-is-next-week",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Priya Nair",
+          "text": "I will publish the changelog by next Friday."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "READY_TO_TRACK",
+      "rule_ids": [],
+      "absent_rule_ids": [],
+      "due_date": "2026-12-25"
+    }
+  },
+  {
+    "name": "in-three-days",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Priya Nair",
+          "text": "I will publish the changelog in 3 days."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "READY_TO_TRACK",
+      "rule_ids": [],
+      "absent_rule_ids": [],
+      "due_date": "2026-12-20"
+    }
+  },
+  {
+    "name": "january-rolls-to-next-year",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Priya Nair",
+          "text": "I will publish the changelog by Jan 5."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "READY_TO_TRACK",
+      "rule_ids": [],
+      "absent_rule_ids": [],
+      "due_date": "2027-01-05"
+    }
+  },
+  {
+    "name": "at-mention-owner",
+    "meeting": {
+      "id": "EVAL",
+      "title": "Eval meeting",
+      "date": "2026-12-17",
+      "attendees": [
+        {
+          "name": "Maya Chen"
+        },
+        {
+          "name": "Priya Nair"
+        },
+        {
+          "name": "Sam Ortiz"
+        }
+      ],
+      "existing_open_actions": [],
+      "transcript": [
+        {
+          "speaker": "Maya Chen",
+          "text": "@Priya draft the launch announcement by Monday."
+        }
+      ]
+    },
+    "expect": {
+      "kind": "action",
+      "index": 0,
+      "status": "READY_TO_TRACK",
+      "rule_ids": [],
+      "absent_rule_ids": [],
+      "owner": "Priya Nair",
+      "due_date": "2026-12-21"
+    }
+  }
+]

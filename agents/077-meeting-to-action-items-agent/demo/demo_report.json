@@ -1,0 +1,1408 @@
+{
+  "meetings": [
+    {
+      "meeting_id": "M-101",
+      "title": "Fictional product launch sync",
+      "date": "2026-12-17",
+      "attendees": [
+        "Maya Chen",
+        "Priya Nair",
+        "Jordan Lee",
+        "Sam Ortiz"
+      ],
+      "readiness_score": 43,
+      "readiness_band": "NEEDS_WORK",
+      "score_factors": [
+        {
+          "factor": "Actions ready to track",
+          "earned": 9.1,
+          "max": 50,
+          "why": "2/11 actions have owner + date + concrete task"
+        },
+        {
+          "factor": "Actions with a named owner",
+          "earned": 12.7,
+          "max": 20,
+          "why": "7/11 owned"
+        },
+        {
+          "factor": "Actions with a real due date",
+          "earned": 16.4,
+          "max": 20,
+          "why": "9/11 dated (vague timing never guessed)"
+        },
+        {
+          "factor": "Decisions/questions settled",
+          "earned": 5.0,
+          "max": 10,
+          "why": "2/4 un-reversed decisions or owned questions"
+        }
+      ],
+      "counts": {
+        "decision": 2,
+        "action": 11,
+        "DUPLICATE_OF_OPEN": 1,
+        "READY_TO_TRACK": 2,
+        "BLOCKED": 1,
+        "blocker": 1,
+        "NEEDS_CONFIRMATION": 1,
+        "NEEDS_DUE_DATE": 2,
+        "NEEDS_OWNER": 4,
+        "question": 2
+      },
+      "redaction_count": 1,
+      "transcript_lines": 16,
+      "items": [
+        {
+          "item_id": "M-101-01",
+          "kind": "decision",
+          "text": "We decided to go with the phased rollout, and Priya will communicate the plan to stakeholders",
+          "speaker": "Maya Chen",
+          "owner": "Priya Nair",
+          "owner_raw": "Priya",
+          "due_date": null,
+          "due_raw": null,
+          "status": "READY_TO_TRACK",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA006",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA009",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": []
+        },
+        {
+          "item_id": "M-101-02",
+          "kind": "action",
+          "text": "Send the rollout plan",
+          "speaker": "Priya Nair",
+          "owner": "Priya Nair",
+          "owner_raw": "Priya Nair",
+          "due_date": "2026-12-18",
+          "due_raw": "Friday",
+          "status": "DUPLICATE_OF_OPEN",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [
+            {
+              "rule_id": "MA005",
+              "severity": "major",
+              "title": "Duplicates an already-open action",
+              "evidence": "matches open action OPEN-7: Send the rollout plan to stakeholders",
+              "next_step": "Update the existing tracked item instead of creating a duplicate."
+            }
+          ],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": [
+            "MA005"
+          ]
+        },
+        {
+          "item_id": "M-101-03",
+          "kind": "action",
+          "text": "Publish the release notes",
+          "speaker": "Jordan Lee",
+          "owner": "Jordan Lee",
+          "owner_raw": "Jordan Lee",
+          "due_date": "2026-12-18",
+          "due_raw": "tomorrow",
+          "status": "READY_TO_TRACK",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": []
+        },
+        {
+          "item_id": "M-101-04",
+          "kind": "action",
+          "text": "Update the pricing page",
+          "speaker": "Jordan Lee",
+          "owner": "Jordan Lee",
+          "owner_raw": "Jordan Lee",
+          "due_date": "2026-12-22",
+          "due_raw": "Dec 22",
+          "status": "BLOCKED",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [
+            {
+              "rule_id": "MA012",
+              "severity": "major",
+              "title": "Action is blocked / waiting on a dependency",
+              "evidence": "related blocker: We are blocked by the vendor security review for the pricing page update",
+              "next_step": "Track the dependency; do not promise the due date until it clears."
+            }
+          ],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": [
+            "MA012"
+          ]
+        },
+        {
+          "item_id": "M-101-05",
+          "kind": "blocker",
+          "text": "We are blocked by the vendor security review for the pricing page update",
+          "speaker": "Sam Ortiz",
+          "owner": null,
+          "owner_raw": null,
+          "due_date": null,
+          "due_raw": null,
+          "status": "BLOCKED",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": []
+        },
+        {
+          "item_id": "M-101-06",
+          "kind": "action",
+          "text": "Review the vendor contract",
+          "speaker": "Maya Chen",
+          "owner": "Sam Ortiz",
+          "owner_raw": "Sam",
+          "due_date": "2026-12-21",
+          "due_raw": "Monday",
+          "status": "NEEDS_CONFIRMATION",
+          "confidence": "medium",
+          "source": "deterministic",
+          "findings": [],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": []
+        },
+        {
+          "item_id": "M-101-07",
+          "kind": "action",
+          "text": "Maybe look into it",
+          "speaker": "Sam Ortiz",
+          "owner": "Sam Ortiz",
+          "owner_raw": "Sam Ortiz",
+          "due_date": null,
+          "due_raw": "soon",
+          "status": "NEEDS_DUE_DATE",
+          "confidence": "low",
+          "source": "deterministic",
+          "findings": [
+            {
+              "rule_id": "MA003",
+              "severity": "major",
+              "title": "Due timing is vague or unparseable \u2014 no date guessed",
+              "evidence": "timing stated as 'soon'",
+              "next_step": "Agree a concrete calendar date; the agent will not guess one."
+            },
+            {
+              "rule_id": "MA007",
+              "severity": "warning",
+              "title": "Task is vague \u2014 no concrete deliverable",
+              "evidence": "task: 'Maybe look into it'",
+              "next_step": "Rewrite as a concrete deliverable someone can verify as done."
+            },
+            {
+              "rule_id": "MA015",
+              "severity": "warning",
+              "title": "Commitment is hedged \u2014 needs explicit confirmation",
+              "evidence": "hedged language in commitment",
+              "next_step": "Get an explicit yes from the owner before tracking."
+            }
+          ],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "fail"
+            }
+          ],
+          "rule_ids": [
+            "MA003",
+            "MA007",
+            "MA015"
+          ]
+        },
+        {
+          "item_id": "M-101-08",
+          "kind": "action",
+          "text": "Book the customer interviews",
+          "speaker": "Maya Chen",
+          "owner": null,
+          "owner_raw": "we",
+          "due_date": "2026-12-23",
+          "due_raw": "Wednesday",
+          "status": "NEEDS_OWNER",
+          "confidence": "medium",
+          "source": "deterministic",
+          "findings": [
+            {
+              "rule_id": "MA011",
+              "severity": "major",
+              "title": "Collective owner ('we'/'the team') \u2014 not a person",
+              "evidence": "owner stated as 'we'",
+              "next_step": "Replace the collective with one named person."
+            }
+          ],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": [
+            "MA011"
+          ]
+        },
+        {
+          "item_id": "M-101-09",
+          "kind": "action",
+          "text": "Fix the login redirect bug",
+          "speaker": "Jordan Lee",
+          "owner": null,
+          "owner_raw": null,
+          "due_date": null,
+          "due_raw": null,
+          "status": "NEEDS_OWNER",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [
+            {
+              "rule_id": "MA001",
+              "severity": "major",
+              "title": "Action has no owner",
+              "evidence": "no owner stated",
+              "next_step": "Assign one named owner."
+            },
+            {
+              "rule_id": "MA002",
+              "severity": "major",
+              "title": "Action has no due date",
+              "evidence": "no due date stated",
+              "next_step": "Agree a due date with the owner."
+            }
+          ],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": [
+            "MA001",
+            "MA002"
+          ]
+        },
+        {
+          "item_id": "M-101-10",
+          "kind": "action",
+          "text": "Draft the security questionnaire",
+          "speaker": "Priya Nair",
+          "owner": null,
+          "owner_raw": "Alex",
+          "due_date": "2026-12-18",
+          "due_raw": "Friday",
+          "status": "NEEDS_OWNER",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [
+            {
+              "rule_id": "MA004",
+              "severity": "major",
+              "title": "Owner is not a meeting attendee (or ambiguous first name)",
+              "evidence": "'Alex' is not a (unique) attendee",
+              "next_step": "Confirm the person and that they accepted the task."
+            }
+          ],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": [
+            "MA004"
+          ]
+        },
+        {
+          "item_id": "M-101-11",
+          "kind": "action",
+          "text": "Archive the old dashboard",
+          "speaker": "Sam Ortiz",
+          "owner": "Sam Ortiz",
+          "owner_raw": "Sam Ortiz",
+          "due_date": "2026-12-10",
+          "due_raw": "Dec 10",
+          "status": "NEEDS_DUE_DATE",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [
+            {
+              "rule_id": "MA013",
+              "severity": "warning",
+              "title": "Due date is before the meeting date",
+              "evidence": "due 2026-12-10 is before meeting 2026-12-17",
+              "next_step": "Confirm the intended date \u2014 this one is already past."
+            }
+          ],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": [
+            "MA013"
+          ]
+        },
+        {
+          "item_id": "M-101-12",
+          "kind": "action",
+          "text": "Email the launch report to [REDACTED-EMAIL]",
+          "speaker": "Maya Chen",
+          "owner": "Priya Nair",
+          "owner_raw": "Priya",
+          "due_date": "2026-12-18",
+          "due_raw": "Friday",
+          "status": "READY_TO_TRACK",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [
+            {
+              "rule_id": "MA008",
+              "severity": "warning",
+              "title": "Sensitive content was redacted at intake",
+              "evidence": "redacted content in source sentence",
+              "next_step": "Keep the redaction; share the original only via approved channels."
+            }
+          ],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": [
+            "MA008"
+          ]
+        },
+        {
+          "item_id": "M-101-13",
+          "kind": "question",
+          "text": "Open question: should we charge for the beta?",
+          "speaker": "Maya Chen",
+          "owner": null,
+          "owner_raw": null,
+          "due_date": null,
+          "due_raw": null,
+          "status": "NEEDS_OWNER",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [
+            {
+              "rule_id": "MA010",
+              "severity": "major",
+              "title": "Open question has no owner to answer it",
+              "evidence": "no owner to answer",
+              "next_step": "Assign who answers this, and by when."
+            }
+          ],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA010",
+              "result": "fail"
+            }
+          ],
+          "rule_ids": [
+            "MA010"
+          ]
+        },
+        {
+          "item_id": "M-101-14",
+          "kind": "question",
+          "text": "Open question on launch regions, and Priya will check the legal constraints",
+          "speaker": "Maya Chen",
+          "owner": "Priya Nair",
+          "owner_raw": "Priya",
+          "due_date": null,
+          "due_raw": null,
+          "status": "NEEDS_CONFIRMATION",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA010",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": []
+        },
+        {
+          "item_id": "M-101-15",
+          "kind": "action",
+          "text": "Send the survey results",
+          "speaker": "Taylor Brooks",
+          "owner": null,
+          "owner_raw": "Taylor Brooks",
+          "due_date": "2026-12-18",
+          "due_raw": "Friday",
+          "status": "NEEDS_OWNER",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [
+            {
+              "rule_id": "MA014",
+              "severity": "warning",
+              "title": "Speaker is not in the attendee list",
+              "evidence": "speaker 'Taylor Brooks' not in attendees",
+              "next_step": "Confirm who spoke; owner resolution may be wrong."
+            },
+            {
+              "rule_id": "MA004",
+              "severity": "major",
+              "title": "Owner is not a meeting attendee (or ambiguous first name)",
+              "evidence": "'Taylor Brooks' is not a (unique) attendee",
+              "next_step": "Confirm the person and that they accepted the task."
+            }
+          ],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": [
+            "MA014",
+            "MA004"
+          ]
+        },
+        {
+          "item_id": "M-101-16",
+          "kind": "decision",
+          "text": "Actually, let's not do the phased rollout until legal signs off",
+          "speaker": "Maya Chen",
+          "owner": null,
+          "owner_raw": null,
+          "due_date": null,
+          "due_raw": null,
+          "status": "NEEDS_CONFIRMATION",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [
+            {
+              "rule_id": "MA006",
+              "severity": "major",
+              "title": "Decision appears reversed/conflicting within the meeting",
+              "evidence": "reversal language after an earlier decision",
+              "next_step": "Confirm which decision stands before communicating either."
+            },
+            {
+              "rule_id": "MA009",
+              "severity": "warning",
+              "title": "Decision has no owner to communicate/implement it",
+              "evidence": "no communicate/implement owner named",
+              "next_step": "Name who communicates and implements this decision."
+            }
+          ],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA006",
+              "result": "fail"
+            },
+            {
+              "rule_id": "MA009",
+              "result": "fail"
+            }
+          ],
+          "rule_ids": [
+            "MA006",
+            "MA009"
+          ]
+        }
+      ],
+      "draft_follow_up": "Subject: Fictional product launch sync (2026-12-17) \u2014 decisions & actions (DRAFT)\n\nHi all,\n\nDecisions:\n- We decided to go with the phased rollout, and Priya will communicate the plan to stakeholders\n- Actually, let's not do the phased rollout until legal signs off\n\nActions (please confirm owner + date):\n- [DUPLICATE_OF_OPEN] Send the rollout plan \u2014 Priya Nair, due 2026-12-18\n- [READY_TO_TRACK] Publish the release notes \u2014 Jordan Lee, due 2026-12-18\n- [BLOCKED] Update the pricing page \u2014 Jordan Lee, due 2026-12-22\n- [NEEDS_CONFIRMATION] Review the vendor contract \u2014 Sam Ortiz, due 2026-12-21\n- [NEEDS_DUE_DATE] Maybe look into it \u2014 Sam Ortiz, due timing TBD (stated: soon)\n- [NEEDS_OWNER] Book the customer interviews \u2014 OWNER TBD, due 2026-12-23\n- [NEEDS_OWNER] Fix the login redirect bug \u2014 OWNER TBD, due DATE TBD\n- [NEEDS_OWNER] Draft the security questionnaire \u2014 OWNER TBD, due 2026-12-18\n- [NEEDS_DUE_DATE] Archive the old dashboard \u2014 Sam Ortiz, due 2026-12-10\n- [READY_TO_TRACK] Email the launch report to [REDACTED-EMAIL] \u2014 Priya Nair, due 2026-12-18\n- [NEEDS_OWNER] Send the survey results \u2014 OWNER TBD, due 2026-12-18\n\nOpen questions:\n- Open question: should we charge for the beta? (owner: TBD)\n- Open question on launch regions, and Priya will check the legal constraints (owner: Priya Nair)\n\nBlockers:\n- We are blocked by the vendor security review for the pricing page update\n\nDraft generated by Agent #77 \u2014 review before sending. Nothing above has been assigned or tracked yet.",
+      "draft_tracker_rows": [
+        {
+          "title": "Send the rollout plan",
+          "owner": "Priya Nair",
+          "due_date": "2026-12-18",
+          "status": "DUPLICATE_OF_OPEN",
+          "source_meeting": "M-101",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        },
+        {
+          "title": "Publish the release notes",
+          "owner": "Jordan Lee",
+          "due_date": "2026-12-18",
+          "status": "READY_TO_TRACK",
+          "source_meeting": "M-101",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        },
+        {
+          "title": "Update the pricing page",
+          "owner": "Jordan Lee",
+          "due_date": "2026-12-22",
+          "status": "BLOCKED",
+          "source_meeting": "M-101",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        },
+        {
+          "title": "Review the vendor contract",
+          "owner": "Sam Ortiz",
+          "due_date": "2026-12-21",
+          "status": "NEEDS_CONFIRMATION",
+          "source_meeting": "M-101",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        },
+        {
+          "title": "Maybe look into it",
+          "owner": "Sam Ortiz",
+          "due_date": null,
+          "status": "NEEDS_DUE_DATE",
+          "source_meeting": "M-101",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        },
+        {
+          "title": "Book the customer interviews",
+          "owner": null,
+          "due_date": "2026-12-23",
+          "status": "NEEDS_OWNER",
+          "source_meeting": "M-101",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        },
+        {
+          "title": "Fix the login redirect bug",
+          "owner": null,
+          "due_date": null,
+          "status": "NEEDS_OWNER",
+          "source_meeting": "M-101",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        },
+        {
+          "title": "Draft the security questionnaire",
+          "owner": null,
+          "due_date": "2026-12-18",
+          "status": "NEEDS_OWNER",
+          "source_meeting": "M-101",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        },
+        {
+          "title": "Archive the old dashboard",
+          "owner": "Sam Ortiz",
+          "due_date": "2026-12-10",
+          "status": "NEEDS_DUE_DATE",
+          "source_meeting": "M-101",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        },
+        {
+          "title": "Email the launch report to [REDACTED-EMAIL]",
+          "owner": "Priya Nair",
+          "due_date": "2026-12-18",
+          "status": "READY_TO_TRACK",
+          "source_meeting": "M-101",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        },
+        {
+          "title": "Send the survey results",
+          "owner": null,
+          "due_date": "2026-12-18",
+          "status": "NEEDS_OWNER",
+          "source_meeting": "M-101",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        }
+      ],
+      "human_approval_required": true
+    },
+    {
+      "meeting_id": "M-102",
+      "title": "Fictional team standup change",
+      "date": "2026-12-16",
+      "attendees": [
+        "Ana Ruiz",
+        "Ben Cole"
+      ],
+      "readiness_score": 100,
+      "readiness_band": "READY",
+      "score_factors": [
+        {
+          "factor": "Actions ready to track",
+          "earned": 50.0,
+          "max": 50,
+          "why": "2/2 actions have owner + date + concrete task"
+        },
+        {
+          "factor": "Actions with a named owner",
+          "earned": 20.0,
+          "max": 20,
+          "why": "2/2 owned"
+        },
+        {
+          "factor": "Actions with a real due date",
+          "earned": 20.0,
+          "max": 20,
+          "why": "2/2 dated (vague timing never guessed)"
+        },
+        {
+          "factor": "Decisions/questions settled",
+          "earned": 10.0,
+          "max": 10,
+          "why": "1/1 un-reversed decisions or owned questions"
+        }
+      ],
+      "counts": {
+        "decision": 1,
+        "action": 2,
+        "READY_TO_TRACK": 2
+      },
+      "redaction_count": 0,
+      "transcript_lines": 3,
+      "items": [
+        {
+          "item_id": "M-102-01",
+          "kind": "decision",
+          "text": "We agreed to move standup to 9:30, and Ben will communicate the change",
+          "speaker": "Ana Ruiz",
+          "owner": "Ben Cole",
+          "owner_raw": "Ben",
+          "due_date": null,
+          "due_raw": null,
+          "status": "READY_TO_TRACK",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA006",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA009",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": []
+        },
+        {
+          "item_id": "M-102-02",
+          "kind": "action",
+          "text": "Update the calendar invite",
+          "speaker": "Ben Cole",
+          "owner": "Ben Cole",
+          "owner_raw": "Ben Cole",
+          "due_date": "2026-12-17",
+          "due_raw": "tomorrow",
+          "status": "READY_TO_TRACK",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": []
+        },
+        {
+          "item_id": "M-102-03",
+          "kind": "action",
+          "text": "Draft the onboarding checklist",
+          "speaker": "Ana Ruiz",
+          "owner": "Ana Ruiz",
+          "owner_raw": "Ana Ruiz",
+          "due_date": "2026-12-18",
+          "due_raw": "Friday",
+          "status": "READY_TO_TRACK",
+          "confidence": "high",
+          "source": "deterministic",
+          "findings": [],
+          "audit": [
+            {
+              "rule_id": "MA014",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA008",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA011",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA001",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA004",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA003",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA002",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA013",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA005",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA007",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA012",
+              "result": "pass"
+            },
+            {
+              "rule_id": "MA015",
+              "result": "pass"
+            }
+          ],
+          "rule_ids": []
+        }
+      ],
+      "draft_follow_up": "Subject: Fictional team standup change (2026-12-16) \u2014 decisions & actions (DRAFT)\n\nHi all,\n\nDecisions:\n- We agreed to move standup to 9:30, and Ben will communicate the change\n\nActions (please confirm owner + date):\n- [READY_TO_TRACK] Update the calendar invite \u2014 Ben Cole, due 2026-12-17\n- [READY_TO_TRACK] Draft the onboarding checklist \u2014 Ana Ruiz, due 2026-12-18\n\nDraft generated by Agent #77 \u2014 review before sending. Nothing above has been assigned or tracked yet.",
+      "draft_tracker_rows": [
+        {
+          "title": "Update the calendar invite",
+          "owner": "Ben Cole",
+          "due_date": "2026-12-17",
+          "status": "READY_TO_TRACK",
+          "source_meeting": "M-102",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        },
+        {
+          "title": "Draft the onboarding checklist",
+          "owner": "Ana Ruiz",
+          "due_date": "2026-12-18",
+          "status": "READY_TO_TRACK",
+          "source_meeting": "M-102",
+          "human_approval_required": true,
+          "state": "DRAFT \u2014 not created in any tracker"
+        }
+      ],
+      "human_approval_required": true
+    }
+  ],
+  "human_approval_required": true
+}
